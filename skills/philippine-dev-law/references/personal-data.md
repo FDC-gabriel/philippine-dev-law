@@ -19,7 +19,7 @@ What [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10
 - **Applies when:** `personal-info`, `location`, `people-media`, `minors`: the product processes information that identifies a person.
 - **Cite:** [RA 10173 Sec. 12](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-12.md), [RA 10173 Sec. 3(b)](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-03.md)
 - **Agency:** NPC
-- **Changes:** none known (checked 2026-12-01). The NPC's guidelines on consent and on legitimate interest are listed under Read. Implementing rules: [RA 10173 IRR Sec. 21](https://privacy.gov.ph/implementing-rules-regulations-data-privacy-act-2012/).
+- **Changes:** none known (checked 2026-12-01). The NPC's guidelines on consent and on legitimate interest are listed under Read. Implementing rules: [RA 10173 IRR Sec. 21](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/70735).
 - **See a lawyer when:** before you start processing personal information for a new purpose; before you rely on legitimate interests as the condition; when a user or the NPC disputes the condition you rely on.
 - **Read:** [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10173) · [Guidelines on Consent (NPC Circular 2023-04)](https://privacy.gov.ph/wp-content/uploads/2023/11/NPC-Circular-No.-2023-04_Guidelines-on-Consent_07Nov2023.pdf) · [Guidelines on Legitimate Interest (NPC Circular 2023-07)](https://privacy.gov.ph/wp-content/uploads/2024/01/NPC-Circular-No.-2023-07_Guidelines-on-Legitimate-Interest_13-December-2023.pdf) · [LawPhil page](https://lawphil.net/statutes/repacts/ra2012/ra_10173_2012.html)
 
@@ -52,7 +52,7 @@ What [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10
 - **Applies when:** `personal-info`, `location`, `people-media`, `minors`: the product processes information that identifies a person.
 - **Cite:** [RA 10173 Sec. 11](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-11.md)
 - **Agency:** NPC
-- **Changes:** none known (checked 2026-12-01). Implementing rules: [RA 10173 IRR Sec. 17-19](https://privacy.gov.ph/implementing-rules-regulations-data-privacy-act-2012/).
+- **Changes:** none known (checked 2026-12-01). Implementing rules: [RA 10173 IRR Sec. 17-19](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/70735).
 - **See a lawyer when:** before you use collected data for a purpose you did not declare; before you set how long data is kept, including after an account is closed; when a user or the NPC disputes your stated purpose or retention.
 - **Read:** [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10173) · [LawPhil page](https://lawphil.net/statutes/repacts/ra2012/ra_10173_2012.html)
 
@@ -84,7 +84,7 @@ What [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10
 - **Applies when:** `personal-info`, `minors`: the product processes any category listed in Sec. 3(l), which names age.
 - **Cite:** [RA 10173 Sec. 13](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-13.md), [RA 10173 Sec. 3(l)](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-03.md)
 - **Agency:** NPC
-- **Changes:** none known (checked 2026-12-01). Implementing rules: [RA 10173 IRR Sec. 22](https://privacy.gov.ph/implementing-rules-regulations-data-privacy-act-2012/).
+- **Changes:** none known (checked 2026-12-01). Implementing rules: [RA 10173 IRR Sec. 22](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/70735).
 - **See a lawyer when:** before you process any category listed in Sec. 3(l), such as health data, government ID numbers or age; before you rely on a Sec. 13 case other than consent; when the NPC contacts you about sensitive personal information.
 - **Read:** [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10173) · [Guidelines on Consent (NPC Circular 2023-04)](https://privacy.gov.ph/wp-content/uploads/2023/11/NPC-Circular-No.-2023-04_Guidelines-on-Consent_07Nov2023.pdf) · [LawPhil page](https://lawphil.net/statutes/repacts/ra2012/ra_10173_2012.html)
 
@@ -127,7 +127,7 @@ What [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10
 - **Applies when:** `personal-info`, `location`, `people-media`, `minors`: the product processes information that identifies a person.
 - **Cite:** [RA 10173 Sec. 16(a)-(b)](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-16.md)
 - **Agency:** NPC
-- **Changes:** none known (checked 2026-12-01). [RA 10173 IRR Sec. 34](https://privacy.gov.ph/implementing-rules-regulations-data-privacy-act-2012/) lists further items to be furnished, such as the basis of processing when it is not consent; read it for the full list.
+- **Changes:** none known (checked 2026-12-01). [RA 10173 IRR Sec. 34](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/70735) lists further items to be furnished, such as the basis of processing when it is not consent; read it for the full list.
 - **See a lawyer when:** before you skip the notice by relying on the proviso to Sec. 16(b) (a subpoena, obvious purposes, a contract or service, employment or a legal obligation); before you change purposes, recipients or retention that users were told about; when the product is child-facing.
 - **Read:** [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10173) · [pribado](https://github.com/reiinnprojects/pribado) for notice and Privacy Impact Assessment drafts · [Guidelines on Child-Oriented Transparency (NPC Advisory 2024-03)](https://privacy.gov.ph/wp-content/uploads/2024/12/Advisory-2024.12.17-Guidelines-on-Child-Oriented-Transparency-w-SGD.pdf) · [LawPhil page](https://lawphil.net/statutes/repacts/ra2012/ra_10173_2012.html)
 
@@ -157,7 +157,7 @@ What [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10
 - **Applies when:** `personal-info`, `location`, `people-media`, `minors`: the product holds personal information about a person who can make a request.
 - **Cite:** [RA 10173 Sec. 16(c)-(d)](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-16.md)
 - **Agency:** NPC
-- **Changes:** none known (checked 2026-12-01). Implementing rules: [RA 10173 IRR Sec. 34](https://privacy.gov.ph/implementing-rules-regulations-data-privacy-act-2012/).
+- **Changes:** none known (checked 2026-12-01). Implementing rules: [RA 10173 IRR Sec. 34](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/70735).
 - **See a lawyer when:** a request for access or correction arrives; before you refuse a request as vexatious or unreasonable; when the NPC forwards a complaint.
 - **Read:** [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10173) · [LawPhil page](https://lawphil.net/statutes/repacts/ra2012/ra_10173_2012.html)
 
@@ -184,7 +184,7 @@ What [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10
 - **Applies when:** `personal-info`, `location`, `people-media`, `minors`: the product holds personal information about a person who can make a request.
 - **Cite:** [RA 10173 Sec. 16(e)](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-16.md), [RA 10173 Sec. 18](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-18.md)
 - **Agency:** NPC
-- **Changes:** none known (checked 2026-12-01). Implementing rules: [RA 10173 IRR Sec. 34](https://privacy.gov.ph/implementing-rules-regulations-data-privacy-act-2012/), [RA 10173 IRR Sec. 36](https://privacy.gov.ph/implementing-rules-regulations-data-privacy-act-2012/).
+- **Changes:** none known (checked 2026-12-01). Implementing rules: [RA 10173 IRR Sec. 34](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/70735), [RA 10173 IRR Sec. 36](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/70735).
 - **See a lawyer when:** a person demands removal of data you must keep for another law or a legal claim; when a person claims their data was unlawfully obtained or used for an unauthorized purpose; when the NPC specifies a portability format.
 - **Read:** [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10173) · [LawPhil page](https://lawphil.net/statutes/repacts/ra2012/ra_10173_2012.html)
 
@@ -209,7 +209,7 @@ What [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10
 - **Applies when:** `personal-info`, `location`, `people-media`, `minors`: the product processes information that identifies a person.
 - **Cite:** [RA 10173 Sec. 20(a)-(e)](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-20.md)
 - **Agency:** NPC
-- **Changes:** none known (checked 2026-12-01). Sec. 20(c) makes the measures subject to NPC guidelines; the NPC's circular on the security of personal data is listed under Read. Implementing rules: [RA 10173 IRR Sec. 25-29](https://privacy.gov.ph/implementing-rules-regulations-data-privacy-act-2012/).
+- **Changes:** none known (checked 2026-12-01). Sec. 20(c) makes the measures subject to NPC guidelines; the NPC's circular on the security of personal data is listed under Read. Implementing rules: [RA 10173 IRR Sec. 25-29](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/70735).
 - **See a lawyer when:** before you store any sensitive personal information; when an intrusion or leak is suspected (see the breach duty); when a customer or the NPC asks for your security policies.
 - **Read:** [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10173) · [Security of Personal Data in the Government and the Private Sector (NPC Circular 2023-06)](https://privacy.gov.ph/wp-content/uploads/2024/03/NPC-Circular-Repeal-16-01-Signed.pdf) · [pribado](https://github.com/reiinnprojects/pribado) for gap review and Privacy Impact Assessment drafts · [LawPhil page](https://lawphil.net/statutes/repacts/ra2012/ra_10173_2012.html)
 
@@ -251,9 +251,9 @@ What [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10
 - **Applies when:** `personal-info`, `location`, `people-media`, `minors`: the product holds personal information and a breach of it is suspected or has happened.
 - **Cite:** [RA 10173 Sec. 20(f)](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-20.md), [RA 10173 Sec. 30](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-30.md)
 - **Agency:** NPC
-- **Changes:** none known (checked 2026-12-01). The Act's text sets no fixed deadline, report form or procedure; see [RA 10173 IRR Sec. 38-42](https://privacy.gov.ph/implementing-rules-regulations-data-privacy-act-2012/) (data breach notification) and [NPC Circular 16-03](https://privacy.gov.ph/wp-content/uploads/2022/01/sgd-npc-circular-16-03-personal-data-breach-management.pdf), which governs personal data breach management by its title; read the current rules there.
+- **Changes:** none known (checked 2026-12-01). The Act's text sets no fixed deadline, report form or procedure; see [RA 10173 IRR Sec. 38-42](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/70735) (data breach notification) and [NPC Circular 16-03](https://privacy.gov.ph/wp-content/uploads/2022/01/sgd-npc-circular-16-03-personal-data-breach-management.pdf), which governs personal data breach management by its title; read the current rules there.
 - **See a lawyer when:** an unauthorized acquisition of sensitive personal information, or of data usable for identity fraud, is suspected or confirmed, before you decide whether notification is required or whether to delay it; when the NPC contacts you about a breach.
-- **Read:** [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10173) · [NPC Circular 16-03 (Personal Data Breach Management)](https://privacy.gov.ph/wp-content/uploads/2022/01/sgd-npc-circular-16-03-personal-data-breach-management.pdf) · [RA 10173 IRR](https://privacy.gov.ph/implementing-rules-regulations-data-privacy-act-2012/) · [LawPhil page](https://lawphil.net/statutes/repacts/ra2012/ra_10173_2012.html)
+- **Read:** [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10173) · [NPC Circular 16-03 (Personal Data Breach Management)](https://privacy.gov.ph/wp-content/uploads/2022/01/sgd-npc-circular-16-03-personal-data-breach-management.pdf) · [RA 10173 IRR](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/70735) · [NPC's annotated IRR (as amended)](https://privacy.gov.ph/wp-content/uploads/2023/06/IRR_RA-10173-as-amended.pdf) · [LawPhil page](https://lawphil.net/statutes/repacts/ra2012/ra_10173_2012.html)
 
 > Quote — [RA 10173 Sec. 20(f)](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-20.md)
 > The personal information controller shall promptly notify the Commission and affected data subjects
@@ -287,7 +287,7 @@ What [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10
 - **Applies when:** `personal-info`, `location`, `people-media`, `minors`: a third party processes the data for the product.
 - **Cite:** [RA 10173 Sec. 14](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-14.md), [RA 10173 Sec. 21, first paragraph and (a)](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-21.md)
 - **Agency:** NPC
-- **Changes:** none known (checked 2026-12-01). Implementing rules: [RA 10173 IRR Sec. 43-45](https://privacy.gov.ph/implementing-rules-regulations-data-privacy-act-2012/) (the contract or legal act with a processor) and [RA 10173 IRR Sec. 50](https://privacy.gov.ph/implementing-rules-regulations-data-privacy-act-2012/).
+- **Changes:** none known (checked 2026-12-01). Implementing rules: [RA 10173 IRR Sec. 43-45](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/70735) (the contract or legal act with a processor) and [RA 10173 IRR Sec. 50](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/70735).
 - **See a lawyer when:** a third-party service receives personal data from the product; when personal data is stored or processed outside the Philippines; when a vendor reports a breach to you.
 - **Read:** [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10173) · [Model Contractual Clauses for Cross-Border Transfers (NPC Advisory 2024-01)](https://privacy.gov.ph/wp-content/uploads/2024/06/Published-NPC-Advisory-No.-2024-01-Contractual-Clauses-for-Cross-Border-Transfers_30May24.pdf) · [LawPhil page](https://lawphil.net/statutes/repacts/ra2012/ra_10173_2012.html)
 
@@ -313,9 +313,9 @@ What [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10
 - **Applies when:** `personal-info`, `location`, `people-media`, `minors`: any controller that processes information identifying a person.
 - **Cite:** [RA 10173 Sec. 21(b)](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-21.md), [NPC Circular 2022-04](https://privacy.gov.ph/wp-content/uploads/2023/05/Circular-2022-04-2.pdf)
 - **Agency:** NPC
-- **Changes:** none known (checked 2026-12-01). Implementing rules: [RA 10173 IRR Sec. 26](https://privacy.gov.ph/implementing-rules-regulations-data-privacy-act-2012/). [NPC Circular 2022-04](https://privacy.gov.ph/wp-content/uploads/2023/05/Circular-2022-04-2.pdf) governs the designation of a data protection officer by its title; read its current rules there.
+- **Changes:** none known (checked 2026-12-01). Implementing rules: [RA 10173 IRR Sec. 26](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/70735). [NPC Circular 2022-04](https://privacy.gov.ph/wp-content/uploads/2023/05/Circular-2022-04-2.pdf) governs the designation of a data protection officer by its title; read its current rules there.
 - **See a lawyer when:** before you designate or replace the accountable person; when one person is to serve several companies; when the NPC asks for your DPO's details.
-- **Read:** [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10173) · [NPC Circular 2022-04 (Registration of Personal Data Processing System, Notification Regarding Automated Decision-Making or Profiling, Designation of Data Protection Officer, and the National Privacy Commission Seal of Registration)](https://privacy.gov.ph/wp-content/uploads/2023/05/Circular-2022-04-2.pdf) · [RA 10173 IRR](https://privacy.gov.ph/implementing-rules-regulations-data-privacy-act-2012/) · [LawPhil page](https://lawphil.net/statutes/repacts/ra2012/ra_10173_2012.html)
+- **Read:** [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10173) · [NPC Circular 2022-04 (Registration of Personal Data Processing System, Notification Regarding Automated Decision-Making or Profiling, Designation of Data Protection Officer, and the National Privacy Commission Seal of Registration)](https://privacy.gov.ph/wp-content/uploads/2023/05/Circular-2022-04-2.pdf) · [RA 10173 IRR](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/70735) · [NPC's annotated IRR (as amended)](https://privacy.gov.ph/wp-content/uploads/2023/06/IRR_RA-10173-as-amended.pdf) · [LawPhil page](https://lawphil.net/statutes/repacts/ra2012/ra_10173_2012.html)
 
 > Quote — [RA 10173 Sec. 21(b)](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-21.md)
 > The personal information controller shall designate an individual or individuals who are accountable
@@ -324,22 +324,22 @@ What [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10
 
 ### Register personal data processing systems with the NPC where its registration rules require
 
-- **Obligation:** The IRR provides that the NPC requires registration of personal data processing systems operating in the country that involve accessing or requiring sensitive personal information of the volume it states, including the systems of contractors entering into contracts with government agencies, notification of automated processing operations where the processing becomes the sole basis of decisions that would significantly affect the data subject, an annual report of the summary of documented security incidents and personal data breaches, and compliance with other requirements in NPC issuances; NPC Circular 2022-04 governs the registration of personal data processing systems, notification regarding automated decision-making or profiling and the designation of a data protection officer, as its title states, and its current rules say who must register and how.
+- **Obligation:** The IRR provides that the NPC requires registration of personal data processing systems operating in the country that involve accessing or requiring sensitive personal information of the volume it states, including the systems of contractors, and their personnel, entering into contracts with government agencies, notification of automated processing operations where the processing becomes the sole basis of decisions that would significantly affect the data subject, an annual report of the summary of documented security incidents and personal data breaches, and compliance with other requirements in NPC issuances; NPC Circular 2022-04 governs the registration of personal data processing systems, notification regarding automated decision-making or profiling and the designation of a data protection officer, as its title states, and its current rules say who must register and how.
 - **Applies when:** `personal-info`, `location`, `people-media`, `minors`: the product's operator processes information that identifies a person; the registration rules decide who must register.
-- **Cite:** [RA 10173 IRR Sec. 46](https://privacy.gov.ph/implementing-rules-regulations-data-privacy-act-2012/), [NPC Circular 2022-04](https://privacy.gov.ph/wp-content/uploads/2023/05/Circular-2022-04-2.pdf)
+- **Cite:** [RA 10173 IRR Sec. 46](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/70735), [NPC Circular 2022-04](https://privacy.gov.ph/wp-content/uploads/2023/05/Circular-2022-04-2.pdf)
 - **Agency:** NPC
-- **Changes:** The IRR's registration rules are [RA 10173 IRR Sec. 46](https://privacy.gov.ph/implementing-rules-regulations-data-privacy-act-2012/) and [RA 10173 IRR Sec. 47](https://privacy.gov.ph/implementing-rules-regulations-data-privacy-act-2012/); [NPC Circular 2022-04](https://privacy.gov.ph/wp-content/uploads/2023/05/Circular-2022-04-2.pdf) governs the registration of personal data processing systems by its title, so read its current rules there before relying on the IRR text.
+- **Changes:** The IRR's registration rules are [RA 10173 IRR Sec. 46](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/70735) and [RA 10173 IRR Sec. 47](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/70735); [NPC Circular 2022-04](https://privacy.gov.ph/wp-content/uploads/2023/05/Circular-2022-04-2.pdf) governs the registration of personal data processing systems by its title, so read its current rules there before relying on the IRR text.
 - **See a lawyer when:** before you decide whether the NPC's registration rules cover you; before the product makes automated decisions about users or profiles them; when the NPC writes to you about registration.
-- **Read:** [NPC Circular 2022-04 (Registration of Personal Data Processing System, Notification Regarding Automated Decision-Making or Profiling, Designation of Data Protection Officer, and the National Privacy Commission Seal of Registration)](https://privacy.gov.ph/wp-content/uploads/2023/05/Circular-2022-04-2.pdf) · [RA 10173 IRR](https://privacy.gov.ph/implementing-rules-regulations-data-privacy-act-2012/)
+- **Read:** [NPC Circular 2022-04 (Registration of Personal Data Processing System, Notification Regarding Automated Decision-Making or Profiling, Designation of Data Protection Officer, and the National Privacy Commission Seal of Registration)](https://privacy.gov.ph/wp-content/uploads/2023/05/Circular-2022-04-2.pdf) · [RA 10173 IRR](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/70735) · [NPC's annotated IRR (as amended)](https://privacy.gov.ph/wp-content/uploads/2023/06/IRR_RA-10173-as-amended.pdf)
 
-### Register the processing system under a government contract that may involve accessing or requiring sensitive personal information
+### Register the processing system under a government contract that may involve accessing or requiring sensitive personal information of the volume Sec. 24 states
 
 - **Obligation:** In entering into any contract that may involve accessing or requiring sensitive personal information from 1,000 or more individuals, an agency must require the contractor and its employees to register their personal information processing system with the NPC in accordance with the Act and to comply with the other provisions of the Act, including the immediately preceding section ([RA 10173 Sec. 23](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-23.md)), in the same manner as agencies and government employees comply with such requirements.
 - **Applies when:** `personal-info`: the product is supplied under a contract with a government agency that may involve accessing or requiring sensitive personal information.
 - **Cite:** [RA 10173 Sec. 24](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-24.md)
 - **Agency:** NPC; the contracting government agency
-- **Changes:** none known (checked 2026-12-01). The IRR's versions are [RA 10173 IRR Sec. 33](https://privacy.gov.ph/implementing-rules-regulations-data-privacy-act-2012/) and [RA 10173 IRR Sec. 46](https://privacy.gov.ph/implementing-rules-regulations-data-privacy-act-2012/); [NPC Circular 2022-04](https://privacy.gov.ph/wp-content/uploads/2023/05/Circular-2022-04-2.pdf) governs the registration of personal data processing systems by its title; read its current rules there.
-- **See a lawyer when:** before you bid for or accept a government contract that gives your product access to sensitive personal information; before you decide whether the contract's personal-data volume reaches the threshold in the quoted text.
+- **Changes:** none known (checked 2026-12-01). The IRR's versions are [RA 10173 IRR Sec. 33](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/70735) and [RA 10173 IRR Sec. 46](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/70735); [NPC Circular 2022-04](https://privacy.gov.ph/wp-content/uploads/2023/05/Circular-2022-04-2.pdf) governs the registration of personal data processing systems by its title; read its current rules there.
+- **See a lawyer when:** before you bid for or accept a government contract that may involve accessing or requiring sensitive personal information; before you decide whether the contract's personal-data volume reaches the threshold in the quoted text.
 - **Read:** [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10173) · [LawPhil page](https://lawphil.net/statutes/repacts/ra2012/ra_10173_2012.html)
 
 > Quote — [RA 10173 Sec. 24](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-24.md)
