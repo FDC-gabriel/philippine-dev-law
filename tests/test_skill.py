@@ -15,6 +15,19 @@ TRAITS = {
 DISCLAIMER = ("Information, not legal advice. Law text from lexifina is as first "
               "enacted; known amendments are noted.")
 
+# Spec §6.2: the routing table, trait ID -> the reference files it loads.
+ROUTING = {
+    "personal-info": {"personal-data.md"},
+    "location": {"personal-data.md"},
+    "people-media": {"personal-data.md", "user-content.md"},
+    "user-posts": {"user-content.md"},
+    "minors": {"user-content.md", "personal-data.md"},
+    "sells-online": {"online-selling.md"},
+    "moves-money": {"payments.md", "online-selling.md"},
+    "earns-income": {"business-tax.md"},
+    "third-party-assets": {"ip-licences.md"},
+}
+
 REQUIRED_SENTENCES = [
     "Does it earn money in any way?",
     "Does it collect any data about users, including analytics or crash reports?",
@@ -41,6 +54,18 @@ def routing_rows(text: str):
             if len(cells) >= 2:
                 rows.append((cells[0], cells[1]))
     return rows
+
+
+def routing_pairs(text: str):
+    """(trait ID, set of file names) for each ID in a table row's first column.
+
+    A row with two IDs gives two pairs, so a stray ID is counted, not hidden.
+    """
+    pairs = []
+    for first, loads in routing_rows(text):
+        files = set(re.findall(r"references/([a-z-]+\.md)", loads))
+        pairs.extend((trait, files) for trait in TICKED.findall(first))
+    return pairs
 
 
 def applies_when_traits() -> dict:
@@ -87,16 +112,22 @@ class SkillTests(unittest.TestCase):
         for first, _loads in routing_rows(skill_text()):
             table_ids.update(TICKED.findall(first))
         self.assertEqual(table_ids, TRAITS)
-        for name, tokens in applies_when_traits().items():
+        found = applies_when_traits()
+        self.assertEqual(len(found), 6)
+        for name, tokens in found.items():
+            # A file that yields no token would pass the subset check by default.
+            self.assertTrue(tokens, f"{name}: no trait ID found in its Applies when fields")
             self.assertLessEqual(tokens, TRAITS, f"{name}: unknown trait ID in Applies when")
+
+    def test_routing_matches_spec(self):
+        pairs = routing_pairs(skill_text())
+        self.assertEqual(len(pairs), len(TRAITS), "one row and one trait ID per table row")
+        self.assertEqual(dict(pairs), ROUTING)
 
     def test_table_routes_every_applies_when_trait(self):
         # A trait named in a file's Applies when must load that file, or the
         # obligation can never be reached by that trait.
-        routed = {}
-        for first, loads in routing_rows(skill_text()):
-            for trait in TICKED.findall(first):
-                routed[trait] = set(re.findall(r"references/([a-z-]+\.md)", loads))
+        routed = dict(routing_pairs(skill_text()))
         for name, tokens in applies_when_traits().items():
             for trait in sorted(tokens):
                 self.assertIn(name, routed.get(trait, set()),

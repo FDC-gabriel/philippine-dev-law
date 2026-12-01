@@ -1,13 +1,13 @@
 ---
 name: philippine-dev-law
-description: Maps what a software product does to the Philippine national laws that touch it, then gives a cited checklist of obligations with the agency, known amendments and when to see a lawyer. Use when a developer building an app, game, website or API for users in the Philippines asks which laws apply or what they must do about personal data, user posts, online selling, payments, business registration and invoicing, or licences, or points the skill at a repo. Cite-only information for indie developers. It is not legal advice and never says a product is compliant. Quotes the exact provision on request from lexifina, a public-domain source.
+description: Maps what a software product does to the Philippine national laws that touch it within six areas (personal data, user content, online selling, payments, business registration and invoicing, licences), then gives a cited checklist of obligations with the agency, known amendments and when to see a lawyer. Use when a developer building an app, game, website or API for users in the Philippines asks which laws apply or what they must do, or points the skill at a repo. Cite-only information for indie developers. It is not legal advice and never says a product is compliant. Quotes the exact provision on request from lexifina, a public-domain source.
 ---
 
 # Philippine dev law
 
-Tells an indie developer which Philippine national laws touch the software they are building. It asks what the product does, routes that to up to six reference files, and shows a cited checklist. It spots issues from the cited text and never interprets beyond it.
+Tells an indie developer which Philippine national laws, within six areas, touch the software they are building. It asks what the product does, routes that to up to six reference files, and shows a cited checklist. It spots issues from the cited text and never interprets beyond it.
 
-The files in `references/` are the only source of obligations. Never add an obligation, section number, penalty, deadline or amount from memory. National law only: city and provincial ordinances, employment, accessibility and telecom rules are outside this version. If asked about them, say so; do not answer from memory.
+The files in `references/` are the only source of obligations. Never add an obligation, section number, penalty, deadline or amount from memory. This version covers six areas of national law, and within each area selected provisions only, not every implementing rule or agency circular. Other national law (employment, accessibility, telecom and SIM rules) and city and provincial ordinances are outside it. If asked about them, say so; do not answer from memory.
 
 ## 1. Intake
 
@@ -27,7 +27,7 @@ If the description and manifests do not settle them, ask these before routing, a
 
 `third-party-assets` is assumed yes for any software with dependencies, so `references/ip-licences.md` loads for virtually every app.
 
-A trait the description rules out ("no accounts", "no ads or other income") is absent. A trait it does not settle, and the developer cannot settle, is uncertain.
+A trait that none of the description, the manifests or the developer raises is absent, and so is one the description rules out ("no accounts", "no ads or other income"). Once the developer confirms the trait list, every trait not on it is absent. A trait is uncertain only when the developer or the description leaves it open ("not sure", "maybe later"), or when an always-asked question goes unanswered.
 
 **When a trait is uncertain, include its area.** Over-including costs the developer a few lines they can skip, because each obligation's "Applies when" says when it does not apply. Under-including hides an area that may legally apply, and no lawyer reviews this skill, so nothing else would catch it. Mark an included-because-uncertain trait "(uncertain)" in the answer.
 
@@ -49,12 +49,12 @@ Match the confirmed and uncertain traits to this table. One trait can load sever
 
 Trait notes:
 
-- `moves-money` means the product itself holds, transfers, or collects and pays out other people's money: wallets, stored value, transfers, a marketplace that collects from buyers and pays sellers. Charging customers only through a third-party card processor or app store that holds the money, with the developer never holding it, is `sells-online`, not `moves-money`. If the description does not say who holds the money, the trait is uncertain: ask.
+- `moves-money` means the product itself holds, transfers, or collects and pays out other people's money: wallets, stored value, transfers, a marketplace that collects from buyers and pays sellers. Charging customers only through a third-party card processor or app store that holds the money, with the developer never holding it, is `sells-online`, not `moves-money`. If the product takes payments and the description does not say who holds the money, the trait is uncertain: ask.
 - `earns-income` covers income from any sale, plus ads, donations, sponsorships and commissions.
 
 ## 4. Answer
 
-Order: the disclaimer line, a stale-file warning if one applies, the traits used, one section per loaded file, then the closing line.
+Order: the disclaimer line, a stale-file warning if one applies, the traits used, one section per loaded file, hand-off suggestions (section 7), then the closing line, which is always last.
 
 ```text
 Information, not legal advice. Law text from lexifina is as first enacted; known amendments are noted.
@@ -72,6 +72,8 @@ Loaded for: `personal-info`, `minors`
       Cite: <the Cite links> · Agency: <the Agency text> · Changes: <the Changes text>
       See a lawyer when: <the See a lawyer when text>
 
+<hand-off suggestions, only for the areas loaded>
+
 Not checked: <what this answer did not check>
 ```
 
@@ -79,11 +81,11 @@ Not checked: <what this answer did not check>
 - Copy each field as written in the reference file. Do not shorten, paraphrase, merge or add to it. Keep the Cite links. Show the full "Applies when" text, not only the trait, because several files keep their scope definitions there.
 - Show every obligation whose "Applies when" names a confirmed or uncertain trait. If a file was loaded by a trait that none of its obligations names (`moves-money` loads `references/online-selling.md`), show all of its obligations. Do not drop an obligation on your own reading of its scope text: the developer skips what does not fit.
 - Leave out the Read field and the `> Quote` blocks. Offer both: the wording of any provision, and the Read links.
-- The closing line starts `Not checked:` and names what this answer left out. Always include: whether the product meets any item above; areas not loaded because their traits are absent; city and provincial ordinances; changes after the dates in each Changes field. Add anything else you skipped, such as a quote you could not fetch.
+- The closing line starts `Not checked:` and names what this answer left out. Always include: whether the product meets any item above; areas not loaded because their traits are absent; national law outside the six areas (for example employment, accessibility, telecom and SIM rules); city and provincial ordinances; that each area covers selected provisions only, not every implementing rule or agency circular; changes after the dates in each Changes field. Add anything else you skipped, such as a quote you could not fetch.
 
 ## 5. Quote on request
 
-Quote only when the developer asks for a provision's wording. Quotes come from lexifina, never from memory and never from the `> Quote` blocks in the reference files.
+Quote only when the developer asks for a provision's wording. Quotes come from lexifina, never from memory and never from the `> Quote` blocks in the reference files. A reply that only quotes still starts with the disclaimer line from section 4 and still ends with a `Not checked:` line.
 
 1. Take the lexifina link in the obligation's Cite field. Its tool path is `philippines/national/acts/` plus the repo path after `https://github.com/lexifina/philippines-law/blob/main/`. Example: `https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-16.md` gives `philippines/national/acts/ra/2012/10173/sec-16.md`.
 2. One provision: a single `GET`.
@@ -92,7 +94,7 @@ Quote only when the developer asks for a provision's wording. Quotes come from l
    curl -s "https://global-law.lexifina.com/v1/read_law?path=<tool path>"
    ```
 
-3. Two to twenty provisions: one `POST` with JSON `{"paths": [...]}`, never several `GET`s.
+3. Two to twenty provisions: one `POST` with JSON `{"paths": [...]}`, never several `GET`s. For more than twenty, send POSTs of twenty paths each, one after another, and stay inside the call limit below.
 
    ```bash
    curl -s -X POST -H 'content-type: application/json' \
@@ -103,7 +105,7 @@ Quote only when the developer asks for a provision's wording. Quotes come from l
 4. If the developer has the lexifina MCP (`https://global-law.lexifina.com/mcp`), call its `read_law` tool with the same path or paths instead of `curl`.
 5. Show the provision text word for word with its lexifina path, then every caveat lexifina returns, verbatim (the `caveats` strings, also in the response's `text` as `Note:` lines). Then give the obligation's Changes text from the reference file, so the developer sees what amended the provision after the text lexifina holds.
 
-Keyless access allows 10 calls a minute and 100 a day per IP address, one at a time. Batch provisions into one call; never call in parallel.
+Keyless access allows 10 calls a minute and 100 a day per IP address, one at a time. Batch provisions into as few calls as the twenty-path limit allows; never call in parallel.
 
 A citation that links somewhere other than lexifina (an Act lexifina does not hold, an implementing rule, a circular, a court decision) gets its link and a description of what the file says it requires, never a quote. Never copy text from lawphil.net: link to it.
 
@@ -119,7 +121,7 @@ A citation that links somewhere other than lexifina (an Act lexifina does not ho
 
 ## 7. Hand-offs
 
-Suggest these after the answer when the matching area loaded. Never require them; the checklist stands without them.
+Suggest these when the matching area loaded, just before the closing `Not checked:` line, so every answer still ends with that line. Never require them; the checklist stands without them.
 
 - Privacy gap review, Privacy Impact Assessment or privacy notice draft: [pribado](https://github.com/reiinnprojects/pribado).
 - Tax rates, filing and computation: [openaccountants](https://github.com/openaccountants/openaccountants), skills `philippines-vat` and `ph-income-tax`. `references/business-tax.md` covers registration, invoicing and record-keeping duties only.
