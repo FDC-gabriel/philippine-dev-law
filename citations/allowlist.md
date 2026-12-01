@@ -16,3 +16,5 @@ Sources the reference files may cite by link only, because `scripts/check_citati
 | RA 8792 IRR | https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/10/40847 | IRR; lexifina holds statutes only |
 | NPC Circular 16-03 | https://privacy.gov.ph/wp-content/uploads/2022/01/sgd-npc-circular-16-03-personal-data-breach-management.pdf | NPC issuance; lexifina holds statutes only |
 | NPC Circular 2022-04 | https://privacy.gov.ph/wp-content/uploads/2023/05/Circular-2022-04-2.pdf | NPC issuance; lexifina holds statutes only |
+| Disini v. Secretary of Justice | https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/56650 | Court decision (G.R. No. 203335); lexifina holds statutes only |
+| Revised Penal Code | https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/28/20426 | Act No. 3815: lexifina holds it under act/1932/3815, but the citation checker resolves only RA, PD, EO, BP and CA keys |
