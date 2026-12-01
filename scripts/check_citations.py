@@ -324,9 +324,16 @@ def check_reference(
 
     # Rule 1, and the keys rules 4 and 7 need.
     cited: dict[str, int] = {}
+    # Why this way: the parser drops whole links before it looks for bare act keys,
+    # so "[see RA 10173](https://example.org)" would hide its key from rule 6. Here
+    # the allowlist is known: a label that starts with no act key or allowlist key
+    # does not cite what it mentions, so each act key inside it is a bare mention.
+    in_label: list[tuple[int, str]] = []
     for cite in ref.citations:
         names_a_source = (ACT_KEY.match(cite.label)
                           or _allowlist_key(cite.label, allowlist))
+        if not names_a_source:
+            in_label += [(cite.line, m.group(0)) for m in ACT_KEY.finditer(cite.label)]
         if (cite.label, cite.url) not in in_cite and not names_a_source:
             continue
         key, message = _check_citation(cite, lexifina, allowlist)
@@ -390,6 +397,9 @@ def check_reference(
     # Rule 6.
     for line, key in ref.bare_mentions:
         report(line, 6, f"{key} is mentioned without a citation link")
+    for line, key in in_label:
+        report(line, 6, f"{key} sits in a link label that does not start with an "
+                        "act key, so that link is not a citation of it")
 
     # Rule 7, warning only. Why this way: it covers allowlisted acts this file
     # cites, so the warning points at a line to fix and does not repeat for

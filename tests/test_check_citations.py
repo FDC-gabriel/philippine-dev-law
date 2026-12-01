@@ -376,6 +376,23 @@ class ReferenceLinkTest(unittest.TestCase):
         allowed = {"NPC Circular 16-03": ELIBRARY}
         self.assertEqual(rules(run(body, allowlist=allowed)), [4])
 
+    def test_act_key_mid_label_is_bare_mention(self):
+        for label in ("see RA 10173", "LawPhil page for RA 10173"):
+            with self.subTest(label=label):
+                body = self.CITE + f"- **Read:** [{label}](https://example.org)\n"
+                self.assertEqual(rules(run(body)), [6])
+
+    def test_act_key_at_label_start_is_not_bare(self):
+        body = self.CITE + f"- **Read:** [RA 10173]({URL_ACT})\n"
+        self.assertEqual(rules(run(body)), [])
+
+    def test_label_starting_with_an_allowlist_key_is_not_bare(self):
+        # The key itself holds an act key, but the label starts with the whole key.
+        key = "BSP Circular 1048 (RA 11127)"
+        body = self.CITE + f"- **Read:** [{key} Sec. 2]({ELIBRARY})\n"
+        head = front(sources=("RA 10173", key))
+        self.assertEqual(rules(run(body, head, {key: ELIBRARY})), [])
+
     def test_free_link_not_required_in_sources(self):
         # A free-label link to another act's lexifina file: not a citation, so
         # neither rule 1 (label shape) nor rule 4 (RA 10175 is not in sources).
