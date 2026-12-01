@@ -1,0 +1,353 @@
+---
+area: online-selling
+last-checked: 2026-12-01
+reviewed-by: []
+sources:
+  - RA 11967
+  - RA 11967 IRR
+  - RA 7394
+  - RA 8792
+  - RA 8792 IRR
+  - RA 11765
+---
+
+# Online selling
+
+What [RA 11967](https://github.com/lexifina/philippines-law/tree/main/ra/2023/11967), the Internet Transactions Act of 2023, [RA 7394](https://github.com/lexifina/philippines-law/tree/main/ra/1992/7394), the Consumer Act of the Philippines, and [RA 8792](https://github.com/lexifina/philippines-law/tree/main/ra/2000/8792), the Electronic Commerce Act, require of a product that sells goods or services online, where the Department of Trade and Industry (DTI) is the agency named for most of the duties. It loads for the trait `sells-online`; [RA 11967 Sec. 3](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-003.md) sets the scope of that Act and leaves consumer-to-consumer transactions and online media content out of it; the Acts' text is quoted as first enacted, and no act amending them was found in lexifina's record or on LawPhil's pages (checked 2026-12-01), except that [RA 11765 Sec. 20](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036) repeals Articles 131 to 147 of [RA 7394](https://github.com/lexifina/philippines-law/tree/main/ra/1992/7394), which this file does not cover.
+
+### Publish your identity and contact details on your homepage and submit them to the Bureau
+
+- **Obligation:** An e-retailer, meaning a natural or juridical person selling goods or services directly to online consumers through its own website, webpage or application, must publish on its homepage its corporate and trade or business name, as may be appropriate, the address of its physical shop or place of business, its contact details, which must include a mobile or landline number and a valid e-mail address to ensure direct and efficient communication with online consumers, and, where the service it offers is connected with the exercise of a regulated profession, the details of its membership in any professional body or similar relevant institution with which it is registered or otherwise a member; the foregoing must be submitted to the Bureau and accompanied by at least one government identification card or registration document as valid proof of identity.
+- **Applies when:** `sells-online`: the product is an e-retailer, selling goods or services directly to online consumers through its own website, webpage or application.
+- **Cite:** [RA 11967 Sec. 23(f)(1)](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-023.md), [RA 11967 Sec. 4(f)](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-004.md)
+- **Agency:** DTI (its E-Commerce Bureau)
+- **Changes:** none known (checked 2026-12-01). Implementing rules: the [RA 11967 IRR](https://www.dti.gov.ph/sdm_downloads/implementing-rules-regulations-of-the-internet-transactions-act-of-2023) implements this Act; read the current rules there, this file does not restate them.
+- **See a lawyer when:** before you submit identity or business registration documents to the Bureau; before you publish the membership details of a regulated profession; when the DTI or an online consumer contacts you about the details shown on your homepage.
+- **Read:** [RA 11967](https://github.com/lexifina/philippines-law/tree/main/ra/2023/11967) · definitions: [RA 11967 Sec. 4](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-004.md) · [E-Library page](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/96902) · [LawPhil page](https://lawphil.net/statutes/repacts/ra2023/ra_11967_2023.html) · the Bureau: [RA 11967 Sec. 7](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-007.md)
+
+> Quote — [RA 11967 Sec. 23(f)(1)](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-023.md)
+> (f) An e-retailer shall: (1) Publish on its homepage the following: (i) Its corporate and trade or
+> business name, as may be appropriate; (ii) Address of the physical shop or place of business; (iii)
+> Contact details of the e-retailer, which must include a mobile or landline number and a valid e-mail
+> address to ensure direct and efficient communication with online consumers; and (iv) In instances
+> when the service offered by an e-retailer is connected with the exercise of a regulated profession,
+> the details of membership in any professional body or similar relevant institution with which the
+> e-retailer is registered or otherwise is a member of. The foregoing shall be submitted to the Bureau
+> and must be accompanied by at least one (10 government identification card or registration document
+> as valid proof of identity.
+
+> Quote — [RA 11967 Sec. 4(f)](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-004.md)
+> (f) E-retailer refers to a natural or juridical person selling goods or services directly to online
+> consumers through its own website, webpage or application;
+
+### Indicate the price of what you sell and issue an invoice or receipt for every sale
+
+- **Obligation:** An e-retailer or online merchant of digital or non-digital goods and services must indicate the price of the goods and services offered consistent with [RA 7394 Art. 81](https://github.com/lexifina/philippines-law/blob/main/ra/1992/7394/art-081.md), and must issue paper or electronic invoices or receipts for all sales.
+- **Applies when:** `sells-online`: the product is an e-retailer or online merchant, selling goods or services over the internet either directly or through a third-party digital platform.
+- **Cite:** [RA 11967 Sec. 23(a)](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-023.md), [RA 11967 Sec. 23(h)](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-023.md)
+- **Agency:** DTI (its E-Commerce Bureau)
+- **Changes:** none known (checked 2026-12-01). Implementing rules: the [RA 11967 IRR](https://www.dti.gov.ph/sdm_downloads/implementing-rules-regulations-of-the-internet-transactions-act-of-2023) implements this Act; read the current rules there, this file does not restate them.
+- **See a lawyer when:** before you start charging for goods or services online; when a consumer or the DTI disputes a price shown or an invoice or receipt issued.
+- **Read:** [RA 11967](https://github.com/lexifina/philippines-law/tree/main/ra/2023/11967) · definitions: [RA 11967 Sec. 4](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-004.md) · [E-Library page](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/96902) · [LawPhil page](https://lawphil.net/statutes/repacts/ra2023/ra_11967_2023.html) · [RA 7394 Art. 81](https://github.com/lexifina/philippines-law/blob/main/ra/1992/7394/art-081.md) · [RA 7394](https://github.com/lexifina/philippines-law/tree/main/ra/1992/7394)
+
+> Quote — [RA 11967 Sec. 23(a)](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-023.md)
+> An e-retailer or online merchant of digital or non-digital goods and services shall exercise the
+> following responsibilities: (a) Indicate the price of goods and services offered consistent with
+> Article 81 of Republic Act No. 7394;
+
+> Quote — [RA 11967 Sec. 23(h)](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-023.md)
+> (h) E-retailers or online merchants shall issue paper or electronic invoices or receipts for all
+> sales.
+
+### Deliver what you described or advertised: goods, digital goods and services
+
+- **Obligation:** An e-retailer or online merchant must ensure that goods are received by the online consumer in the same condition, type, quantity and quality as described and stated and, in applicable circumstances, possessing the functionality, compatibility, interoperability and fitness for the purpose for which they were intended; in the same condition, type, quantity and quality as a sample, picture or model of the goods shown by the e-retailer or online merchant upon the online consumer's request, or as additional descriptions or specifications it provided upon the online consumer's inquiries; and fit for the particular purpose for which the online consumer requires them, as communicated to the e-retailer or online merchant at the time of the perfection of the contract and accepted by it; where the e-retailer or online merchant is a digital goods or services provider, it must ensure that the digital goods or services have the qualities and performance features, in relation to functionality, compatibility, interoperability, accessibility, continuity and security, which are standard and normal for digital goods or services of the same type as advertised or described; and where the transaction involves a digital platform that offers a performance of a service, it must ensure the completion of the service in accordance with the contract and as advertised.
+- **Applies when:** `sells-online`: the product is an e-retailer or online merchant, selling goods or services over the internet either directly or through a third-party digital platform.
+- **Cite:** [RA 11967 Sec. 23(b)](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-023.md), [RA 11967 Sec. 23(d)](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-023.md), [RA 11967 Sec. 23(e)](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-023.md)
+- **Agency:** DTI (its E-Commerce Bureau)
+- **Changes:** none known (checked 2026-12-01). Implementing rules: the [RA 11967 IRR](https://www.dti.gov.ph/sdm_downloads/implementing-rules-regulations-of-the-internet-transactions-act-of-2023) implements this Act; read the current rules there, this file does not restate them.
+- **See a lawyer when:** before you publish an advertisement or description of goods, digital goods or a service; when an online consumer says what they received differs from what was described, advertised or promised.
+- **Read:** [RA 11967](https://github.com/lexifina/philippines-law/tree/main/ra/2023/11967) · definitions: [RA 11967 Sec. 4](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-004.md) · [E-Library page](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/96902) · [LawPhil page](https://lawphil.net/statutes/repacts/ra2023/ra_11967_2023.html)
+
+> Quote — [RA 11967 Sec. 23(b)](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-023.md)
+> An e-retailer or online merchant of digital or non-digital goods and services shall exercise the
+> following responsibilities:
+
+> Quote — [RA 11967 Sec. 23(b)](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-023.md)
+> (b) Ensure that the goods are received by the online consumer: (1) In the same condition, type,
+> quantity, and quality as described and stated and, in applicable circumstances possess the
+> functionality, compatibility, interoperability, and fitness for the purpose for which they were
+> intended; (2) In the same condition, type, quantity, and quality of a sample, picture, or model of
+> the goods shown by the e-retailer or online merchant upon request of the online consumer, or of
+> additional descriptions or specifications provided by the e-retailer or online merchant upon
+> inquiries made by the online consumer; and (3) It must also be fit the particular purpose for which
+> the online consumer requires them, as communicated to the e-retailer or online merchant at the time
+> of the perfection of the contract, and which the e-retailer or online merchant has accepted;
+
+> Quote — [RA 11967 Sec. 23(d)–(e)](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-023.md)
+> (d) Where the e-retailer or online merchant is a digital goods or services provider, it shall ensure
+> that the digital goods or services have the qualities and performance features, in relation to
+> functionality, compatibility, interoperability, accessibility, continuity, and security, which are
+> standard and normal for digital goods or services of the same type as advertised or described. (e)
+> Where the transaction involves a digital platform that offers a performance of a service, the
+> e-retailer or online merchant shall ensure the completion of the same in accordance with the
+> contract and as advertised.
+
+### Keep an internal redress mechanism for complaints; complainants must use it first
+
+- **Obligation:** E-retailers must have in place an accessible and efficient redress mechanism for handling complaints from their clients, and an aggrieved party must use the internal redress mechanism of the digital platform, e-marketplace or e-retailer before filing a complaint before any court or appropriate government agency or resorting to alternative dispute resolution, that mechanism being deemed exhausted if the complaint remains unresolved after 7 calendar days from filing.
+- **Applies when:** `sells-online`: the product is an e-retailer, an e-marketplace or another digital platform.
+- **Cite:** [RA 11967 Sec. 23(i)](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-023.md), [RA 11967 Sec. 24](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-024.md)
+- **Agency:** DTI (its E-Commerce Bureau)
+- **Changes:** none known (checked 2026-12-01). Implementing rules: the [RA 11967 IRR](https://www.dti.gov.ph/sdm_downloads/implementing-rules-regulations-of-the-internet-transactions-act-of-2023) implements this Act; read the current rules there, this file does not restate them.
+- **See a lawyer when:** before you design the complaint process your product offers; when a consumer files a complaint with a court or a government agency.
+- **Read:** [RA 11967](https://github.com/lexifina/philippines-law/tree/main/ra/2023/11967) · definitions: [RA 11967 Sec. 4](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-004.md) · [E-Library page](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/96902) · [LawPhil page](https://lawphil.net/statutes/repacts/ra2023/ra_11967_2023.html)
+
+> Quote — [RA 11967 Sec. 23(i)](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-023.md)
+> (i) E-retailers shall have in place an accessible and efficient redress mechanism for handling
+> complaints from their clients.
+
+> Quote — [RA 11967 Sec. 24](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-024.md)
+> An aggrieved party shall avail of the internal redress mechanism of the digital platform,
+> e-marketplace or e-retailer prior to the filing of a complaint before any court or appropriate
+> government agency, or resorting to alternative dispute resolution. Such mechanism is deemed
+> exhausted if the complaint remains unresolved after seven (7) calendar days from filing thereof.
+
+### Expect repair, replacement and refund claims; the e-retailer or online merchant is primarily liable
+
+- **Obligation:** Where there is a defect, malfunction or loss without the fault of the online consumer, or a failure to conform with warranty or any liability of the online merchant or e-retailer arising from the contract, the online consumer has the right to pursue repair, replacement, refund or other remedies provided under [RA 7394](https://github.com/lexifina/philippines-law/tree/main/ra/1992/7394) or any existing relevant laws; when the online consumer avails replacement or refund the online merchant is entitled to the return of the original goods delivered, without any cost to the online consumer, within a reasonable period from the receipt thereof, unless the parties agree otherwise, and where a refund is already paid but the goods cannot be returned due to the fault of the online consumer, the amount received is to be immediately reimbursed to the online merchant or e-retailer, subject to proportionate reduction in price, if appropriate; and the e-retailer or online merchant is primarily liable for indemnifying the online consumer in civil actions or administrative complaints arising from the internet transaction, without prejudice to the imposition of other penalties as may be appropriate under [RA 11967 Sec. 29](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-029.md) and other laws, the liability of an e-marketplace or digital platform being treated as one and the same as the online merchant's upon a finding that both are the same entity.
+- **Applies when:** `sells-online`: the product is an e-retailer or online merchant, selling goods or services over the internet either directly or through a third-party digital platform.
+- **Cite:** [RA 11967 Sec. 20](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-020.md), [RA 11967 Sec. 25](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-025.md)
+- **Agency:** DTI (its E-Commerce Bureau); the courts for civil actions
+- **Changes:** none known (checked 2026-12-01). Implementing rules: the [RA 11967 IRR](https://www.dti.gov.ph/sdm_downloads/implementing-rules-regulations-of-the-internet-transactions-act-of-2023) implements this Act; read the current rules there, this file does not restate them.
+- **See a lawyer when:** before you set a repair, replacement or refund policy; when a consumer asks for a repair, replacement or refund; when you receive a civil action or an administrative complaint arising from a sale.
+- **Read:** [RA 11967](https://github.com/lexifina/philippines-law/tree/main/ra/2023/11967) · definitions: [RA 11967 Sec. 4](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-004.md) · [E-Library page](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/96902) · [LawPhil page](https://lawphil.net/statutes/repacts/ra2023/ra_11967_2023.html) · [RA 7394](https://github.com/lexifina/philippines-law/tree/main/ra/1992/7394)
+
+> Quote — [RA 11967 Sec. 20](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-020.md)
+> In case of defect, malfunction, or loss without the fault of the online consumer, or failure to
+> conform with warranty or any liability of the online merchant or e-retailer arising from the
+> contract, the online consumer shall have the right to pursue repair, replacement, refund or other
+> remedies provided under Republic Act No. 7394 or any existing relevant laws. When the online
+> consumer avails replacement or refund as a remedy, the online merchant is entitled to the return of
+> the original goods delivered, without any cost to the online consumer, within a reasonable period
+> from the receipt thereof, unless otherwise agreed upon by the parties. In case the refund is already
+> paid, but the goods cannot be returned due to the fault of the online consumer, the amount received
+> shall be immediately reimbursed to the online merchant or e-retailer subject to proportionate
+> reduction in price, if appropriate.
+
+> Quote — [RA 11967 Sec. 25](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-025.md)
+> The e-retailer or online merchant shall be primarily liable for indemnifying the online consumer in
+> civil actions or administrative complaints arising from the internet transaction, without prejudice
+> to the imposition of other penalties as may be appropriate under Section 29 of this Act and other
+> laws. The liability of the e-marketplace or digital platform shall be treated as one and the same as
+> the online merchant upon a finding that both are the same entity.
+
+### E-marketplace: identify transactions and collect merchant details before listing
+
+- **Obligation:** Except as otherwise provided in the Act, an e-marketplace (a digital platform whose business is to connect online consumers with online merchants, facilitate the shipment of goods or provide logistics services and post-purchase support within the platform, and otherwise retain oversight over the consummation of the transaction) must ensure that internet transactions on its platform are clearly identifiable as e-commerce transactions, identify the person or persons on whose behalf each transaction is made, and identify any promotional offer, including any discount, premium or gift, with the conditions required to qualify for it accessible, clear and unambiguous; it must also require, as far as practicable, all online merchants, whether foreign or Filipino, to submit before listing the merchant's name, accompanied by at least one valid government identification for individuals or business registration documents for juridical entities, the geographic address where the merchant is located, its contact details, which must include a mobile or landline number and a valid e-mail address, and, where its services are connected with the exercise of a regulated profession, the details of its membership in any professional body or similar relevant institution with which it is registered or otherwise a member; and, except for the identification or registration documents and the contact details, the information so required must be published or posted on the e-marketplace or digital platform for transparency, unless the e-marketplace or digital platform has established means to facilitate communication between online merchants and online consumers or provides a link to the Online Business Database (OBD) on its platform.
+- **Applies when:** `sells-online`: the product is an e-marketplace, a digital platform that connects online consumers with online merchants and retains oversight over the consummation of the transaction.
+- **Cite:** [RA 11967 Sec. 21(a)](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-021.md), [RA 11967 Sec. 21(b)](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-021.md), [RA 11967 Sec. 4(e)](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-004.md)
+- **Agency:** DTI (its E-Commerce Bureau)
+- **Changes:** none known (checked 2026-12-01). Implementing rules: the [RA 11967 IRR](https://www.dti.gov.ph/sdm_downloads/implementing-rules-regulations-of-the-internet-transactions-act-of-2023) implements this Act; read the current rules there, this file does not restate them.
+- **See a lawyer when:** before you launch a platform that connects online merchants with online consumers; before you collect identification or registration documents from merchants; when a subpoena or an order about a merchant or a listing is served on you.
+- **Read:** [RA 11967](https://github.com/lexifina/philippines-law/tree/main/ra/2023/11967) · definitions: [RA 11967 Sec. 4](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-004.md) · [E-Library page](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/96902) · [LawPhil page](https://lawphil.net/statutes/repacts/ra2023/ra_11967_2023.html) · full duties of e-marketplaces: [RA 11967 Sec. 21](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-021.md)
+
+> Quote — [RA 11967 Sec. 21(a)](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-021.md)
+> Except as otherwise provided in this Act, e-marketplace shall: (a) Ensure that the internet
+> transactions on their platform: (1) Are clearly identifiable as an e-commerce transaction; (2)
+> Identify the person or persons on whose behalf the e-commerce transaction is made; and (3) Identify
+> any promotional offer including any discount, premium, of gift, and that conditions required to
+> qualify for it are accessible, clear, and unambiguous.
+
+> Quote — [RA 11967 Sec. 21(b)](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-021.md)
+> (b) Require, s far as practicable, all online merchants, whether foreign or Filipino, to submit the
+> following, prior to listing with their platforms: (1) Name of the online merchant accompanied by at
+> least one (1) valid government identification for individuals or business registration documents for
+> juridical entities; (2) Geographic address where the online merchant is located; (3) Contact details
+> of the online merchant which must include a mobile or landline number and a valid e-mail address;
+> and (4) In instances when the services offered by an online merchant is connected with the exercise
+> of a regulated profession, the details of membership in any professional body or similar relevant
+> institution with which the online merchant is registered or otherwise is a member of. Except for the
+> government identification cards or registration documents mentioned under Section 21(b)(1) and the
+> contact details of the online merchant as required under Section 21(b)(3), the information required
+> under this paragraph shall be published or posted on the e-marketplace or digital platform for
+> transparency, unless the e-marketplace or digital platform established means to facilitate
+> communication between online merchants and online consumers or provides a link to the OBD on their
+> platform.
+
+> Quote — [RA 11967 Sec. 4(e)](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-004.md)
+> (e) E-marketplace refers to digital platforms whose business is to connect online consumers with
+> online merchants, facilitate the shipment of goods or provide logistics services and post-purchase
+> support within such platforms, and otherwise retains oversight over the consummation of the
+> transaction;
+
+### E-marketplaces and other digital platforms: require name, price, description and condition in every product offer
+
+- **Obligation:** Except as otherwise provided in the Act, an e-marketplace must require all online merchants to clearly indicate, in their product offers online and regardless of the nature of the goods and services, the name and brand of the goods or services, the price, the description and the condition; and other digital platforms that do not retain oversight over the consummation of the transaction must require online merchants to indicate, in their product offers online and regardless of the nature of the goods and services, the name and brand of the goods or services, the price, the description, the condition and the contact information of the online merchant.
+- **Applies when:** `sells-online`: the product lets online merchants list goods or services on it, as an e-marketplace or as another digital platform.
+- **Cite:** [RA 11967 Sec. 21(g)](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-021.md), [RA 11967 Sec. 22(c)](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-022.md)
+- **Agency:** DTI (its E-Commerce Bureau)
+- **Changes:** none known (checked 2026-12-01). Implementing rules: the [RA 11967 IRR](https://www.dti.gov.ph/sdm_downloads/implementing-rules-regulations-of-the-internet-transactions-act-of-2023) implements this Act; read the current rules there, this file does not restate them.
+- **See a lawyer when:** before you launch a platform that lets online merchants list goods or services; when a merchant's listing is reported to you or removed.
+- **Read:** [RA 11967](https://github.com/lexifina/philippines-law/tree/main/ra/2023/11967) · definitions: [RA 11967 Sec. 4](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-004.md) · [E-Library page](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/96902) · [LawPhil page](https://lawphil.net/statutes/repacts/ra2023/ra_11967_2023.html) · [RA 11967 Sec. 22](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-022.md)
+
+> Quote — [RA 11967 Sec. 21(g)](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-021.md)
+> Except as otherwise provided in this Act, e-marketplace shall:
+
+> Quote — [RA 11967 Sec. 21(g)](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-021.md)
+> (g) Require all online merchants to clearly indicate the following in their product offers online,
+> regardless of the nature of the goods and services: (1) Name and brand of the goods or services; (2)
+> Price; (3) Description; and (4) Condition.
+
+> Quote — [RA 11967 Sec. 22(c)](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-022.md)
+> Other digital platforms that do not retain oversight over the consummation of the transaction shall
+> have the following obligations:
+
+> Quote — [RA 11967 Sec. 22(c)](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-022.md)
+> (c) Require online merchants to indicate the following in their product offers online, regardless of
+> the nature of the goods and services: (1) Name and brand of the goods or services; (2) Price; (3)
+> Description; (4) Condition; and (5) Contact information of the online merchant;
+
+### Do not sell or lease unsafe or illegal goods or services online; such listings can be taken down
+
+- **Obligation:** An online merchant or e-retailer that sells, leases or allows the sale or lease of goods or services, whether digital or not, that are imminently injurious, unsafe, dangerous, or illegally done through the internet is punished under the laws, rules and regulations that prohibit or regulate such acts; and the DTI Secretary, after investigation or verification, may issue an ex parte takedown order directing the removal of a listing or offer on a webpage, platform or application, regardless of the intended nature of the transaction, on the grounds the section lists, one of which is the sale or lease of goods or services prohibited or regulated under existing laws, such as endangered animals, illicit drugs, fireworks and other explosives, and counterfeit goods, provided that the prohibited nature of the goods and services is apparent from the photo or description in the post.
+- **Applies when:** `sells-online`: the product is an online merchant or e-retailer, or hosts the listings or offers of one.
+- **Cite:** [RA 11967 Sec. 29(a)](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-029.md), [RA 11967 Sec. 15(a)](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-015.md)
+- **Agency:** DTI (its E-Commerce Bureau)
+- **Changes:** none known (checked 2026-12-01). Implementing rules: the [RA 11967 IRR](https://www.dti.gov.ph/sdm_downloads/implementing-rules-regulations-of-the-internet-transactions-act-of-2023) implements this Act; read the current rules there, this file does not restate them.
+- **See a lawyer when:** before you list goods or services that are regulated, restricted or may be unsafe; when you receive a DTI takedown order or a cease and desist order from any government agency.
+- **Read:** [RA 11967](https://github.com/lexifina/philippines-law/tree/main/ra/2023/11967) · definitions: [RA 11967 Sec. 4](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-004.md) · [E-Library page](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/96902) · [LawPhil page](https://lawphil.net/statutes/repacts/ra2023/ra_11967_2023.html) · [RA 11967 Sec. 15](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-015.md) · [RA 11967 Sec. 27](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-027.md)
+
+> Quote — [RA 11967 Sec. 29(a)](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-029.md)
+> (a) An online merchant or e-retailer that sells, leases or allows the sale or lease of goods or
+> services, whether digital or not, that are imminently injurious, unsafe, dangerous, or illegally
+> done through the internet shall be punished under the laws, rules and regulations that prohibit or
+> regulate such acts.
+
+> Quote — [RA 11967 Sec. 15(a)](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-015.md)
+> The DTI Secretary, after investigation or verification, may issue an ex parte takedown order
+> directing the removal of a listing or offer on a webpage, platform or application, regardless of the
+> intended nature of the transaction, when any of the following is present: (a) Sale or lease of goods
+> or services which are prohibited or regulated under existing laws such as endangered animals,
+> illicit drugs, fireworks and other explosives, and counterfeit goods: Provided, That the prohibited
+> nature of the goods and services is apparent from the photo or description in the post;
+
+### Do not use deceptive sales acts or practices
+
+- **Obligation:** A deceptive act or practice by a seller or supplier in connection with a consumer transaction violates the Consumer Act whether it occurs before, during or after the transaction, and an act or practice is deemed deceptive whenever the producer, manufacturer, supplier or seller, through concealment, false representation or fraudulent manipulation, induces a consumer to enter into a sales or lease transaction of any consumer product or service; without limiting that, the act or practice of a seller or supplier is deceptive when it represents that a consumer product or service has the sponsorship, approval, performance, characteristics, ingredients, accessories, uses, or benefits it does not have; that it is of a particular standard, quality, grade, style, or model when in fact it is not; that a consumer product is new, original or unused when in fact it is in a deteriorated, altered, reconditioned, reclaimed or second-hand state; that it is available to the consumer for a reason that is different from the fact; that it has been supplied in accordance with the previous representation when in fact it is not; that it can be supplied in a quantity greater than the supplier intends; that a service, or repair of a consumer product, is needed when in fact it is not; that a specific price advantage of a consumer product exists when in fact it does not; that the sales act or practice involves or does not involve a warranty, a disclaimer of warranties, particular warranty terms or other rights, remedies or obligations, if the indication is false; or that the seller or supplier has a sponsorship, approval, or affiliation he does not have; and an online merchant or e-retailer found guilty of any deceptive, unfair or unconscionable sales act or practice done through the internet is, in addition to the penalties imposed under [RA 7394](https://github.com/lexifina/philippines-law/tree/main/ra/1992/7394), punished with the administrative fines the DTI imposes under [RA 11967 Sec. 29(b)](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-029.md).
+- **Applies when:** `sells-online`: the product sells consumer products or services to consumers.
+- **Cite:** [RA 7394 Art. 50](https://github.com/lexifina/philippines-law/blob/main/ra/1992/7394/art-050.md), [RA 11967 Sec. 29(b)](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-029.md)
+- **Agency:** DTI ([RA 7394 Art. 49](https://github.com/lexifina/philippines-law/blob/main/ra/1992/7394/art-049.md))
+- **Changes:** none known (checked 2026-12-01).
+- **See a lawyer when:** before you publish product claims, prices, discounts or warranty terms; when a consumer, the DTI or another agency says a sales act or practice was deceptive, unfair or unconscionable.
+- **Read:** [RA 7394](https://github.com/lexifina/philippines-law/tree/main/ra/1992/7394) · definitions of consumer, consumer products and services and consumer transaction: [RA 7394 Art. 4](https://github.com/lexifina/philippines-law/blob/main/ra/1992/7394/art-004.md) · unfair or unconscionable sales acts: [RA 7394 Art. 52](https://github.com/lexifina/philippines-law/blob/main/ra/1992/7394/art-052.md) · Consumer Act violations through electronic data messages or electronic documents: [RA 8792 Sec. 33(c)](https://github.com/lexifina/philippines-law/blob/main/ra/2000/8792/sec-033.md) · [E-Library page](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/3302) · [LawPhil page](https://lawphil.net/statutes/repacts/ra1992/ra_7394_1992.html)
+
+> Quote — [RA 7394 Art. 50](https://github.com/lexifina/philippines-law/blob/main/ra/1992/7394/art-050.md)
+> A deceptive act or practice by a seller or supplier in connection with a consumer transaction
+> violates this Act whether it occurs before, during or after the transaction. An act or practice
+> shall be deemed deceptive whenever the producer, manufacturer, supplier or seller, through
+> concealment, false representation or fraudulent manipulation, induces a consumer to enter into a
+> sales or lease transaction of any consumer product or service. Without limiting the scope of the
+> above paragraph, the act or practice of a seller or supplier is deceptive when it represents that:
+> a. a consumer product or service has the sponsorship, approval, performance, characteristics,
+> ingredients, accessories, uses, or benefits it does not have; b. a consumer product or service is of
+> a particular standard, quality, grade, style, or model when in fact it is not; c. a consumer product
+> is new, original or unused, when in fact, it is in a deteriorated, altered, reconditioned, reclaimed
+> or second-hand state; d. a consumer product or service is available to the consumer for a reason
+> that is different from the fact; e. a consumer product or service has been supplied in accordance
+> with the previous representation when in fact it is not; f. a consumer product or service can be
+> supplied in a quantity greater than the supplier intends; g. a service, or repair of a consumer
+> product is needed when in fact it is not; h. a specific price advantage of a consumer product exists
+> when in fact it does not; i. the sales act or practice involves or does not involve a warranty, a
+> disclaimer of warranties, particular warranty terms or other rights, remedies or obligations if the
+> indication is false; and j. the seller or supplier has a sponsorship, approval, or affiliation he
+> does not have.
+
+> Quote — [RA 11967 Sec. 29(b)](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-029.md)
+> The DTI shall impose the following administrative fines as penalty against:
+
+> Quote — [RA 11967 Sec. 29(b)](https://github.com/lexifina/philippines-law/blob/main/ra/2023/11967/sec-029.md)
+> (b) An online merchant or e-retailer found guilty of any deceptive, unfair or unconscionable sales
+> act or practice, done through the internet, shall be, in addition to the penalties imposed under
+> Republic Act No. 7394, punished with:
+
+### Do not publish false, deceptive or misleading advertisements
+
+- **Obligation:** It is unlawful for any person to disseminate or to cause the dissemination of any false, deceptive or misleading advertisement by Philippine mail or in commerce by print, radio, television, outdoor advertisement or other medium for the purpose of inducing or which is likely to induce directly or indirectly the purchase of consumer products or services; an advertisement is false, deceptive or misleading if it is not in conformity with the provisions of the Consumer Act or if it is misleading in a material respect, and in determining whether it is, account is taken, among other things, not only of the representations made or any combination of them but also of the extent to which the advertisement fails to reveal material facts in the light of such representations, or materials with respect to consequences which may result from the use or application of the consumer products or services to which the advertisement relates under the conditions prescribed in the advertisement, or under such conditions as are customary or usual.
+- **Applies when:** `sells-online`: the product advertises consumer products or services to induce their purchase.
+- **Cite:** [RA 7394 Art. 110](https://github.com/lexifina/philippines-law/blob/main/ra/1992/7394/art-110.md)
+- **Agency:** DTI, and the Department of Health for food, drugs, cosmetics, devices and hazardous substances ([RA 7394 Art. 109](https://github.com/lexifina/philippines-law/blob/main/ra/1992/7394/art-109.md))
+- **Changes:** none known (checked 2026-12-01).
+- **See a lawyer when:** before you publish an advertisement, store listing or promotion; when the DTI or another agency questions an advertisement.
+- **Read:** [RA 7394](https://github.com/lexifina/philippines-law/tree/main/ra/1992/7394) · definitions of advertisement and advertising: [RA 7394 Art. 4](https://github.com/lexifina/philippines-law/blob/main/ra/1992/7394/art-004.md) · [E-Library page](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/3302) · [LawPhil page](https://lawphil.net/statutes/repacts/ra1992/ra_7394_1992.html)
+
+> Quote — [RA 7394 Art. 110](https://github.com/lexifina/philippines-law/blob/main/ra/1992/7394/art-110.md)
+> It shall be unlawful for any person to disseminate or to cause the dissemination of any false,
+> deceptive or misleading advertisement by Philippine mail or in commerce by print, radio, television,
+> outdoor advertisement or other medium for the purpose of inducing or which is likely to induce
+> directly or indirectly the purchase of consumer products or services. An advertisement shall be
+> false, deceptive or misleading if it is not in conformity with the provisions of this Act or if it
+> is misleading in a material respect. In determining whether any advertisement is false, deceptive or
+> misleading, there shall be taken into account, among other things, not only representations made or
+> any combination thereof, but also the extent to which the advertisement fails to reveal material
+> facts in the light of such representations, or materials with respect to consequences which may
+> result from the use or application of consumer products or services to which the advertisement
+> relates under the conditions prescribed in said advertisement, or under such conditions as are
+> customary or usual.
+
+### Electronic data messages and electronic contracts are not denied validity solely for being electronic
+
+- **Obligation:** Information is not denied validity or enforceability solely on the ground that it is in the form of an electronic data message purporting to give rise to such legal effect, or that it is merely incorporated by reference in that electronic data message; and, except as otherwise agreed by the parties, an offer, the acceptance of an offer and such other elements required under existing laws for the formation of contracts may be expressed in, demonstrated and proved by means of electronic data messages or electronic documents, and no contract is denied validity or enforceability on the sole ground that it is in the form of an electronic data message or electronic document, or that any or all of the elements required under existing laws for the formation of the contracts is expressed, demonstrated and proved by means of electronic data messages or electronic documents.
+- **Applies when:** `sells-online`: the product forms contracts or exchanges information with customers by electronic data messages or electronic documents.
+- **Cite:** [RA 8792 Sec. 6](https://github.com/lexifina/philippines-law/blob/main/ra/2000/8792/sec-006.md), [RA 8792 Sec. 16(1)](https://github.com/lexifina/philippines-law/blob/main/ra/2000/8792/sec-016.md)
+- **Agency:** DTI, Department of Budget and Management and Bangko Sentral ng Pilipinas (BSP), which [RA 8792 Sec. 34](https://github.com/lexifina/philippines-law/blob/main/ra/2000/8792/sec-034.md) empowers to enforce the Act
+- **Changes:** none known (checked 2026-12-01). Implementing rules: the [RA 8792 IRR](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/10/40847) implements this Act; read the current rules there, this file does not restate them.
+- **See a lawyer when:** before you draft the terms of an electronic contract; before you rely on an electronic message or contract in a dispute.
+- **Read:** [RA 8792](https://github.com/lexifina/philippines-law/tree/main/ra/2000/8792) · [E-Library page](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/3888) · [LawPhil page](https://lawphil.net/statutes/repacts/ra2000/ra_8792_2000.html) · scope: [RA 8792 Sec. 4](https://github.com/lexifina/philippines-law/blob/main/ra/2000/8792/sec-004.md)
+
+> Quote — [RA 8792 Sec. 6](https://github.com/lexifina/philippines-law/blob/main/ra/2000/8792/sec-006.md)
+> Information shall not be denied validity or enforceability solely on the ground that it is in the
+> form of an electronic data message purporting to give rise to such legal effect, or that it is
+> merely incorporated by reference in that electronic data message.
+
+> Quote — [RA 8792 Sec. 16(1)](https://github.com/lexifina/philippines-law/blob/main/ra/2000/8792/sec-016.md)
+> Except as otherwise agreed by the parties, an offer, the acceptance of an offer and such other
+> elements required under existing laws for the formation of contracts may be expressed in,
+> demonstrated and proved by means of electronic data messages or electronic documents and no contract
+> shall be denied validity or enforceability on the sole ground that it is in the form of an
+> electronic data message or electronic document, or that any or all of the elements required under
+> existing laws for the formation of the contracts is expressed, demonstrated and proved by means of
+> electronic data messages or electronic documents.
+
+### Electronic documents and electronic signatures: the Act's conditions for equivalence to a writing and a signature
+
+- **Obligation:** Electronic documents have the legal effect, validity or enforceability of any other document or legal writing, and where the law requires a document to be in writing, that requirement is met by an electronic document if it maintains its integrity and reliability and can be authenticated so as to be usable for subsequent reference, in that it has remained complete and unaltered, apart from the addition of any endorsement and any authorized change, or any change which arises in the normal course of communication, storage and display, and it is reliable in the light of the purpose for which it was generated and in the light of all relevant circumstances; and an electronic signature on an electronic document is equivalent to the signature of a person on a written document if it is an electronic signature and is proved by showing that a prescribed procedure, not alterable by the parties interested in the electronic document, existed under which a method is used to identify the party sought to be bound and to indicate that party's access to the electronic document necessary for his consent or approval through the electronic signature; the method is reliable and appropriate for the purpose for which the electronic document was generated or communicated, in the light of all circumstances, including any relevant agreement; it is necessary for the party sought to be bound, in order to proceed further with the transaction, to have executed or provided the electronic signature; and the other party is authorized and enabled to verify the electronic signature and to make the decision to proceed with the transaction authenticated by the same.
+- **Applies when:** `sells-online`: the product keeps records, or collects signatures or approvals, as electronic documents or electronic signatures.
+- **Cite:** [RA 8792 Sec. 7(a)](https://github.com/lexifina/philippines-law/blob/main/ra/2000/8792/sec-007.md), [RA 8792 Sec. 8](https://github.com/lexifina/philippines-law/blob/main/ra/2000/8792/sec-008.md)
+- **Agency:** DTI, Department of Budget and Management and Bangko Sentral ng Pilipinas (BSP), which [RA 8792 Sec. 34](https://github.com/lexifina/philippines-law/blob/main/ra/2000/8792/sec-034.md) empowers to enforce the Act
+- **Changes:** none known (checked 2026-12-01). Implementing rules: the [RA 8792 IRR](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/10/40847) implements this Act; read the current rules there, this file does not restate them.
+- **See a lawyer when:** before you use an electronic signature on a document a law says must be executed in a particular form; before you rely on an electronic document or signature in a dispute.
+- **Read:** [RA 8792](https://github.com/lexifina/philippines-law/tree/main/ra/2000/8792) · [E-Library page](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/3888) · [LawPhil page](https://lawphil.net/statutes/repacts/ra2000/ra_8792_2000.html) · [RA 8792 Sec. 9](https://github.com/lexifina/philippines-law/blob/main/ra/2000/8792/sec-009.md) · [RA 8792 Sec. 7](https://github.com/lexifina/philippines-law/blob/main/ra/2000/8792/sec-007.md)
+
+> Quote — [RA 8792 Sec. 7(a)](https://github.com/lexifina/philippines-law/blob/main/ra/2000/8792/sec-007.md)
+> Electronic documents shall have the legal effect, validity or enforceability as any other document
+> or legal writing, and - a. Where the law requires a document to be in writing, that requirement is
+> met by an electronic document if the said electronic document maintains its integrity and
+> reliability and can be authenticated so as to be usable for subsequent reference, in that - i. The
+> electronic document has remained complete and unaltered, apart from the addition of any endorsement
+> and any authorized change, or any change which arises in the normal course of communication, storage
+> and display; and ii. The electronic document is reliable in the light of the purpose for which it
+> was generated and in the light of all relevant circumstances.
+
+> Quote — [RA 8792 Sec. 8](https://github.com/lexifina/philippines-law/blob/main/ra/2000/8792/sec-008.md)
+> An electronic signature on the electronic document shall be equivalent to the signature of a person
+> on a written document if the signature is an electronic signature and proved by showing that a
+> prescribed procedure, not alterable by the parties interested in the electronic document, existed
+> under which - a. A method is used to identify the party sought to be bound and to indicate said
+> party's access to the electronic document necessary for his consent or approval through the
+> electronic signature; b. Said method is reliable and appropriate for the purpose for which the
+> electronic document was generated or communicated, in the light of all circumstances, including any
+> relevant agreement; c. It is necessary for the party sought to be bound, in order to proceed further
+> with the transaction, to have executed or provided the electronic signature; and d. The other party
+> is authorized and enabled to verify the electronic signature and to make the decision to proceed
+> with the transaction authenticated by the same.

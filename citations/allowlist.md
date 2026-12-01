@@ -12,5 +12,7 @@ Sources the reference files may cite by link only, because `scripts/check_citati
 | IC Memorandum Circular 2023-02 | https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/96935 | IRR; lexifina holds statutes only |
 | CDA Memorandum Circular 2023-14 | https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/96961 | IRR; lexifina holds statutes only |
 | RA 10173 IRR | https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/70735 | IRR; lexifina holds statutes only |
+| RA 11967 IRR | https://www.dti.gov.ph/sdm_downloads/implementing-rules-regulations-of-the-internet-transactions-act-of-2023 | IRR; lexifina holds statutes only |
+| RA 8792 IRR | https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/10/40847 | IRR; lexifina holds statutes only |
 | NPC Circular 16-03 | https://privacy.gov.ph/wp-content/uploads/2022/01/sgd-npc-circular-16-03-personal-data-breach-management.pdf | NPC issuance; lexifina holds statutes only |
 | NPC Circular 2022-04 | https://privacy.gov.ph/wp-content/uploads/2023/05/Circular-2022-04-2.pdf | NPC issuance; lexifina holds statutes only |
