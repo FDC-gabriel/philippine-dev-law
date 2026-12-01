@@ -19,6 +19,7 @@ Sources the reference files may cite by link only, because `scripts/check_citati
 | Disini v. Secretary of Justice | https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/56650 | Court decision (G.R. No. 203335); lexifina holds statutes only |
 | Revised Penal Code | https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/28/20426 | Act No. 3815: lexifina holds it under act/1932/3815, but the citation checker resolves only RA, PD, EO, BP and CA keys |
 | Act No. 3883 | https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/28/19436 | Business Name Law: lexifina holds it under act/1931/3883, but the citation checker resolves only RA, PD, EO, BP and CA keys |
+| Act No. 4147 | https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/28/15363 | Amends Sec. 1 of Act No. 3883; not in lexifina's record, and the citation checker resolves only RA, PD, EO, BP and CA keys |
 | RA 10951 | https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/78880 | Not in lexifina's record |
 | BSP MORPS | https://www.bsp.gov.ph/Regulations/MORPS/MORPS.pdf | BSP Manual of Regulations for Payment Systems (implements RA 11127); lexifina holds statutes only |
 | BSP Circular 1160 | https://www.bsp.gov.ph/Regulations/Issuances/2022/1160.pdf | BSP IRR of RA 11765 (Regulations on Financial Consumer Protection); lexifina holds statutes only |
