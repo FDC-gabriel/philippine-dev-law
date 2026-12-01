@@ -347,6 +347,42 @@ class CitationRulesTest(unittest.TestCase):
         self.assertEqual(rules(run(body, head, {"RA 8293": ELIBRARY})), [1])
 
 
+class ReferenceLinkTest(unittest.TestCase):
+    """Rules 1 and 4 cover Cite fields, quote headers and source-keyed labels only."""
+
+    CITE = obligation("RA 10173 Sec. 16", URL)
+
+    def test_read_link_with_free_label_is_not_a_citation(self):
+        for label, url in (("pribado", "https://github.com/reiinnprojects/pribado"),
+                           ("LawPhil page", "https://lawphil.net/statutes/repacts/")):
+            with self.subTest(label=label):
+                body = self.CITE + f"- **Read:** [{label}]({url})\n"
+                self.assertEqual(rules(run(body)), [])
+
+    def test_cite_field_link_with_free_label_fails(self):
+        body = obligation("LawPhil page", "https://lawphil.net/statutes/repacts/")
+        self.assertEqual(rules(run(body)), [1])
+
+    def test_wrapped_cite_field_links_are_all_checked(self):
+        body = self.CITE + "  [LawPhil page](https://lawphil.net/statutes/repacts/)\n"
+        self.assertEqual(rules(run(body)), [1])
+
+    def test_act_key_label_in_read_still_checked(self):
+        body = self.CITE + f"- **Read:** [RA 10173 Sec. 99]({URL99})\n"
+        self.assertEqual(rules(run(body)), [1])
+
+    def test_allowlist_key_label_in_read_still_needs_sources(self):
+        body = self.CITE + f"- **Read:** [NPC Circular 16-03]({ELIBRARY})\n"
+        allowed = {"NPC Circular 16-03": ELIBRARY}
+        self.assertEqual(rules(run(body, allowlist=allowed)), [4])
+
+    def test_free_link_not_required_in_sources(self):
+        # A free-label link to another act's lexifina file: not a citation, so
+        # neither rule 1 (label shape) nor rule 4 (RA 10175 is not in sources).
+        body = self.CITE + f"\nSee [the cybercrime text]({URL_4}).\n"
+        self.assertEqual(rules(run(body)), [])
+
+
 class QuoteRulesTest(unittest.TestCase):
     LINES = (
         "The personal  information controller must",

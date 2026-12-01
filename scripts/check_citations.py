@@ -310,9 +310,25 @@ def check_reference(
     def report(line: int, rule: int, message: str, warning: bool = False) -> None:
         problems.append(Problem(name, line, rule, message, warning))
 
+    quotes = [q for ob in ref.obligations for q in ob.quotes] + ref.stray_quotes
+
+    # Why this way: a Read or prose link such as [pribado](https://github.com/...)
+    # points at a tool or a source page; it is not a citation and must not need an
+    # allowlist row or a sources entry. A link is a citation when it sits in a Cite
+    # field or a quote header (those stay strict, whatever the label), or when its
+    # label starts with an act key or an allowlist key. Links are matched by
+    # (label, url) so every occurrence is still reported on its own line.
+    in_cite = {(m[1], m[2]) for ob in ref.obligations
+               for m in LINK.finditer(ob.fields.get("Cite", ""))}
+    in_cite |= {(q.citation.label, q.citation.url) for q in quotes}
+
     # Rule 1, and the keys rules 4 and 7 need.
     cited: dict[str, int] = {}
     for cite in ref.citations:
+        names_a_source = (ACT_KEY.match(cite.label)
+                          or _allowlist_key(cite.label, allowlist))
+        if (cite.label, cite.url) not in in_cite and not names_a_source:
+            continue
         key, message = _check_citation(cite, lexifina, allowlist)
         if message:
             report(cite.line, 1, message)
@@ -322,7 +338,6 @@ def check_reference(
             cited.setdefault(key, cite.line)
 
     # Rule 2, over obligation quotes and stray quotes alike.
-    quotes = [q for ob in ref.obligations for q in ob.quotes] + ref.stray_quotes
     for quote in quotes:
         if not LEX_FILE.fullmatch(quote.citation.url):
             report(quote.line, 2, "a quote must cite a lexifina provision file")
