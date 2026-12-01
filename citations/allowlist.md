@@ -18,3 +18,4 @@ Sources the reference files may cite by link only, because `scripts/check_citati
 | NPC Circular 2022-04 | https://privacy.gov.ph/wp-content/uploads/2023/05/Circular-2022-04-2.pdf | NPC issuance; lexifina holds statutes only |
 | Disini v. Secretary of Justice | https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/56650 | Court decision (G.R. No. 203335); lexifina holds statutes only |
 | Revised Penal Code | https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/28/20426 | Act No. 3815: lexifina holds it under act/1932/3815, but the citation checker resolves only RA, PD, EO, BP and CA keys |
+| RA 10951 | https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/78880 | Not in lexifina's record |
