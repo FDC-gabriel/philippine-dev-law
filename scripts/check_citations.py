@@ -18,6 +18,21 @@ from pathlib import Path
 
 ACT_KEY = re.compile(r"\b(?:RA|PD|EO|BP|CA) \d+")
 
+# Why this way: ACT_KEY is the canonical form a citation label starts with. Rule 6
+# also reads the other ways an author names an act, so a mention cannot dodge the
+# check by spelling: "Republic Act No. 10173", "R.A. 10173", "ra 10173" and a
+# non-breaking space in "RA 10173" (an editor inserts one when it wraps a line).
+MENTION = re.compile(
+    r"\b(?:(?:RA|PD|EO|BP|CA)[ \u00a0]+\d+"
+    r"|Republic[ \u00a0]+Act[ \u00a0]+No\.?[ \u00a0]*\d+"
+    r"|R\.A\.[ \u00a0]*\d+)",
+    re.IGNORECASE,
+)
+
+# The seven fields every obligation has, once each, written `- **<Name>:**`.
+FIELD_NAMES = ("Obligation", "Applies when", "Cite", "Agency", "Changes",
+               "See a lawyer when", "Read")
+
 # Why this way: label and URL are matched together so a bare-mention scan can
 # drop the whole link. Labels never hold `]` and URLs never hold `)` or spaces.
 LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
@@ -28,6 +43,11 @@ HEADING = re.compile(r"^(#{1,3}) (.*\S)\s*$")
 # whichever their editor gives them, and a header the parser skips would turn
 # a quote into plain prose that no check ever sees.
 QUOTE_HEAD = re.compile(r"^>\s*Quote [\u2014\u2013-] \[([^\]]+)\]\(([^)\s]+)\)\s*$")
+# Why this way: a bold bullet in any spelling (`* **x**`, `- **x**:`, `- **x :**`),
+# so a field written slightly wrong is seen as a field gone wrong, not as prose.
+FIELD_LIKE = re.compile(r"^\s*[-*]\s+\*\*[^*]+\*\*")
+# A line that starts a quote but is not a well-formed header.
+BAD_QUOTE_HEAD = re.compile(r"^>\s*Quote", re.IGNORECASE)
 LIST_ITEM = re.compile(r"^\s+-\s+(.*\S)\s*$")
 FRONT_KEY = re.compile(r"^([A-Za-z0-9_-]+):\s*(.*\S)?\s*$")
 
@@ -52,6 +72,11 @@ class Obligation:
     line: int
     fields: dict[str, str]
     quotes: list[Quote]
+    # Why this way: every line each field covers (bullets and wrapped lines, over
+    # all bullets of that name). Rules 1 and 4 ask "is this link in the Cite
+    # field?" by line number, because re-reading the joined field text misparses
+    # an unclosed `[` and loses a second Cite bullet.
+    field_lines: dict[str, list[int]] = field(default_factory=dict)
 
 
 @dataclass
@@ -63,6 +88,8 @@ class Reference:
     # Why this way: a quote outside any obligation is kept, not dropped, so
     # the checker can still verify it and nothing in the file escapes unseen.
     stray_quotes: list[Quote] = field(default_factory=list)
+    # Rule 8 findings the parser sees while it reads lines: (line, message).
+    shape: list[tuple[int, str]] = field(default_factory=list)
 
 
 def _parse_front(lines: list[str]) -> dict[str, str | list[str]]:
@@ -106,13 +133,16 @@ def parse_reference(text: str) -> Reference:
         body_start = close + 1
 
     citations: list[Citation] = []
-    bare_mentions: list[tuple[int, str]] = []
+    mentions: list[tuple[int, str]] = []
     for i in range(body_start, len(lines)):
         for link in LINK.finditer(lines[i]):
             citations.append(Citation(link.group(1), link.group(2), i + 1))
         outside_links = LINK.sub(" ", lines[i])
-        bare_mentions += [(i + 1, m.group(0)) for m in ACT_KEY.finditer(outside_links)]
+        mentions += [(i + 1, m.group(0)) for m in MENTION.finditer(outside_links)]
 
+    shape: list[tuple[int, str]] = []
+    # 1-based lines of quote bodies: law text, so no rule 6 and no link-shape check.
+    body_lines: set[int] = set()
     obligations: list[Obligation] = []
     stray_quotes: list[Quote] = []
     current: Obligation | None = None
@@ -134,8 +164,18 @@ def parse_reference(text: str) -> Reference:
                 current = Obligation(heading.group(2), i + 1, {}, [])
                 obligations.append(current)
         elif current and bullet:
-            open_field = bullet.group(1)
-            current.fields[open_field] = bullet.group(2)
+            open_field, value = bullet.group(1), bullet.group(2)
+            if open_field not in FIELD_NAMES:
+                shape.append((i + 1, f"unknown field {open_field!r}; the fields are "
+                                     + ", ".join(FIELD_NAMES)))
+            elif open_field in current.fields:
+                shape.append((i + 1, f"field {open_field!r} appears more than once"))
+            # Why this way: a repeated field is joined, not overwritten, so every
+            # figure and link in it is still checked while rule 8 reports it.
+            if open_field in current.fields:
+                value = f"{current.fields[open_field]} {value}".strip()
+            current.fields[open_field] = value
+            current.field_lines.setdefault(open_field, []).append(i + 1)
         elif head:
             j = i + 1
             # Why this way: a quote body stops at the next quote header, so
@@ -147,17 +187,45 @@ def parse_reference(text: str) -> Reference:
             citation = Citation(head.group(1), head.group(2), i + 1)
             quote = Quote(citation, " ".join(quoted), i + 1)
             (current.quotes if current else stray_quotes).append(quote)
+            body_lines.update(range(i + 2, j + 1))
             open_field = None
             i = j
             continue
         elif current and open_field and _is_continuation(line):
             joined = current.fields[open_field] + " " + line.strip()
             current.fields[open_field] = joined.strip()
+            current.field_lines[open_field].append(i + 1)
         else:
             open_field = None
+            if BAD_QUOTE_HEAD.match(line):
+                shape.append((i + 1, "a quote header is `> Quote — [label](url)` "
+                                     "and nothing else on the line"))
+                # Its body is quote text too, so it gets no further reports.
+                j = i + 1
+                while (j < len(lines) and lines[j].startswith(">")
+                       and not QUOTE_HEAD.match(lines[j])):
+                    j += 1
+                body_lines.update(range(i + 2, j + 1))
+                i = j
+                continue
+            if current is None:
+                if FIELD_LIKE.match(line):
+                    shape.append((i + 1, "a field bullet belongs under a ### obligation"))
+            elif line.strip():
+                shape.append((i + 1, "inside an obligation a line must be a field "
+                                     "bullet, an indented line continuing the field "
+                                     "above it, or part of a quote"))
         i += 1
 
-    return Reference(front, obligations, citations, bare_mentions, stray_quotes)
+    for i in range(body_start, len(lines)):
+        # Why this way: LINK matches on one line only, so a link split over two
+        # lines is never parsed and its label could hide a bad citation.
+        at = lines[i].rfind("[")
+        if i + 1 not in body_lines and at != -1 and "](" not in lines[i][at:]:
+            shape.append((i + 1, "a link must sit on one line: this [ has no ]( "
+                                 "after it"))
+    bare_mentions = [m for m in mentions if m[0] not in body_lines]
+    return Reference(front, obligations, citations, bare_mentions, stray_quotes, shape)
 
 
 @dataclass
@@ -316,11 +384,10 @@ def check_reference(
     # points at a tool or a source page; it is not a citation and must not need an
     # allowlist row or a sources entry. A link is a citation when it sits in a Cite
     # field or a quote header (those stay strict, whatever the label), or when its
-    # label starts with an act key or an allowlist key. Links are matched by
-    # (label, url) so every occurrence is still reported on its own line.
-    in_cite = {(m[1], m[2]) for ob in ref.obligations
-               for m in LINK.finditer(ob.fields.get("Cite", ""))}
-    in_cite |= {(q.citation.label, q.citation.url) for q in quotes}
+    # label starts with an act key or an allowlist key. Membership is by line, from
+    # the lines the parser says each Cite bullet and its wrapped lines cover.
+    cite_lines = {n for ob in ref.obligations for n in ob.field_lines.get("Cite", [])}
+    strict_lines = cite_lines | {q.line for q in quotes}
 
     # Rule 1, and the keys rules 4 and 7 need.
     cited: dict[str, int] = {}
@@ -333,8 +400,8 @@ def check_reference(
         names_a_source = (ACT_KEY.match(cite.label)
                           or _allowlist_key(cite.label, allowlist))
         if not names_a_source:
-            in_label += [(cite.line, m.group(0)) for m in ACT_KEY.finditer(cite.label)]
-        if (cite.label, cite.url) not in in_cite and not names_a_source:
+            in_label += [(cite.line, m.group(0)) for m in MENTION.finditer(cite.label)]
+        if cite.line not in strict_lines and not names_a_source:
             continue
         key, message = _check_citation(cite, lexifina, allowlist)
         if message:
@@ -411,6 +478,17 @@ def check_reference(
             if key.lower().replace(" ", "-") in known:
                 report(line, 7, f"{key} is in lexifina now; cite it there and "
                                 "drop it from the allowlist", warning=True)
+
+    # Rule 8. The parser reported the line-level findings; the rest are per obligation.
+    for line, message in ref.shape:
+        report(line, 8, message)
+    for ob in ref.obligations:
+        for wanted in FIELD_NAMES:
+            if wanted not in ob.fields:
+                report(ob.line, 8, f"obligation {ob.title!r} has no - **{wanted}:** field")
+        cite_at = ob.field_lines.get("Cite", [])
+        if cite_at and not any(c.line in cite_at for c in ref.citations):
+            report(cite_at[0], 8, "the Cite field holds no link")
 
     # Why this way: line order is the order an editor reads a file, so the CLI
     # can print this list as it is.

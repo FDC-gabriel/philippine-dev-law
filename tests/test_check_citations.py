@@ -189,8 +189,13 @@ def front(area="demo", checked="2026-12-01", reviewed="[]", sources=("RA 10173",
     return "\n".join(lines + ["---", "", ""])
 
 
-def obligation(label, url, text="Keep personal information secure.", quotes=()):
-    out = f"### T\n- **Obligation:** {text}\n- **Cite:** [{label}]({url})\n"
+def obligation(label, url, text="Keep personal information secure.", quotes=(),
+               read="the quote below.", cite_tail=""):
+    """A conforming obligation; Cite sits right after Obligation so it keeps its line."""
+    out = (f"### T\n- **Obligation:** {text}\n- **Cite:** [{label}]({url}){cite_tail}\n"
+           "- **Applies when:** `personal-info`\n- **Agency:** NPC\n"
+           f"- **Changes:** none known\n- **See a lawyer when:** unsure\n"
+           f"- **Read:** {read}\n")
     for quote_label, quote_url, *rows in quotes:
         out += f"\n> Quote — [{quote_label}]({quote_url})\n"
         out += "".join(f"> {row}\n" for row in rows)
@@ -350,54 +355,162 @@ class CitationRulesTest(unittest.TestCase):
 class ReferenceLinkTest(unittest.TestCase):
     """Rules 1 and 4 cover Cite fields, quote headers and source-keyed labels only."""
 
-    CITE = obligation("RA 10173 Sec. 16", URL)
+    def read(self, link):
+        return obligation("RA 10173 Sec. 16", URL, read=link)
 
     def test_read_link_with_free_label_is_not_a_citation(self):
         for label, url in (("pribado", "https://github.com/reiinnprojects/pribado"),
                            ("LawPhil page", "https://lawphil.net/statutes/repacts/")):
             with self.subTest(label=label):
-                body = self.CITE + f"- **Read:** [{label}]({url})\n"
-                self.assertEqual(rules(run(body)), [])
+                self.assertEqual(rules(run(self.read(f"[{label}]({url})"))), [])
 
     def test_cite_field_link_with_free_label_fails(self):
         body = obligation("LawPhil page", "https://lawphil.net/statutes/repacts/")
         self.assertEqual(rules(run(body)), [1])
 
     def test_wrapped_cite_field_links_are_all_checked(self):
-        body = self.CITE + "  [LawPhil page](https://lawphil.net/statutes/repacts/)\n"
+        body = obligation("RA 10173 Sec. 16", URL, cite_tail=(
+            "\n  [LawPhil page](https://lawphil.net/statutes/repacts/)"))
         self.assertEqual(rules(run(body)), [1])
 
     def test_act_key_label_in_read_still_checked(self):
-        body = self.CITE + f"- **Read:** [RA 10173 Sec. 99]({URL99})\n"
-        self.assertEqual(rules(run(body)), [1])
+        self.assertEqual(rules(run(self.read(f"[RA 10173 Sec. 99]({URL99})"))), [1])
 
     def test_allowlist_key_label_in_read_still_needs_sources(self):
-        body = self.CITE + f"- **Read:** [NPC Circular 16-03]({ELIBRARY})\n"
+        body = self.read(f"[NPC Circular 16-03]({ELIBRARY})")
         allowed = {"NPC Circular 16-03": ELIBRARY}
         self.assertEqual(rules(run(body, allowlist=allowed)), [4])
 
     def test_act_key_mid_label_is_bare_mention(self):
         for label in ("see RA 10173", "LawPhil page for RA 10173"):
             with self.subTest(label=label):
-                body = self.CITE + f"- **Read:** [{label}](https://example.org)\n"
+                body = self.read(f"[{label}](https://example.org)")
                 self.assertEqual(rules(run(body)), [6])
 
     def test_act_key_at_label_start_is_not_bare(self):
-        body = self.CITE + f"- **Read:** [RA 10173]({URL_ACT})\n"
-        self.assertEqual(rules(run(body)), [])
+        self.assertEqual(rules(run(self.read(f"[RA 10173]({URL_ACT})"))), [])
 
     def test_label_starting_with_an_allowlist_key_is_not_bare(self):
         # The key itself holds an act key, but the label starts with the whole key.
         key = "BSP Circular 1048 (RA 11127)"
-        body = self.CITE + f"- **Read:** [{key} Sec. 2]({ELIBRARY})\n"
+        body = self.read(f"[{key} Sec. 2]({ELIBRARY})")
         head = front(sources=("RA 10173", key))
         self.assertEqual(rules(run(body, head, {key: ELIBRARY})), [])
 
     def test_free_link_not_required_in_sources(self):
         # A free-label link to another act's lexifina file: not a citation, so
         # neither rule 1 (label shape) nor rule 4 (RA 10175 is not in sources).
-        body = self.CITE + f"\nSee [the cybercrime text]({URL_4}).\n"
+        body = f"See [the cybercrime text]({URL_4}).\n\n" + self.read("none")
         self.assertEqual(rules(run(body)), [])
+
+
+class ObligationShapeTest(unittest.TestCase):
+    """Rule 8: the structure the other rules rely on to find fields and links."""
+
+    GOOD = obligation("RA 10173 Sec. 16", URL)
+    CITE = f"- **Cite:** [RA 10173 Sec. 16]({URL})\n"
+    LAWPHIL = "[LawPhil page](https://lawphil.net/statutes/repacts/)"
+    FIELDS = ("Obligation", "Applies when", "Cite", "Agency", "Changes",
+              "See a lawyer when", "Read")
+
+    def swap_cite(self, new):
+        self.assertIn(self.CITE, self.GOOD)
+        return self.GOOD.replace(self.CITE, new)
+
+    def test_conforming_obligation_passes(self):
+        self.assertEqual(rules(run(self.GOOD)), [])
+
+    def test_missing_field_is_rule_8(self):
+        for name in self.FIELDS:
+            with self.subTest(field=name):
+                rows = self.GOOD.splitlines(keepends=True)
+                body = "".join(r for r in rows if not r.startswith(f"- **{name}:**"))
+                self.assertEqual(rules(run(body)), [8])
+
+    def test_duplicate_cite_bullet_is_rule_8_and_both_are_checked(self):
+        # The second Cite bullet used to overwrite the first and escape rule 1.
+        body = self.swap_cite(self.CITE + f"- **Cite:** {self.LAWPHIL}\n")
+        self.assertEqual(rules(run(body)), [1, 8])
+
+    def test_duplicate_obligation_bullet_keeps_its_figures_in_rule_5(self):
+        once = "- **Obligation:** Keep personal information secure.\n"
+        body = self.GOOD.replace(once, once + "- **Obligation:** Report within 15 days.\n")
+        self.assertEqual(rules(run(body)), [5, 8])
+
+    def test_cite_field_without_a_link_is_rule_8(self):
+        self.assertEqual(rules(run(self.swap_cite("- **Cite:** none\n"))), [8])
+
+    def test_unindented_continuation_is_rule_8(self):
+        # Markdown reads this as part of the Cite bullet; the parser does not.
+        body = self.swap_cite(self.CITE + f"{self.LAWPHIL}\n")
+        self.assertEqual(rules(run(body)), [8])
+
+    def test_unclosed_bracket_before_an_indented_wrap(self):
+        cite = f"- **Cite:** [RA 10173 Sec. 16]({URL}) [as amended,\n  {self.LAWPHIL}\n"
+        # Line 11: the `[` with no `](`; line 12: a free-label link in the Cite field.
+        self.assertEqual(rules(run(self.swap_cite(cite))), [8, 1])
+
+    def test_misnamed_bullets_are_rule_8(self):
+        for bullet in ("- **Cite :** ", "- **Cites:** ", "* **Cite:** ", "- **Cite**: "):
+            with self.subTest(bullet=bullet):
+                body = self.swap_cite(f"{bullet}[RA 10173 Sec. 16]({URL})\n")
+                # The bad bullet itself, and the Cite field the obligation lacks.
+                self.assertEqual(rules(run(body)), [8, 8])
+
+    def test_cite_bullet_under_a_section_heading_is_rule_8(self):
+        body = self.GOOD + f"\n## Notes\n\n- **Cite:** {self.LAWPHIL}\n"
+        self.assertEqual(rules(run(body)), [8])
+
+    def test_field_bullet_before_any_obligation_is_rule_8(self):
+        self.assertEqual(rules(run("- **Note:** x\n\n" + self.GOOD)), [8])
+
+    def test_prose_inside_an_obligation_is_rule_8(self):
+        self.assertEqual(rules(run(self.GOOD + "\nSome closing words.\n")), [8])
+
+    def test_quote_header_with_trailing_text_is_rule_8(self):
+        body = self.GOOD + f"\n> Quote — {self.LAWPHIL} excerpt\n> Some text.\n"
+        self.assertEqual(rules(run(body)), [8])
+
+    def test_link_split_across_lines_is_rule_8(self):
+        body = obligation("RA 10173 Sec. 16", URL,
+                          read="[a link that\n  wraps](https://example.org)")
+        self.assertEqual(rules(run(body)), [8])
+
+    def test_brackets_in_a_quote_body_are_not_split_links(self):
+        body = obligation("RA 10173 Sec. 20", URL20,
+                          quotes=[("RA 10173 Sec. 20", URL20, "text with a [bracket")])
+        self.assertEqual(rules(run(body)), [2])  # not verbatim, but no rule 8
+
+    def test_parser_records_the_lines_each_field_covers(self):
+        ref = parse_reference("### T\n- **Cite:** a\n  b\n- **Agency:** NPC\n")
+        self.assertEqual(ref.obligations[0].field_lines,
+                         {"Cite": [2, 3], "Agency": [4]})
+
+
+class MentionSpellingTest(unittest.TestCase):
+    """Rule 6 reads the ways an author writes an act key, outside quote bodies."""
+
+    GOOD = obligation("RA 10173 Sec. 16", URL)
+
+    def test_spellings_are_bare_mentions(self):
+        for text in ("Republic Act No. 10173", "Republic Act No 10173", "R.A. 10173",
+                     "ra 10173", "RA\u00a010173"):
+            with self.subTest(text=text):
+                self.assertEqual(rules(run(f"See {text}.\n\n" + self.GOOD)), [6])
+
+    def test_spelling_inside_a_non_citation_label_is_bare(self):
+        body = obligation("RA 10173 Sec. 16", URL,
+                          read="[LawPhil page for Republic Act No. 10173](https://example.org)")
+        self.assertEqual(rules(run(body)), [6])
+
+    def test_spelling_in_a_quote_body_is_not_bare(self):
+        # The law's own text says "Republic Act No. 9775"; it is quoted, not mentioned.
+        body = obligation("RA 10175 Sec. 4", URL_4, quotes=[(
+            "RA 10175 Sec. 4", URL_4,
+            "punishable by Republic Act No. 9775 or the Anti-Child Pornography Act of 2009",
+        )])
+        head = front(sources=("RA 10173", "RA 10175"))
+        self.assertEqual(rules(run(body, head)), [])
 
 
 class QuoteRulesTest(unittest.TestCase):
@@ -572,7 +685,7 @@ class FigureRulesTest(unittest.TestCase):
 
 class BareMentionAndWarningTest(unittest.TestCase):
     def test_bare_mention_fails(self):
-        body = obligation("RA 10173 Sec. 16", URL) + "\nAlso see RA 10175.\n"
+        body = "Also see RA 10175.\n\n" + obligation("RA 10173 Sec. 16", URL)
         self.assertEqual(rules(run(body)), [6])
 
     def test_allowlisted_act_now_in_lexifina_warns(self):
@@ -658,11 +771,11 @@ class MainTest(unittest.TestCase):
         self.assertEqual(err, "")
 
     def test_main_returns_1_on_problem(self):
-        body = obligation("RA 10173 Sec. 16", URL) + "\nAlso see RA 10175.\n"
+        body = "Also see RA 10175.\n\n" + obligation("RA 10173 Sec. 16", URL)
         ref = self.write("demo.md", front() + body)
         code, out, _ = self.check(ref)
         self.assertEqual(code, 1)
-        self.assertIn(f"{ref}:13: rule 6: ", out)
+        self.assertIn(f"{ref}:9: rule 6: ", out)
         self.assertIn("checked 1 file(s)", out)
 
     def test_warnings_alone_return_0(self):
