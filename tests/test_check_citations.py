@@ -11,6 +11,7 @@ from check_citations import (  # noqa: E402
     normalise,
     parse_reference,
     resolve,
+    typed_figures,
 )
 
 URL = "https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-16.md"
@@ -158,6 +159,8 @@ BASE = "https://github.com/lexifina/philippines-law"
 URL20 = f"{BASE}/blob/main/ra/2012/10173/sec-20.md"
 URL99 = f"{BASE}/blob/main/ra/2012/10173/sec-99.md"
 URL_4 = f"{BASE}/blob/main/ra/2012/10175/sec-004.md"
+URL13 = f"{BASE}/blob/main/ra/2012/10175/sec-013.md"
+URL29 = f"{BASE}/blob/main/ra/2012/10173/sec-29.md"
 URL_ACT = f"{BASE}/tree/main/ra/2012/10173"
 ELIBRARY = "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/4371"
 SEC20_HEAD = "SEC. 20. Security of Personal Information."
@@ -210,6 +213,25 @@ class HelpersTest(unittest.TestCase):
             figures("₱ 75, then 10 working days and 5 business days"),
             ["75", "10", "5"],
         )
+
+    def test_typed_figures_carry_their_kind(self):
+        self.assertEqual(
+            typed_figures("Pay ₱500 or Php 1,000.50 or 3% or 2 percent within "
+                          "15 calendar days, 1 working day, 4 hours, 6 months, 2 years"),
+            [("500", "currency"), ("1,000.50", "currency"), ("3", "percent"),
+             ("2", "percent"), ("15", "day"), ("1", "day"), ("4", "hour"),
+             ("6", "month"), ("2", "year")],
+        )
+
+    def test_typed_figures_read_parenthesised_statute_style(self):
+        self.assertEqual(
+            typed_figures("within seventy-two (72) hours and fifteen (15) calendar days"),
+            [("72", "hour"), ("15", "day")],
+        )
+        self.assertEqual(typed_figures("Five hundred pesos (Php500.00)"),
+                         [("500.00", "currency")])
+        # A list marker before a word is not a figure.
+        self.assertEqual(typed_figures("(1) Safeguards to protect its network"), [])
 
     def test_figures_ignore_plain_numbers(self):
         self.assertEqual(figures("See Section 4 of the 2012 act, item 3"), [])
@@ -368,30 +390,62 @@ class FrontMatterRulesTest(unittest.TestCase):
 
 
 class FigureRulesTest(unittest.TestCase):
-    QUOTE = ("RA 10173 Sec. 20", URL20, SEC20_HEAD)
+    # Real lexifina text: RA 10175 Sec. 13 ("six (6) months") and RA 10173
+    # Sec. 29 ("Five hundred thousand pesos (Php500,000.00)").
+    MONTHS = ("RA 10175 Sec. 13", URL13,
+              "preserved for a minimum period of six (6) months from the date",
+              "of the transaction.")
+    PESOS = ("RA 10173 Sec. 29", URL29,
+             "a fine of not less than Five hundred thousand pesos (Php500,000.00)",
+             "but not more than Two million pesos (Php2,000,000.00)")
+    HEAD = front(sources=("RA 10173", "RA 10175"))
+
+    def check(self, text, quote):
+        body = obligation(quote[0], quote[1], text=text, quotes=[quote])
+        return rules(run(body, self.HEAD))
 
     def test_figure_needs_quote(self):
         body = obligation("RA 10173 Sec. 20", URL20,
                           text="Act within 15 days of the breach.")
         self.assertEqual(rules(run(body)), [5])
 
-    def test_figure_found_in_a_quote_passes(self):
-        # Rule 5 matches numbers, not meaning: the "20" in the section number counts.
+    def test_figure_needs_same_unit_in_quote(self):
+        # The "20" in "SEC. 20." is a section number, not a deadline.
         body = obligation("RA 10173 Sec. 20", URL20,
-                          text="Act within 20 days of the breach.", quotes=[self.QUOTE])
-        self.assertEqual(rules(run(body)), [])
+                          text="Act within 20 days of the breach.",
+                          quotes=[("RA 10173 Sec. 20", URL20, SEC20_HEAD)])
+        self.assertEqual(rules(run(body)), [5])
+
+    def test_figure_needs_same_kind_not_just_value(self):
+        for text in ("Keep it 6 days.", "Keep it 6 years.", "Keep it 6%.", "Pay ₱6."):
+            with self.subTest(text=text):
+                self.assertEqual(self.check(text, self.MONTHS), [5])
+
+    def test_figure_matches_parenthesised_number(self):
+        for text in ("Keep traffic data for 6 months.",
+                     "Keep traffic data for six (6) months.",
+                     "Keep traffic data for 6 calendar months, once.",
+                     "Keep traffic data for 6 Months.",
+                     "Keep traffic data for 6.00 months."):
+            with self.subTest(text=text):
+                self.assertEqual(self.check(text, self.MONTHS), [])
 
     def test_figure_matches_by_value_not_spelling(self):
-        for text in ("Pay ₱20.00 now.", "Pay P20 now."):
+        for text in ("Fine of ₱500,000.", "Fine of P500,000.00.", "Fine of Php 500000.",
+                     "Fine of PHP2,000,000."):
             with self.subTest(text=text):
-                body = obligation("RA 10173 Sec. 20", URL20, text=text,
-                                  quotes=[self.QUOTE])
-                self.assertEqual(rules(run(body)), [])
+                self.assertEqual(self.check(text, self.PESOS), [])
 
     def test_figure_is_not_a_prefix_match(self):
-        body = obligation("RA 10173 Sec. 20", URL20,
-                          text="Act within 2 days of the breach.", quotes=[self.QUOTE])
-        self.assertEqual(rules(run(body)), [5])
+        for text, quote in (("Keep it 60 months.", self.MONTHS),
+                            ("Fine of ₱500.", self.PESOS)):
+            with self.subTest(text=text):
+                self.assertEqual(self.check(text, quote), [5])
+
+    def test_figure_must_sit_in_a_quote_of_the_same_obligation(self):
+        other = obligation("RA 10175 Sec. 13", URL13, quotes=[self.MONTHS])
+        mine = obligation("RA 10173 Sec. 20", URL20, text="Keep it 6 months.")
+        self.assertEqual(rules(run(other + mine, self.HEAD)), [5])
 
     def test_each_missing_figure_is_reported_once(self):
         body = obligation("RA 10173 Sec. 20", URL20,

@@ -176,14 +176,16 @@ LABEL = re.compile(r"(RA|PD|EO|BP|CA) ([0-9]+)\b(?: (Sec|Art)\. ([0-9]+))?")
 DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 
 NUMBER = r"[0-9]+(?:,[0-9]{3})*(?:\.[0-9]+)?"
-# Why this way: the P and PHP prefixes need a non-letter before them, or "SEP 5"
-# would read as a peso amount. Units match case-insensitively; the currency
-# marks stay case-sensitive. shortcut: a range such as "10-15 days" yields only
-# 15, upgrade if a reference needs ranges in its Obligation line.
+# Why this way: the P and Php prefixes need a non-letter before them, or "SEP5"
+# would read as a peso amount; statute text writes "Php500,000.00", so Php is
+# case-insensitive while a bare P stays capital. The optional ")" lets the
+# statute style "seventy-two (72) hours" read as 72 hours. Units match
+# case-insensitively. shortcut: a range such as "10-15 days" yields only 15,
+# upgrade if a reference needs ranges in its Obligation line.
 FIGURE = re.compile(
-    rf"(?:₱\s*|(?<![A-Za-z])(?:PHP\s*|P))({NUMBER})"
-    rf"|({NUMBER})[\s-]*(?:%|(?i:percent\b"
-    r"|(?:(?:calendar|working|business)\s+)?(?:day|hour|month|year)s?\b))"
+    rf"(?:₱\s*|(?<![A-Za-z])(?:(?i:php)\s*|P))(?P<amount>{NUMBER})"
+    rf"|(?P<count>{NUMBER})\)?[\s-]*(?:(?P<percent>%|(?i:percent\b))"
+    r"|(?i:(?:(?:calendar|working|business)\s+)?(?P<unit>day|hour|month|year)s?\b))"
 )
 
 
@@ -191,16 +193,23 @@ def normalise(text: str) -> str:
     return " ".join(text.split())
 
 
+def typed_figures(text: str) -> list[tuple[str, str]]:
+    """Each figure as (digit run, kind): currency, percent, day, hour, month or year."""
+    found = []
+    for m in FIGURE.finditer(text):
+        if m["amount"]:
+            found.append((m["amount"], "currency"))
+        else:
+            found.append((m["count"], "percent" if m["percent"] else m["unit"].lower()))
+    return found
+
+
 def figures(text: str) -> list[str]:
-    return [m.group(1) or m.group(2) for m in FIGURE.finditer(text)]
+    return [digits for digits, _ in typed_figures(text)]
 
 
 def _value(number: str) -> Decimal:
     return Decimal(number.replace(",", ""))
-
-
-def _numbers(text: str) -> set[Decimal]:
-    return {_value(n) for n in re.findall(NUMBER, text)}
 
 
 def resolve(citation: Citation, lexifina: Path) -> Path | None:
@@ -327,14 +336,15 @@ def check_reference(
         if not isinstance(sources, list) or key not in sources:
             report(line, 4, f"{key} is cited but not in sources in the front matter")
 
-    # Rule 5. Why this way: figures compare by Decimal value, not text, so
-    # "20.00" or "1000" in the Obligation finds "20" or "1,000" in a quote,
-    # while "2" does not match "20" the way a substring test would.
+    # Rule 5. Why this way: a figure matches on value AND kind. Value alone let
+    # the "20" of "SEC. 20." back "within 20 days", and money and deadlines are
+    # where a wrong figure hurts most. Values compare as Decimals, so "20.00"
+    # or "1000" finds "20" or "1,000", while "2" does not find "20".
     for ob in ref.obligations:
-        quoted = set().union(*(_numbers(q.text) for q in ob.quotes))
-        for figure in dict.fromkeys(figures(ob.fields.get("Obligation", ""))):
-            if _value(figure) not in quoted:
-                report(ob.line, 5, f"figure {figure} in the Obligation line "
+        quoted = {(_value(d), kind) for q in ob.quotes for d, kind in typed_figures(q.text)}
+        for digits, kind in dict.fromkeys(typed_figures(ob.fields.get("Obligation", ""))):
+            if (_value(digits), kind) not in quoted:
+                report(ob.line, 5, f"figure {digits} ({kind}) in the Obligation line "
                                    "is in no quote of this obligation")
 
     # Rule 6.
