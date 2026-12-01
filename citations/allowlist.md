@@ -6,6 +6,8 @@ Sources the reference files may cite by link only, because `scripts/check_citati
 |---|---|---|
 | RA 7277 | https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/3140 | Not in lexifina's record; reported in lexifina/global-law#36 |
 | RA 8293 | https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/4371 | Not in lexifina's record; reported in lexifina/global-law#36 |
+| RA 9150 | https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/7344 | Not in lexifina's record; amends Secs. 112-114 and 116-120 of RA 8293 |
+| RA 10372 | https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/53393 | Not in lexifina's record; amends RA 8293 (Secs. 6, 7, 171, 180, 181, 183-185, 188, 190, 191, 198, 203, 204, 208, 212, 216-218, 226 and others) |
 | RA 10963 | https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/80559 | Not in lexifina's record; reported in lexifina/global-law#36 |
 | RA 11765 | https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036 | Not in lexifina's record; reported in lexifina/global-law#36 |
 | IC Memorandum Circular 2023-01 | https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/96925 | IRR; lexifina holds statutes only |
