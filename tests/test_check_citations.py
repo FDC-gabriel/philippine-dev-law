@@ -1,9 +1,17 @@
 import sys
 import unittest
+from pathlib import Path
 
 sys.path.insert(0, "scripts")
 
-from check_citations import parse_reference  # noqa: E402
+from check_citations import (  # noqa: E402
+    Citation,
+    check_reference,
+    figures,
+    normalise,
+    parse_reference,
+    resolve,
+)
 
 URL = "https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-16.md"
 
@@ -129,6 +137,291 @@ class ParseReferenceTest(unittest.TestCase):
                 self.assertEqual(len(quotes), 1)
                 self.assertEqual(quotes[0].citation.label, "RA 10173 Sec. 16")
                 self.assertEqual(quotes[0].text, "Some text.")
+
+    def test_adjacent_quotes_stay_separate(self):
+        ref = parse_reference(
+            "### T\n"
+            f"> Quote — [RA 10173 Sec. 16]({URL})\n"
+            "> First text.\n"
+            f"> Quote — [RA 10173 Sec. 20]({URL20})\n"
+            "> Second text.\n"
+        )
+        quotes = ref.obligations[0].quotes
+        self.assertEqual([q.text for q in quotes], ["First text.", "Second text."])
+        self.assertEqual([q.citation.label for q in quotes],
+                         ["RA 10173 Sec. 16", "RA 10173 Sec. 20"])
+        self.assertEqual([q.line for q in quotes], [2, 4])
+
+
+FIXTURE = Path(__file__).parent / "fixtures" / "lexifina"
+BASE = "https://github.com/lexifina/philippines-law"
+URL20 = f"{BASE}/blob/main/ra/2012/10173/sec-20.md"
+URL99 = f"{BASE}/blob/main/ra/2012/10173/sec-99.md"
+URL_4 = f"{BASE}/blob/main/ra/2012/10175/sec-004.md"
+URL_ACT = f"{BASE}/tree/main/ra/2012/10173"
+ELIBRARY = "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/4371"
+SEC20_HEAD = "SEC. 20. Security of Personal Information."
+
+
+def front(area="demo", checked="2026-12-01", reviewed="[]", sources=("RA 10173",)):
+    """Front matter text; pass None to leave a key out."""
+    lines = ["---"]
+    if area is not None:
+        lines.append(f"area: {area}")
+    if checked is not None:
+        lines.append(f"last-checked: {checked}")
+    if reviewed is not None:
+        lines.append(f"reviewed-by: {reviewed}")
+    if sources is not None:
+        lines.append("sources:" if sources else "sources: []")
+        lines += [f"  - {s}" for s in sources]
+    return "\n".join(lines + ["---", "", ""])
+
+
+def obligation(label, url, text="Keep personal information secure.", quotes=()):
+    out = f"### T\n- **Obligation:** {text}\n- **Cite:** [{label}]({url})\n"
+    for quote_label, quote_url, *rows in quotes:
+        out += f"\n> Quote — [{quote_label}]({quote_url})\n"
+        out += "".join(f"> {row}\n" for row in rows)
+    return out
+
+
+def run(body, head=None, allowlist=None, name="demo.md"):
+    ref = parse_reference((front() if head is None else head) + body)
+    return check_reference(name, ref, FIXTURE, allowlist or {})
+
+
+def rules(problems):
+    """Rule numbers of the failures; warnings are asserted on their own."""
+    return [p.rule for p in problems if not p.warning]
+
+
+class HelpersTest(unittest.TestCase):
+    def test_normalise_collapses_whitespace(self):
+        self.assertEqual(normalise("  a \n\t b  c  "), "a b c")
+
+    def test_figures_follow_the_definition(self):
+        self.assertEqual(
+            figures("Pay ₱500,000 or PHP 1,000.50 or P20 within 15 calendar days; "
+                    "3% and 2 percent, a 10-year term, 6 months, 48 hours"),
+            ["500,000", "1,000.50", "20", "15", "3", "2", "10", "6", "48"],
+        )
+        self.assertEqual(
+            figures("₱ 75, then 10 working days and 5 business days"),
+            ["75", "10", "5"],
+        )
+
+    def test_figures_ignore_plain_numbers(self):
+        self.assertEqual(figures("See Section 4 of the 2012 act, item 3"), [])
+        # A P or PHP glued to a word is not a peso mark.
+        self.assertEqual(figures("SEP5 and APHP 5"), [])
+
+    def test_resolve_finds_padded_files_and_act_folders(self):
+        sec16 = Citation("RA 10173 Sec. 16", URL, 1)
+        sec4 = Citation("RA 10175 Sec. 4", URL_4.replace("sec-004", "sec-4"), 1)
+        act = Citation("RA 10173", URL_ACT, 1)
+        self.assertEqual(resolve(sec16, FIXTURE), FIXTURE / "ra/2012/10173/sec-16.md")
+        self.assertEqual(resolve(sec4, FIXTURE), FIXTURE / "ra/2012/10175/sec-004.md")
+        self.assertEqual(resolve(act, FIXTURE), FIXTURE / "ra/2012/10173")
+
+    def test_resolve_returns_none_for_other_urls_and_missing_targets(self):
+        for url in (ELIBRARY, URL99, f"{BASE}/tree/main/ra/2012/99999",
+                    f"{BASE}/blob/main/data/laws.csv"):
+            with self.subTest(url=url):
+                self.assertIsNone(resolve(Citation("x", url, 1), FIXTURE))
+
+
+class CitationRulesTest(unittest.TestCase):
+    def test_resolves_padded_sections(self):
+        body = (obligation("RA 10173 Sec. 16", URL)
+                + obligation("RA 10175 Sec. 4(c)(4)", URL_4))
+        head = front(sources=("RA 10173", "RA 10175"))
+        self.assertEqual(rules(run(body, head)), [])
+
+    def test_whole_act_url_needs_a_label_without_section(self):
+        self.assertEqual(rules(run(obligation("RA 10173", URL_ACT))), [])
+        self.assertEqual(rules(run(obligation("RA 10173 Sec. 16", URL_ACT))), [1])
+        self.assertEqual(rules(run(obligation("RA 10173", URL))), [1])
+
+    def test_label_section_must_match_url(self):
+        self.assertEqual(rules(run(obligation("RA 10173 Sec. 20", URL))), [1])
+
+    def test_label_act_and_kind_must_match_url(self):
+        for label in ("RA 10175 Sec. 16", "PD 10173 Sec. 16", "RA 10173 Art. 16"):
+            with self.subTest(label=label):
+                head = front(sources=("RA 10173", label[:8]))
+                self.assertEqual(rules(run(obligation(label, URL), head)), [1])
+
+    def test_unknown_lexifina_file(self):
+        self.assertEqual(rules(run(obligation("RA 10173 Sec. 99", URL99))), [1])
+
+    def test_malformed_lexifina_url(self):
+        url = f"{BASE}/blob/main/data/laws.csv"
+        self.assertEqual(rules(run(obligation("RA 10173 Sec. 16", url))), [1])
+
+    def test_non_lexifina_url_needs_allowlist(self):
+        body = obligation("RA 8293 Sec. 172", ELIBRARY)
+        head = front(sources=("RA 10173", "RA 8293"))
+        self.assertEqual(rules(run(body, head)), [1])
+        # The fixture csv holds ra-8293, so an allowlisted cite also warns (rule 7).
+        self.assertEqual(rules(run(body, head, {"RA 8293": ELIBRARY})), [])
+
+    def test_longest_allowlist_key_wins(self):
+        body = obligation("IC Circular 2023-01-A Sec. 1", ELIBRARY)
+        head = front(sources=("RA 10173", "IC Circular 2023-01-A"))
+        allowed = {"IC Circular 2023-01": ELIBRARY, "IC Circular 2023-01-A": ELIBRARY}
+        self.assertEqual(rules(run(body, head, allowed)), [])
+
+    def test_problems_come_back_in_line_order(self):
+        body = obligation("RA 10173 Sec. 20", URL)  # rule 1, on the Cite line
+        got = run(body, front(reviewed=None))  # rule 4, on the first line
+        self.assertEqual([(p.line, p.rule) for p in got], [(1, 4), (10, 1)])
+
+    def test_allowlist_key_must_end_at_a_word_boundary(self):
+        body = obligation("RA 82930 Sec. 1", ELIBRARY)
+        head = front(sources=("RA 10173", "RA 82930"))
+        self.assertEqual(rules(run(body, head, {"RA 8293": ELIBRARY})), [1])
+
+
+class QuoteRulesTest(unittest.TestCase):
+    LINES = (
+        "The personal  information controller must",
+        "implement reasonable   and appropriate",
+        "organizational, physical and technical measures",
+    )
+
+    def test_quote_matches_across_lines(self):
+        body = obligation("RA 10173 Sec. 20", URL20,
+                          quotes=[("RA 10173 Sec. 20", URL20, *self.LINES)])
+        self.assertEqual(rules(run(body)), [])
+
+    def test_quote_with_changed_word_fails(self):
+        changed = (self.LINES[0].replace("must", "should"), *self.LINES[1:])
+        body = obligation("RA 10173 Sec. 20", URL20,
+                          quotes=[("RA 10173 Sec. 20", URL20, *changed)])
+        self.assertEqual(rules(run(body)), [2])
+
+    def test_quote_may_not_match_the_title_line(self):
+        body = obligation("RA 10173 Sec. 20", URL20,
+                          quotes=[("RA 10173 Sec. 20", URL20, "Section 20")])
+        self.assertEqual(rules(run(body)), [2])
+
+    def test_empty_quote_fails(self):
+        body = obligation("RA 10173 Sec. 20", URL20,
+                          quotes=[("RA 10173 Sec. 20", URL20)])
+        self.assertEqual(rules(run(body)), [2])
+
+    def test_quote_must_cite_a_lexifina_file(self):
+        head = front(sources=("RA 10173", "RA 8293"))
+        body = obligation("RA 8293 Sec. 172", ELIBRARY,
+                          quotes=[("RA 8293 Sec. 172", ELIBRARY, "Some text.")])
+        self.assertEqual(rules(run(body, head, {"RA 8293": ELIBRARY})), [2])
+        body = obligation("RA 10173", URL_ACT,
+                          quotes=[("RA 10173", URL_ACT, "Some text.")])
+        self.assertEqual(rules(run(body)), [2])
+
+    def test_quote_on_a_missing_file_is_a_rule_1_problem_only(self):
+        body = obligation("RA 10173 Sec. 99", URL99,
+                          quotes=[("RA 10173 Sec. 99", URL99, "Some text.")])
+        # One rule 1 for the Cite link, one for the quote's own link; no rule 2.
+        self.assertEqual(rules(run(body)), [1, 1])
+
+    def test_stray_quote_is_checked_too(self):
+        body = f"> Quote — [RA 10173 Sec. 20]({URL20})\n> Made-up words.\n"
+        self.assertEqual(rules(run(body)), [2])
+
+
+class FrontMatterRulesTest(unittest.TestCase):
+    BODY = obligation("RA 10173 Sec. 16", URL)
+
+    def test_front_matter_missing_key(self):
+        self.assertEqual(rules(run(self.BODY, front(reviewed=None))), [4])
+
+    def test_every_front_key_is_required(self):
+        for missing in ("area", "checked", "reviewed", "sources"):
+            with self.subTest(missing=missing):
+                got = rules(run(self.BODY, front(**{missing: None})))
+                # No sources key also leaves the cited act unlisted.
+                self.assertEqual(set(got), {4})
+
+    def test_front_matter_values_are_checked(self):
+        bad = [
+            front(area="other"),
+            front(checked="01/12/2026"),
+            front(checked="2026-13-45"),
+            front(reviewed="Alice"),
+        ]
+        for head in bad:
+            with self.subTest(head=head):
+                self.assertEqual(rules(run(self.BODY, head)), [4])
+
+    def test_area_ignores_the_directory_part_of_the_name(self):
+        name = "skills/x/references/demo.md"
+        self.assertEqual(rules(run(self.BODY, name=name)), [])
+
+    def test_cited_act_missing_from_sources(self):
+        self.assertEqual(rules(run(self.BODY, front(sources=("RA 10175",)))), [4])
+
+    def test_allowlist_key_missing_from_sources(self):
+        body = obligation("RA 8293 Sec. 172", ELIBRARY)
+        self.assertEqual(rules(run(body, front(), {"RA 8293": ELIBRARY})), [4])
+
+
+class FigureRulesTest(unittest.TestCase):
+    QUOTE = ("RA 10173 Sec. 20", URL20, SEC20_HEAD)
+
+    def test_figure_needs_quote(self):
+        body = obligation("RA 10173 Sec. 20", URL20,
+                          text="Act within 15 days of the breach.")
+        self.assertEqual(rules(run(body)), [5])
+
+    def test_figure_found_in_a_quote_passes(self):
+        # Rule 5 matches numbers, not meaning: the "20" in the section number counts.
+        body = obligation("RA 10173 Sec. 20", URL20,
+                          text="Act within 20 days of the breach.", quotes=[self.QUOTE])
+        self.assertEqual(rules(run(body)), [])
+
+    def test_figure_matches_by_value_not_spelling(self):
+        for text in ("Pay ₱20.00 now.", "Pay P20 now."):
+            with self.subTest(text=text):
+                body = obligation("RA 10173 Sec. 20", URL20, text=text,
+                                  quotes=[self.QUOTE])
+                self.assertEqual(rules(run(body)), [])
+
+    def test_figure_is_not_a_prefix_match(self):
+        body = obligation("RA 10173 Sec. 20", URL20,
+                          text="Act within 2 days of the breach.", quotes=[self.QUOTE])
+        self.assertEqual(rules(run(body)), [5])
+
+    def test_each_missing_figure_is_reported_once(self):
+        body = obligation("RA 10173 Sec. 20", URL20,
+                          text="Pay 5% within 15 days, or 5% again.")
+        self.assertEqual(rules(run(body)), [5, 5])
+
+
+class BareMentionAndWarningTest(unittest.TestCase):
+    def test_bare_mention_fails(self):
+        body = obligation("RA 10173 Sec. 16", URL) + "\nAlso see RA 10175.\n"
+        self.assertEqual(rules(run(body)), [6])
+
+    def test_allowlisted_act_now_in_lexifina_warns(self):
+        body = obligation("RA 8293 Sec. 172", ELIBRARY)
+        head = front(sources=("RA 8293",))
+        problems = run(body, head, {"RA 8293": ELIBRARY})
+        self.assertEqual(len(problems), 1)
+        self.assertEqual(problems[0].rule, 7)
+        self.assertIs(problems[0].warning, True)
+        self.assertEqual(problems[0].file, "demo.md")
+        self.assertEqual(problems[0].line, 11)
+
+    def test_allowlisted_act_missing_from_lexifina_does_not_warn(self):
+        body = obligation("RA 7277 Sec. 1", ELIBRARY)
+        head = front(sources=("RA 7277",))
+        self.assertEqual(run(body, head, {"RA 7277": ELIBRARY}), [])
+
+    def test_unused_allowlist_entries_do_not_warn(self):
+        body = obligation("RA 10173 Sec. 16", URL)
+        self.assertEqual(run(body, allowlist={"RA 8293": ELIBRARY}), [])
 
 
 if __name__ == "__main__":

@@ -1,11 +1,16 @@
 """Check the citations in the skill's reference files against lexifina."""
 
-# Why this way: the dataclass hints below use `str | None` and `list[str]`,
-# which fail at import on Python 3.9 unless annotations stay unevaluated.
+# Why this way: the hints below use `X | Y` unions such as `str | list[str]`
+# and `Path | None`, which raise TypeError at import on Python 3.9 unless
+# annotations stay unevaluated. Plain `list[str]` works there without this.
 from __future__ import annotations
 
+import csv
 import re
 from dataclasses import dataclass, field
+from datetime import date
+from decimal import Decimal
+from pathlib import Path
 
 ACT_KEY = re.compile(r"\b(?:RA|PD|EO|BP|CA) \d+")
 
@@ -129,7 +134,10 @@ def parse_reference(text: str) -> Reference:
             current.fields[open_field] = bullet.group(2)
         elif head:
             j = i + 1
-            while j < len(lines) and lines[j].startswith(">"):
+            # Why this way: a quote body stops at the next quote header, so
+            # two blocks written back to back stay two quotes, not one.
+            while (j < len(lines) and lines[j].startswith(">")
+                   and not QUOTE_HEAD.match(lines[j])):
                 j += 1
             quoted = [row[1:].strip() for row in lines[i + 1:j]]
             citation = Citation(head.group(1), head.group(2), i + 1)
@@ -146,3 +154,204 @@ def parse_reference(text: str) -> Reference:
         i += 1
 
     return Reference(front, obligations, citations, bare_mentions, stray_quotes)
+
+
+@dataclass
+class Problem:
+    file: str
+    line: int
+    rule: int
+    message: str
+    warning: bool = False
+
+
+LEXIFINA_URL = "https://github.com/lexifina/philippines-law/"
+_ACT_FOLDER = r"(?P<kind>[a-z]+)/(?P<year>[0-9]{4})/(?P<number>[0-9]+)"
+LEX_FILE = re.compile(
+    re.escape(LEXIFINA_URL) + r"blob/main/" + _ACT_FOLDER
+    + r"/(?P<part>sec|art)-(?P<n>[0-9]+)\.md"
+)
+LEX_ACT = re.compile(re.escape(LEXIFINA_URL) + r"tree/main/" + _ACT_FOLDER + "/?")
+LABEL = re.compile(r"(RA|PD|EO|BP|CA) ([0-9]+)\b(?: (Sec|Art)\. ([0-9]+))?")
+DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
+
+NUMBER = r"[0-9]+(?:,[0-9]{3})*(?:\.[0-9]+)?"
+# Why this way: the P and PHP prefixes need a non-letter before them, or "SEP 5"
+# would read as a peso amount. Units match case-insensitively; the currency
+# marks stay case-sensitive. shortcut: a range such as "10-15 days" yields only
+# 15, upgrade if a reference needs ranges in its Obligation line.
+FIGURE = re.compile(
+    rf"(?:₱\s*|(?<![A-Za-z])(?:PHP\s*|P))({NUMBER})"
+    rf"|({NUMBER})[\s-]*(?:%|(?i:percent\b"
+    r"|(?:(?:calendar|working|business)\s+)?(?:day|hour|month|year)s?\b))"
+)
+
+
+def normalise(text: str) -> str:
+    return " ".join(text.split())
+
+
+def figures(text: str) -> list[str]:
+    return [m.group(1) or m.group(2) for m in FIGURE.finditer(text)]
+
+
+def _value(number: str) -> Decimal:
+    return Decimal(number.replace(",", ""))
+
+
+def _numbers(text: str) -> set[Decimal]:
+    return {_value(n) for n in re.findall(NUMBER, text)}
+
+
+def resolve(citation: Citation, lexifina: Path) -> Path | None:
+    file = LEX_FILE.fullmatch(citation.url)
+    if file:
+        folder = lexifina / file["kind"] / file["year"] / file["number"]
+        # Why this way: lexifina pads section numbers inconsistently (sec-16,
+        # sec-004), so the file is found by its integer, never by spelling.
+        pattern = re.compile(rf"{file['part']}-0*{int(file['n'])}\.md")
+        found = (p for p in sorted(folder.glob("*.md")) if pattern.fullmatch(p.name))
+        return next(found, None)
+    act = LEX_ACT.fullmatch(citation.url)
+    if act:
+        folder = lexifina / act["kind"] / act["year"] / act["number"]
+        return folder if folder.is_dir() else None
+    return None
+
+
+def _allowlist_key(label: str, allowlist: dict[str, str]) -> str | None:
+    # Why this way: (?!\w) keeps "RA 8293" from claiming the label "RA 82930
+    # Sec. 1", and the longest hit wins so "IC Circular 2023-01-A" is not read
+    # as its prefix "IC Circular 2023-01" (which the sources list would lack).
+    hits = [k for k in allowlist if re.match(re.escape(k) + r"(?!\w)", label)]
+    return max(hits, key=len, default=None)
+
+
+def _check_citation(
+    cite: Citation, lexifina: Path, allowlist: dict[str, str]
+) -> tuple[str | None, str | None]:
+    """Rule 1 for one citation: its act or allowlist key, and the problem if any."""
+    if not cite.url.startswith(LEXIFINA_URL):
+        key = _allowlist_key(cite.label, allowlist)
+        if key:
+            return key, None
+        return None, (f"{cite.label!r} is not a lexifina link and its label "
+                      "starts with no allowlist key")
+    label = LABEL.match(cite.label)
+    key = f"{label[1]} {label[2]}" if label else None
+    if resolve(cite, lexifina) is None:
+        return key, f"{cite.url} is not a file or act folder in lexifina"
+    if label is None:
+        return None, f"label {cite.label!r} must start with an act key such as RA 10173"
+    file = LEX_FILE.fullmatch(cite.url)
+    url = file or LEX_ACT.fullmatch(cite.url)
+    url_section = (file["part"], int(file["n"])) if file else None
+    label_section = (label[3].lower(), int(label[4])) if label[3] else None
+    if (label[1].lower(), int(label[2]), label_section) != (
+        url["kind"], int(url["number"]), url_section
+    ):
+        return key, f"label {cite.label!r} does not match its URL {cite.url}"
+    return key, None
+
+
+def _is_date(value: object) -> bool:
+    if not isinstance(value, str) or not DATE.fullmatch(value):
+        return False
+    try:
+        date.fromisoformat(value)
+    except ValueError:
+        return False
+    return True
+
+
+def _lexifina_keys(lexifina: Path) -> set[str]:
+    with (lexifina / "data" / "laws.csv").open(newline="", encoding="utf-8") as f:
+        return {row["key"] for row in csv.DictReader(f)}
+
+
+def check_reference(
+    name: str, ref: Reference, lexifina: Path, allowlist: dict[str, str]
+) -> list[Problem]:
+    problems: list[Problem] = []
+
+    def report(line: int, rule: int, message: str, warning: bool = False) -> None:
+        problems.append(Problem(name, line, rule, message, warning))
+
+    # Rule 1, and the keys rules 4 and 7 need.
+    cited: dict[str, int] = {}
+    for cite in ref.citations:
+        key, message = _check_citation(cite, lexifina, allowlist)
+        if message:
+            report(cite.line, 1, message)
+        # Why this way: a key is kept even when rule 1 failed on the citation,
+        # so one run also shows a sources gap instead of hiding it until the fix.
+        if key:
+            cited.setdefault(key, cite.line)
+
+    # Rule 2, over obligation quotes and stray quotes alike.
+    quotes = [q for ob in ref.obligations for q in ob.quotes] + ref.stray_quotes
+    for quote in quotes:
+        if not LEX_FILE.fullmatch(quote.citation.url):
+            report(quote.line, 2, "a quote must cite a lexifina provision file")
+            continue
+        path = resolve(quote.citation, lexifina)
+        # Why this way: a quote header is also a citation, so rule 1 has
+        # already reported its dead link; a second rule 2 would repeat it.
+        if path is None:
+            continue
+        text = normalise(quote.text)
+        # Why this way: "" is a substring of any text, so an empty quote would
+        # pass the match below and prove nothing.
+        if not text:
+            report(quote.line, 2, "quote has no text")
+            continue
+        # Why this way: the file's first line is its "# Section 16" title, not law text.
+        law = normalise(path.read_text(encoding="utf-8").partition("\n")[2])
+        if text not in law:
+            where = path.relative_to(lexifina)
+            report(quote.line, 2, f"quote is not verbatim text of {where}")
+
+    # Rule 4. Why this way: `name` may carry a directory, so the area is its stem.
+    area = Path(name).stem
+    if ref.front.get("area") != area:
+        report(1, 4, f"front matter needs area: {area}")
+    if not _is_date(ref.front.get("last-checked")):
+        report(1, 4, "front matter needs last-checked: YYYY-MM-DD")
+    for key in ("reviewed-by", "sources"):
+        if not isinstance(ref.front.get(key), list):
+            report(1, 4, f"front matter needs {key} as a list")
+    sources = ref.front.get("sources")
+    for key, line in cited.items():
+        # Why this way: the isinstance guard stops `sources: RA 10173` (a str)
+        # from passing as a substring test.
+        if not isinstance(sources, list) or key not in sources:
+            report(line, 4, f"{key} is cited but not in sources in the front matter")
+
+    # Rule 5. Why this way: figures compare by Decimal value, not text, so
+    # "20.00" or "1000" in the Obligation finds "20" or "1,000" in a quote,
+    # while "2" does not match "20" the way a substring test would.
+    for ob in ref.obligations:
+        quoted = set().union(*(_numbers(q.text) for q in ob.quotes))
+        for figure in dict.fromkeys(figures(ob.fields.get("Obligation", ""))):
+            if _value(figure) not in quoted:
+                report(ob.line, 5, f"figure {figure} in the Obligation line "
+                                   "is in no quote of this obligation")
+
+    # Rule 6.
+    for line, key in ref.bare_mentions:
+        report(line, 6, f"{key} is mentioned without a citation link")
+
+    # Rule 7, warning only. Why this way: it covers allowlisted acts this file
+    # cites, so the warning points at a line to fix and does not repeat for
+    # every reference file; the csv is read only when there is one to check.
+    allowed = {k: n for k, n in cited.items() if k in allowlist and ACT_KEY.fullmatch(k)}
+    if allowed:
+        known = _lexifina_keys(lexifina)
+        for key, line in allowed.items():
+            if key.lower().replace(" ", "-") in known:
+                report(line, 7, f"{key} is in lexifina now; cite it there and "
+                                "drop it from the allowlist", warning=True)
+
+    # Why this way: line order is the order an editor reads a file, so the CLI
+    # can print this list as it is.
+    return sorted(problems, key=lambda p: (p.line, p.rule))
