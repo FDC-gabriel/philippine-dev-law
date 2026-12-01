@@ -81,6 +81,55 @@ class ParseReferenceTest(unittest.TestCase):
         # RA 10173 sits in link labels and front matter only, so it is not bare.
         self.assertEqual(self.ref.bare_mentions, [(24, "RA 10175")])
 
+    def test_joins_wrapped_field_lines(self):
+        ref = parse_reference(
+            "### Notify\n"
+            "- **Obligation:** Tell the Commission about a breach\n"
+            "  within the period the law sets.\n"
+            "- **Agency:** NPC\n"
+            "\n"
+            "  indented prose after a blank line\n"
+        )
+        fields = ref.obligations[0].fields
+        self.assertEqual(
+            fields["Obligation"],
+            "Tell the Commission about a breach within the period the law sets.",
+        )
+        # A new bullet starts a new field; a blank line ends the continuation.
+        self.assertEqual(fields["Agency"], "NPC")
+
+    def test_keeps_quote_outside_obligation(self):
+        ref = parse_reference(
+            "# Title\n"
+            f"> Quote — [RA 10173 Sec. 16]({URL})\n"
+            "> Loose text.\n"
+            "\n"
+            "### Later\n"
+            "- **Agency:** NPC\n"
+        )
+        self.assertEqual(len(ref.stray_quotes), 1)
+        stray = ref.stray_quotes[0]
+        self.assertEqual(stray.citation.label, "RA 10173 Sec. 16")
+        self.assertEqual(stray.text, "Loose text.")
+        self.assertEqual(stray.line, 2)
+        self.assertEqual(ref.obligations[0].quotes, [])
+        self.assertEqual([c.line for c in ref.citations], [2])
+        # An ordinary reference has none.
+        self.assertEqual(self.ref.stray_quotes, [])
+
+    def test_quote_header_accepts_hyphen(self):
+        for dash in ("\u2014", "\u2013", "-"):  # em dash, en dash, hyphen
+            with self.subTest(dash=dash):
+                ref = parse_reference(
+                    "### T\n"
+                    f"> Quote {dash} [RA 10173 Sec. 16]({URL})\n"
+                    "> Some text.\n"
+                )
+                quotes = ref.obligations[0].quotes
+                self.assertEqual(len(quotes), 1)
+                self.assertEqual(quotes[0].citation.label, "RA 10173 Sec. 16")
+                self.assertEqual(quotes[0].text, "Some text.")
+
 
 if __name__ == "__main__":
     unittest.main()
