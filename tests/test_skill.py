@@ -1,0 +1,113 @@
+import re
+import unittest
+from pathlib import Path
+
+SKILL_DIR = Path(__file__).resolve().parent.parent / "skills" / "philippine-dev-law"
+SKILL = SKILL_DIR / "SKILL.md"
+REFERENCES = SKILL_DIR / "references"
+
+# Global Constraints: the nine trait IDs every file agrees on.
+TRAITS = {
+    "personal-info", "location", "people-media", "user-posts", "minors",
+    "sells-online", "moves-money", "earns-income", "third-party-assets",
+}
+
+DISCLAIMER = ("Information, not legal advice. Law text from lexifina is as first "
+              "enacted; known amendments are noted.")
+
+REQUIRED_SENTENCES = [
+    "Does it earn money in any way?",
+    "Does it collect any data about users, including analytics or crash reports?",
+    "Could users be under 18?",
+    DISCLAIMER,
+    "quoting is unavailable",
+    "If no manifest file is recognised, ask for the traits directly.",
+    "Never say or imply that the product is compliant, legal or safe.",
+]
+
+TICKED = re.compile(r"`([a-z][a-z-]*)`")
+
+
+def skill_text() -> str:
+    return SKILL.read_text(encoding="utf-8")
+
+
+def routing_rows(text: str):
+    """(first cell, second cell) of every table row, header and rule rows included."""
+    rows = []
+    for line in text.splitlines():
+        if line.startswith("|"):
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if len(cells) >= 2:
+                rows.append((cells[0], cells[1]))
+    return rows
+
+
+def applies_when_traits() -> dict:
+    """Backticked tokens in each reference file's `Applies when` fields."""
+    found = {}
+    for path in sorted(REFERENCES.glob("*.md")):
+        tokens = set()
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if line.startswith("- **Applies when:**"):
+                tokens.update(TICKED.findall(line))
+        found[path.name] = tokens
+    return found
+
+
+class SkillTests(unittest.TestCase):
+    def test_front_matter(self):
+        text = skill_text()
+        self.assertTrue(text.startswith("---\n"), "SKILL.md must open with front matter")
+        front = text.split("\n---\n", 1)[0]
+        name = re.search(r"^name:\s*(.+?)\s*$", front, re.M)
+        self.assertIsNotNone(name, "front matter has no name")
+        self.assertEqual(name.group(1), "philippine-dev-law")
+        description = re.search(r"^description:\s*(.+?)\s*$", front, re.M)
+        self.assertIsNotNone(description, "front matter has no one-line description")
+        value = description.group(1).strip("\"'")
+        self.assertLessEqual(len(value), 1024)
+        self.assertIn("Philippine", value)
+
+    def test_under_300_lines(self):
+        self.assertLess(len(skill_text().splitlines()), 300)
+
+    def test_routing_table_files_exist(self):
+        named = set(re.findall(r"references/([a-z-]+)\.md", skill_text()))
+        on_disk = {p.stem for p in REFERENCES.glob("*.md")}
+        self.assertEqual(len(on_disk), 6)
+        for name in sorted(named):
+            self.assertTrue((REFERENCES / f"{name}.md").is_file(),
+                            f"SKILL.md names references/{name}.md, which is missing")
+        self.assertEqual(named, on_disk, "SKILL.md must name all six reference files")
+
+    def test_trait_ids_match(self):
+        # Ruling 5: trait IDs are the backticked tokens in the first column only.
+        table_ids = set()
+        for first, _loads in routing_rows(skill_text()):
+            table_ids.update(TICKED.findall(first))
+        self.assertEqual(table_ids, TRAITS)
+        for name, tokens in applies_when_traits().items():
+            self.assertLessEqual(tokens, TRAITS, f"{name}: unknown trait ID in Applies when")
+
+    def test_table_routes_every_applies_when_trait(self):
+        # A trait named in a file's Applies when must load that file, or the
+        # obligation can never be reached by that trait.
+        routed = {}
+        for first, loads in routing_rows(skill_text()):
+            for trait in TICKED.findall(first):
+                routed[trait] = set(re.findall(r"references/([a-z-]+\.md)", loads))
+        for name, tokens in applies_when_traits().items():
+            for trait in sorted(tokens):
+                self.assertIn(name, routed.get(trait, set()),
+                              f"`{trait}` is in {name} Applies when but does not load it")
+
+    def test_required_sentences(self):
+        text = skill_text()
+        for sentence in REQUIRED_SENTENCES:
+            with self.subTest(sentence=sentence):
+                self.assertIn(sentence, text)
+
+
+if __name__ == "__main__":
+    unittest.main()
