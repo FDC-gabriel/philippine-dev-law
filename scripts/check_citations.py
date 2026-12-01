@@ -20,12 +20,20 @@ ACT_KEY = re.compile(r"\b(?:RA|PD|EO|BP|CA) \d+")
 
 # Why this way: ACT_KEY is the canonical form a citation label starts with. Rule 6
 # also reads the other ways an author names an act, so a mention cannot dodge the
-# check by spelling: "Republic Act No. 10173", "R.A. 10173", "ra 10173" and a
-# non-breaking space in "RA 10173" (an editor inserts one when it wraps a line).
+# check by spelling: "Republic Act No. 10173", "R.A. 10173", "RA-10173", "ra 10173",
+# a tab, a non-breaking space or a narrow one (an editor inserts them when it wraps a
+# line), and the long names of decrees, orders and Batas Pambansa. A number must
+# follow, so "the Republic Act" or "ca. 1990" is not a mention.
+_SP = r"[ \t\u00a0\u202f]"
+_ACT_NAME = (r"(?:(?:Republic|Commonwealth)" + _SP + r"+Act|Rep\.?" + _SP + r"*Act"
+             r"|Presidential" + _SP + r"+Decree|Executive" + _SP + r"+Order"
+             r"|Batas" + _SP + r"+Pambansa)")
 MENTION = re.compile(
-    r"\b(?:(?:RA|PD|EO|BP|CA)[ \u00a0]+\d+"
-    r"|Republic[ \u00a0]+Act[ \u00a0]+No\.?[ \u00a0]*\d+"
-    r"|R\.A\.[ \u00a0]*\d+)",
+    r"\b(?:"
+    r"(?:RA|PD|EO|BP|CA|R\.A\.?|P\.D\.?|E\.O\.?|B\.P\.?|C\.A\.?)"
+    r"(?:" + _SP + r"*(?:(?:No|Blg)\.?" + _SP + r"*)?|-)"
+    r"|" + _ACT_NAME + _SP + r"+(?:(?:No|Blg)\.?" + _SP + r"*)?"
+    r")\d+",
     re.IGNORECASE,
 )
 
@@ -33,21 +41,33 @@ MENTION = re.compile(
 FIELD_NAMES = ("Obligation", "Applies when", "Cite", "Agency", "Changes",
                "See a lawyer when", "Read")
 
+QUOTE_SHAPE = ("a quote is `> Quote — [label](url)` then `> text` lines, all from "
+               "column 0, with nothing else on the header line")
+QUOTE_OUTSIDE = "a quote belongs inside a ### obligation"
+
 # Why this way: label and URL are matched together so a bare-mention scan can
-# drop the whole link. Labels never hold `]` and URLs never hold `)` or spaces.
-LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
+# drop the whole link. Labels hold no bracket (a `[` before the link would be
+# swallowed into its label, and a `]` would end it early) and URLs hold no `)` or
+# space. Anything the pattern leaves behind is reported by rule 8.
+LINK = re.compile(r"\[([^\[\]]+)\]\(([^)\s]+)\)")
+# What must not remain on a line once its links are removed: a bracket, an HTML
+# anchor or autolink, a bare URL.
+UNPARSED = re.compile(r"[\[\]]|<a|<http|://", re.IGNORECASE)
 
 FIELD = re.compile(r"^- \*\*([^*:]+):\*\*\s*(.*?)\s*$")
 HEADING = re.compile(r"^(#{1,3}) (.*\S)\s*$")
 # Why this way: em dash, en dash and hyphen all open a quote. Authors type
 # whichever their editor gives them, and a header the parser skips would turn
 # a quote into plain prose that no check ever sees.
-QUOTE_HEAD = re.compile(r"^>\s*Quote [\u2014\u2013-] \[([^\]]+)\]\(([^)\s]+)\)\s*$")
-# Why this way: a bold bullet in any spelling (`* **x**`, `- **x**:`, `- **x :**`),
-# so a field written slightly wrong is seen as a field gone wrong, not as prose.
-FIELD_LIKE = re.compile(r"^\s*[-*]\s+\*\*[^*]+\*\*")
-# A line that starts a quote but is not a well-formed header.
-BAD_QUOTE_HEAD = re.compile(r"^>\s*Quote", re.IGNORECASE)
+QUOTE_HEAD = re.compile(r"^>\s*Quote [\u2014\u2013-] \[([^\[\]]+)\]\(([^)\s]+)\)\s*$")
+# Why this way: a bold bullet in any spelling (`* **x**`, `+ **x**`, `1. **x**`,
+# `- __x__`, `- **x**:`), so a field written slightly wrong is seen as a field gone
+# wrong, not as prose.
+FIELD_LIKE = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+(?:\*\*|__)")
+# Why this way: Markdown reads up to three spaces before `>` as a blockquote, so
+# any such line that is not a parsed quote header or body is a quote the checker
+# cannot see.
+QUOTE_LINE = re.compile(r"^ {0,3}>")
 LIST_ITEM = re.compile(r"^\s+-\s+(.*\S)\s*$")
 FRONT_KEY = re.compile(r"^([A-Za-z0-9_-]+):\s*(.*\S)?\s*$")
 
@@ -90,6 +110,8 @@ class Reference:
     stray_quotes: list[Quote] = field(default_factory=list)
     # Rule 8 findings the parser sees while it reads lines: (line, message).
     shape: list[tuple[int, str]] = field(default_factory=list)
+    # Rule 4 findings on the front matter's own lines: (line, message).
+    front_shape: list[tuple[int, str]] = field(default_factory=list)
 
 
 def _parse_front(lines: list[str]) -> dict[str, str | list[str]]:
@@ -126,11 +148,22 @@ def parse_reference(text: str) -> Reference:
     lines = re.split(r"\r?\n", text)
 
     front: dict[str, str | list[str]] = {}
+    front_shape: list[tuple[int, str]] = []
     body_start = 0
     if lines[0] == "---" and "---" in lines[1:]:
         close = lines.index("---", 1)
         front = _parse_front(lines[1:close])
+        for n, raw in enumerate(lines[1:close], 2):
+            if raw.strip() and not FRONT_KEY.match(raw) and not LIST_ITEM.match(raw):
+                front_shape.append((n, "front matter line is not `key: value`, "
+                                       "`key: []`, `key:` or an indented `- item`"))
         body_start = close + 1
+    elif lines[0] == "---":
+        # Why this way: with no closing line there is no body to read, and the file
+        # as a whole would be judged as front matter. One report, nothing more.
+        front = _parse_front(lines[1:])
+        front_shape.append((1, "front matter not closed: no closing --- line"))
+        body_start = len(lines)
 
     citations: list[Citation] = []
     mentions: list[tuple[int, str]] = []
@@ -149,6 +182,8 @@ def parse_reference(text: str) -> Reference:
     # The field a wrapped line would continue: set by a field bullet, cleared
     # by any other line, so only an indented line right after a bullet joins.
     open_field: str | None = None
+    # The line right after a quote block: Markdown would fold it into the quote.
+    lazy_at = -1
     i = body_start
     while i < len(lines):
         line = lines[i]
@@ -187,8 +222,12 @@ def parse_reference(text: str) -> Reference:
             citation = Citation(head.group(1), head.group(2), i + 1)
             quote = Quote(citation, " ".join(quoted), i + 1)
             (current.quotes if current else stray_quotes).append(quote)
+            if current is None:
+                # Kept in stray_quotes so rule 2 still reads it, and reported here.
+                shape.append((i + 1, QUOTE_OUTSIDE))
             body_lines.update(range(i + 2, j + 1))
             open_field = None
+            lazy_at = j
             i = j
             continue
         elif current and open_field and _is_continuation(line):
@@ -197,35 +236,41 @@ def parse_reference(text: str) -> Reference:
             current.field_lines[open_field].append(i + 1)
         else:
             open_field = None
-            if BAD_QUOTE_HEAD.match(line):
-                shape.append((i + 1, "a quote header is `> Quote — [label](url)` "
-                                     "and nothing else on the line"))
-                # Its body is quote text too, so it gets no further reports.
+            if QUOTE_LINE.match(line):
+                # One report for the run, whose lines are quote text too and so
+                # get no further reports.
+                shape.append((i + 1, QUOTE_SHAPE))
                 j = i + 1
-                while (j < len(lines) and lines[j].startswith(">")
+                while (j < len(lines) and QUOTE_LINE.match(lines[j])
                        and not QUOTE_HEAD.match(lines[j])):
                     j += 1
                 body_lines.update(range(i + 2, j + 1))
+                lazy_at = j
                 i = j
                 continue
-            if current is None:
-                if FIELD_LIKE.match(line):
-                    shape.append((i + 1, "a field bullet belongs under a ### obligation"))
-            elif line.strip():
+            if current is None and FIELD_LIKE.match(line):
+                shape.append((i + 1, "a field bullet belongs under a ### obligation"))
+            elif i == lazy_at and line.strip():
+                shape.append((i + 1, "a line right after a quote is part of that "
+                                     "quote in Markdown; leave a blank line"))
+            elif current is not None and line.strip():
                 shape.append((i + 1, "inside an obligation a line must be a field "
                                      "bullet, an indented line continuing the field "
                                      "above it, or part of a quote"))
         i += 1
 
     for i in range(body_start, len(lines)):
-        # Why this way: LINK matches on one line only, so a link split over two
-        # lines is never parsed and its label could hide a bad citation.
-        at = lines[i].rfind("[")
-        if i + 1 not in body_lines and at != -1 and "](" not in lines[i][at:]:
-            shape.append((i + 1, "a link must sit on one line: this [ has no ]( "
-                                 "after it"))
+        # Why this way: LINK matches one well-formed link on one line, so a link the
+        # author broke (a title after the URL, spaces inside the parentheses, a split
+        # over two lines, an autolink) is never parsed, and its label could hide a
+        # bad citation. Whatever the pattern leaves behind is the sign.
+        if i + 1 not in body_lines and UNPARSED.search(LINK.sub(" ", lines[i])):
+            shape.append((i + 1, "unparsed link or bracket: write a link as "
+                                 "[label](url) on one line, with no bracket in the "
+                                 "label and no space in the url"))
     bare_mentions = [m for m in mentions if m[0] not in body_lines]
-    return Reference(front, obligations, citations, bare_mentions, stray_quotes, shape)
+    return Reference(front, obligations, citations, bare_mentions, stray_quotes,
+                     shape, front_shape)
 
 
 @dataclass
@@ -401,6 +446,11 @@ def check_reference(
                           or _allowlist_key(cite.label, allowlist))
         if not names_a_source:
             in_label += [(cite.line, m.group(0)) for m in MENTION.finditer(cite.label)]
+        elif ACT_KEY.match(cite.label) and len(MENTION.findall(cite.label)) > 1:
+            # Why this way: the key, section and URL checks read one act from the
+            # label's start, so a second act named later in it is never verified.
+            report(cite.line, 1, f"label {cite.label!r} names more than one act; "
+                                 "cite each act with its own label")
         if cite.line not in strict_lines and not names_a_source:
             continue
         key, message = _check_citation(cite, lexifina, allowlist)
@@ -435,6 +485,8 @@ def check_reference(
                                   "(or it starts or ends inside a word or number)")
 
     # Rule 4. Why this way: `name` may carry a directory, so the area is its stem.
+    for line, message in ref.front_shape:
+        report(line, 4, message)
     area = Path(name).stem
     if ref.front.get("area") != area:
         report(1, 4, f"front matter needs area: {area}")

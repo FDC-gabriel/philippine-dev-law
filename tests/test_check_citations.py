@@ -474,7 +474,7 @@ class ObligationShapeTest(unittest.TestCase):
     def test_link_split_across_lines_is_rule_8(self):
         body = obligation("RA 10173 Sec. 16", URL,
                           read="[a link that\n  wraps](https://example.org)")
-        self.assertEqual(rules(run(body)), [8])
+        self.assertEqual(rules(run(body)), [8, 8])  # the [ line and the ] line
 
     def test_brackets_in_a_quote_body_are_not_split_links(self):
         body = obligation("RA 10173 Sec. 20", URL20,
@@ -558,7 +558,8 @@ class QuoteRulesTest(unittest.TestCase):
 
     def test_stray_quote_is_checked_too(self):
         body = f"> Quote — [RA 10173 Sec. 20]({URL20})\n> Made-up words.\n"
-        self.assertEqual(rules(run(body)), [2])
+        # Rule 2 still reads it; rule 8 says a quote belongs inside an obligation.
+        self.assertEqual(rules(run(body)), [2, 8])
 
     def cut(self, text, *rows):
         quote = ("RA 10173 Sec. 29", URL29, *rows)
@@ -834,6 +835,138 @@ class MainTest(unittest.TestCase):
                            self.clean_reference())
         self.assertEqual(code, 0)
         self.assertEqual(out, f"checked 1 file(s) against lexifina {sha}\n")
+
+
+class LinkShapeTest(unittest.TestCase):
+    """Rule 8: once the parsed links are removed, no bracket or URL may remain."""
+
+    PROBES = {
+        "title after the url": '[x](https://example.org "t")',
+        "bracket in the label": "[LawPhil [archived]](https://example.org)",
+        "escaped bracket in the label": "[LawPhil \\] page](https://example.org)",
+        "spaces inside the parentheses": "[x]( https://example.org )",
+        "url on the next line": "[x](\n  https://example.org)",
+        "autolink": "<https://example.org>",
+        "bare url": "see https://example.org",
+        "html anchor": '<a href="x">x</a>',
+        "stray bracket before a link": f"x [ [NPC Circular 16-03]({ELIBRARY})",
+    }
+
+    def test_unparsed_links_and_brackets_are_rule_8(self):
+        head = front(sources=("RA 10173", "NPC Circular 16-03"))
+        allowed = {"NPC Circular 16-03": ELIBRARY}
+        for name, read in self.PROBES.items():
+            with self.subTest(probe=name):
+                body = obligation("RA 10173 Sec. 16", URL, read=read)
+                self.assertEqual(set(rules(run(body, head, allowed))), {8})
+
+    def test_label_cannot_hold_a_bracket(self):
+        # An open bracket before a link must not be swallowed into its label.
+        ref = parse_reference("See [a [b](https://example.org).\n")
+        self.assertEqual([c.label for c in ref.citations], ["b"])
+
+
+class QuoteBlockTest(unittest.TestCase):
+    """Rule 8: a quote sits inside an obligation, header and body at column 0."""
+
+    GOOD = obligation("RA 10173 Sec. 20", URL20)
+    HEAD = f"> Quote — [RA 10173 Sec. 20]({URL20})\n"
+    BODY = "".join(f"> {row}\n" for row in QuoteRulesTest.LINES)
+
+    def test_quote_inside_an_obligation_passes(self):
+        self.assertEqual(rules(run(self.GOOD + "\n" + self.HEAD + self.BODY)), [])
+
+    def test_quote_under_a_section_heading_is_rule_8(self):
+        body = self.GOOD + "\n## Notes\n\n" + self.HEAD + self.BODY
+        self.assertEqual(rules(run(body)), [8])
+
+    def test_quote_before_the_first_obligation_is_rule_8(self):
+        self.assertEqual(rules(run(self.HEAD + self.BODY + "\n" + self.GOOD)), [8])
+
+    def test_indented_header_is_rule_8(self):
+        body = self.GOOD + "\n " + self.HEAD + self.BODY
+        self.assertEqual(rules(run(body)), [8])
+
+    def test_bold_header_is_rule_8(self):
+        head = f"> **Quote** — [RA 10173 Sec. 20]({URL20})\n"
+        self.assertEqual(rules(run(self.GOOD + "\n" + head + self.BODY)), [8])
+
+    def test_indented_body_line_is_rule_8(self):
+        body = self.GOOD + "\n" + self.HEAD + self.BODY + "  > more words\n"
+        self.assertEqual(rules(run(body)), [8])
+
+    def test_unindented_lazy_line_after_a_body_is_rule_8(self):
+        # Markdown folds this line into the quote; the checker would not see it.
+        body = self.GOOD + "\n" + self.HEAD + self.BODY + "lazy words\n"
+        self.assertEqual(rules(run(body)), [8])
+
+    def test_lazy_line_after_a_stray_quote_is_rule_8_too(self):
+        body = self.GOOD + "\n## Notes\n\n" + self.HEAD + self.BODY + "lazy words\n"
+        self.assertEqual(rules(run(body)), [8, 8])  # the stray quote, the lazy line
+
+
+class FieldBulletSpellingTest(unittest.TestCase):
+    def test_bold_bullets_outside_an_obligation_are_rule_8(self):
+        good = obligation("RA 10173 Sec. 16", URL)
+        for bullet in ("+ **Cite:** x", "1. **Cite:** x", "1) **Cite:** x",
+                       "- __Cite:__ x", "* __Cite__: x", "- **Cite**: x"):
+            with self.subTest(bullet=bullet):
+                self.assertEqual(rules(run(f"{bullet}\n\n" + good)), [8])
+
+
+class ActSpellingTest(unittest.TestCase):
+    GOOD = obligation("RA 10173 Sec. 16", URL)
+
+    def test_more_spellings_are_bare_mentions(self):
+        for text in ("R.A. No. 10173", "RA No. 10173", "Republic Act 10173",
+                     "R.A 10173", "Rep. Act No. 10173", "RA-10173", "RA10173",
+                     "RA\u202f10173", "RA\t10173", "P.D. 1", "PD No. 1",
+                     "Presidential Decree No. 1", "E.O. 5", "Executive Order No. 5",
+                     "Batas Pambansa Blg. 22", "B.P. Blg. 22",
+                     "Commonwealth Act No. 146", "C.A. No. 146", "REPUBLIC ACT NO. 5"):
+            with self.subTest(text=text):
+                self.assertEqual(rules(run(f"See {text}.\n\n" + self.GOOD)), [6])
+
+    def test_spelling_in_a_non_citation_label_is_bare(self):
+        body = obligation("RA 10173 Sec. 16", URL,
+                          read="[the order, E.O. 5](https://example.org)")
+        self.assertEqual(rules(run(body)), [6])
+
+    def test_words_without_a_number_are_not_mentions(self):
+        prose = ("The Republic Act applies, as an executive order or a presidential "
+                 "decree might. Made ca. 1990 under No. 5 of the plan; see the RA.")
+        self.assertEqual(rules(run(prose + "\n\n" + self.GOOD)), [])
+
+
+class OneActPerLabelTest(unittest.TestCase):
+    def test_label_naming_a_second_act_fails_rule_1(self):
+        for label in ("RA 10173 Sec. 16 (and RA 10175 Sec. 4)",
+                      "RA 10173 Sec. 16 (Republic Act No. 10175)",
+                      "RA 10173 Sec. 16 R.A. 10173"):
+            with self.subTest(label=label):
+                self.assertEqual(rules(run(obligation(label, URL))), [1])
+
+
+class FrontMatterShapeTest(unittest.TestCase):
+    BODY = obligation("RA 10173 Sec. 16", URL)
+    KEYS = ("area: demo\nlast-checked: 2026-12-01\nreviewed-by: []\n"
+            "sources:\n  - RA 10173\n")
+
+    def test_front_matter_without_a_closing_line_is_rule_4(self):
+        problems = run(self.BODY, "---\n" + self.KEYS)
+        self.assertEqual(rules(problems), [4])
+        self.assertIn("front matter not closed", problems[0].message)
+
+    def test_a_line_that_is_not_yaml_of_the_allowed_shapes_is_rule_4(self):
+        for extra in ("# a comment", "- RA 10173", "some words", "  key: value",
+                      "area = demo"):
+            with self.subTest(extra=extra):
+                head = f"---\n{self.KEYS}{extra}\n---\n\n"
+                self.assertEqual(rules(run(self.BODY, head)), [4])
+
+    def test_allowed_front_matter_shapes_pass(self):
+        head = f"---\n{self.KEYS}\ntitle: A title\nnotes:\n---\n\n"
+        self.assertEqual(rules(run(self.BODY, head)), [])
 
 
 if __name__ == "__main__":
