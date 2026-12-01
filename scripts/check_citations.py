@@ -5,8 +5,12 @@
 # annotations stay unevaluated. Plain `list[str]` works there without this.
 from __future__ import annotations
 
+import argparse
 import csv
+import os
 import re
+import subprocess
+import sys
 from dataclasses import dataclass, field
 from datetime import date
 from decimal import Decimal
@@ -386,3 +390,106 @@ def check_reference(
     # Why this way: line order is the order an editor reads a file, so the CLI
     # can print this list as it is.
     return sorted(problems, key=lambda p: (p.line, p.rule))
+
+
+_SEPARATOR = re.compile(r":?-+:?")
+
+
+def _allowlist_rows(text: str) -> list[tuple[int, str, str]]:
+    """The table's data rows as (line, key, url); header and separator rows are dropped."""
+    table = []
+    for n, raw in enumerate(re.split(r"\r?\n", text), 1):
+        row = raw.strip()
+        if row.startswith("|"):
+            table.append((n, [cell.strip() for cell in row.strip("|").split("|")]))
+    separator = [all(_SEPARATOR.fullmatch(cell) for cell in cells) for _, cells in table]
+    rows = []
+    for i, (n, cells) in enumerate(table):
+        # A header is the row right above a separator, whatever its words.
+        header = i + 1 < len(table) and separator[i + 1]
+        if separator[i] or header or not cells[0]:
+            continue
+        # A row cut short after its key has no URL; rule 3 reports it.
+        rows.append((n, cells[0], cells[1] if len(cells) > 1 else ""))
+    return rows
+
+
+def load_allowlist(text: str) -> dict[str, str]:
+    return {key: url for _, key, url in _allowlist_rows(text)}
+
+
+DEFAULT_LEXIFINA = "~/.cache/lexifina/philippines-law"
+CLONE_COMMAND = (f"git clone --depth 1 https://github.com/lexifina/philippines-law "
+                 f"{DEFAULT_LEXIFINA}")
+REFERENCES = "skills/philippine-dev-law/references"
+
+
+def _head(lexifina: Path) -> str | None:
+    """Short sha of the clone's HEAD, or None when it is not a git clone."""
+    # Why this way: git looks in parent directories for a repository, so the test
+    # fixture inside this repo would report this repo's sha. A clone has its own
+    # .git; no .git here means no HEAD of lexifina's to name.
+    if not (lexifina / ".git").exists():
+        return None
+    try:
+        done = subprocess.run(
+            ["git", "-C", str(lexifina), "rev-parse", "--short", "HEAD"],
+            capture_output=True, text=True, check=True,
+        )
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    return done.stdout.strip() or None
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        description=__doc__, epilog="Run it from the repository root.")
+    parser.add_argument("files", nargs="*", type=Path, metavar="file",
+                        help=f"reference files (default: {REFERENCES}/*.md)")
+    parser.add_argument(
+        "--lexifina", type=Path,
+        default=Path(os.environ.get("LEXIFINA_DIR") or DEFAULT_LEXIFINA),
+        help=f"lexifina clone (default: $LEXIFINA_DIR, then {DEFAULT_LEXIFINA})")
+    parser.add_argument("--allowlist", type=Path, default=Path("citations/allowlist.md"))
+    args = parser.parse_args(argv)
+
+    lexifina = args.lexifina.expanduser()
+    # Why this way: without a clone, rule 1 reports every lexifina link as dead (the
+    # author fixes links that are fine) and rule 7 raises FileNotFoundError on
+    # data/laws.csv. One check up front, one message naming the fix.
+    if not (lexifina / "data" / "laws.csv").is_file():
+        print(f"lexifina clone not found at {lexifina} (it needs data/laws.csv).\n"
+              f"Clone it with:\n  {CLONE_COMMAND}", file=sys.stderr)
+        return 2
+    if not args.allowlist.is_file():
+        print(f"allowlist not found: {args.allowlist}", file=sys.stderr)
+        return 2
+
+    text = args.allowlist.read_text(encoding="utf-8")
+    # shortcut: only an empty URL fails rule 3; a placeholder such as "TBD" passes,
+    # upgrade to a URL-shape check if one ever slips through review.
+    problems = [
+        Problem(str(args.allowlist), n, 3, f"allowlist entry {key!r} has no URL")
+        for n, key, url in _allowlist_rows(text) if not url
+    ]
+    allowlist = load_allowlist(text)
+
+    files = args.files or sorted(Path(REFERENCES).glob("*.md"))
+    for path in files:
+        if not path.is_file():
+            problems.append(Problem(str(path), 1, 0, "file not found"))
+            continue
+        ref = parse_reference(path.read_text(encoding="utf-8"))
+        problems += check_reference(str(path), ref, lexifina, allowlist)
+
+    for p in problems:
+        # warning: comes after file:line: so editors still jump to the line.
+        kind = "warning: " if p.warning else ""
+        print(f"{p.file}:{p.line}: {kind}rule {p.rule}: {p.message}")
+    head = _head(lexifina) or "(no git HEAD)"
+    print(f"checked {len(files)} file(s) against lexifina {head}")
+    return 1 if any(not p.warning for p in problems) else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

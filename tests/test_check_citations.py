@@ -1,4 +1,9 @@
+import contextlib
+import io
+import shutil
+import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -8,6 +13,8 @@ from check_citations import (  # noqa: E402
     Citation,
     check_reference,
     figures,
+    load_allowlist,
+    main,
     normalise,
     parse_reference,
     resolve,
@@ -533,6 +540,128 @@ class BareMentionAndWarningTest(unittest.TestCase):
     def test_unused_allowlist_entries_do_not_warn(self):
         body = obligation("RA 10173 Sec. 16", URL)
         self.assertEqual(run(body, allowlist={"RA 8293": ELIBRARY}), [])
+
+
+ELIB = "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2"
+ALLOWLIST_TEXT = f"""\
+Rows below are checked by the citation script.
+
+| Key | URL | Why not in lexifina |
+|---|---|---|
+| RA 7277 | {ELIB}/3140 | Not in lexifina's record |
+| RA 8293 | {ELIB}/4371 | Not in lexifina's record |
+| IC Memorandum Circular 2023-01 | {ELIB}/96925 | IRR; lexifina holds statutes only |
+"""
+
+
+class LoadAllowlistTest(unittest.TestCase):
+    def test_load_allowlist(self):
+        self.assertEqual(load_allowlist(ALLOWLIST_TEXT), {
+            "RA 7277": f"{ELIB}/3140",
+            "RA 8293": f"{ELIB}/4371",
+            "IC Memorandum Circular 2023-01": f"{ELIB}/96925",
+        })
+
+    def test_row_without_a_url_keeps_its_key_with_an_empty_url(self):
+        text = "| Key | URL |\n|:--|--:|\n| RA 7277 |  | note |\n| RA 8293 |\n"
+        self.assertEqual(load_allowlist(text), {"RA 7277": "", "RA 8293": ""})
+
+
+def cli(*argv):
+    out, err = io.StringIO(), io.StringIO()
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+        code = main(list(argv))
+    return code, out.getvalue(), err.getvalue()
+
+
+class MainTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.tmp = Path(tmp.name)
+        self.allowlist = self.write("allowlist.md", ALLOWLIST_TEXT)
+
+    def write(self, name, text):
+        path = self.tmp / name
+        path.write_text(text, encoding="utf-8")
+        return str(path)
+
+    def check(self, *files, allowlist=None):
+        return cli("--lexifina", str(FIXTURE),
+                   "--allowlist", allowlist or self.allowlist, *files)
+
+    def test_main_returns_0_when_clean(self):
+        ref = self.write("demo.md", front() + obligation("RA 10173 Sec. 16", URL))
+        code, out, err = self.check(ref)
+        self.assertEqual(code, 0)
+        # The fixture sits inside this repo, so a git lookup that walked up would
+        # print this repo's sha; it is not a clone and must say so.
+        self.assertEqual(out, "checked 1 file(s) against lexifina (no git HEAD)\n")
+        self.assertEqual(err, "")
+
+    def test_main_returns_1_on_problem(self):
+        body = obligation("RA 10173 Sec. 16", URL) + "\nAlso see RA 10175.\n"
+        ref = self.write("demo.md", front() + body)
+        code, out, _ = self.check(ref)
+        self.assertEqual(code, 1)
+        self.assertIn(f"{ref}:13: rule 6: ", out)
+        self.assertIn("checked 1 file(s)", out)
+
+    def test_warnings_alone_return_0(self):
+        ref = self.write("demo.md", front(sources=("RA 8293",))
+                         + obligation("RA 8293 Sec. 172", ELIBRARY))
+        code, out, _ = self.check(ref)
+        self.assertEqual(code, 0)
+        self.assertIn(f"{ref}:11: warning: rule 7: ", out)
+
+    def test_missing_file_is_a_problem(self):
+        gone = str(self.tmp / "gone.md")
+        code, out, _ = self.check(gone)
+        self.assertEqual(code, 1)
+        self.assertIn(f"{gone}:1: rule 0: file not found", out)
+        self.assertIn("checked 1 file(s)", out)
+
+    def test_allowlist_row_without_url_fails(self):
+        allowlist = self.write(
+            "empty-url.md", "| Key | URL | Why |\n|---|---|---|\n| RA 7277 |  | n |\n")
+        code, out, _ = self.check(allowlist=allowlist)
+        self.assertEqual(code, 1)
+        self.assertIn(f"{allowlist}:3: rule 3: ", out)
+        self.assertIn("checked 0 file(s)", out)
+
+    def test_main_returns_2_without_clone(self):
+        no_data = self.tmp / "no-data"
+        no_data.mkdir()
+        for missing in (self.tmp / "no-clone", no_data):
+            with self.subTest(missing=missing.name):
+                code, out, err = cli("--lexifina", str(missing),
+                                     "--allowlist", self.allowlist)
+                self.assertEqual(code, 2)
+                self.assertEqual(out, "")
+                self.assertIn("git clone --depth 1 https://github.com/lexifina/"
+                              "philippines-law ~/.cache/lexifina/philippines-law", err)
+
+    def test_missing_allowlist_returns_2(self):
+        code, out, err = self.check(allowlist=str(self.tmp / "nope.md"))
+        self.assertEqual(code, 2)
+        self.assertEqual(out, "")
+        self.assertIn("nope.md", err)
+
+    @unittest.skipUnless(shutil.which("git"), "git is not installed")
+    def test_prints_the_short_head_sha_of_a_git_clone(self):
+        clone = self.tmp / "clone"
+        (clone / "data").mkdir(parents=True)
+        shutil.copy(FIXTURE / "data" / "laws.csv", clone / "data" / "laws.csv")
+        git = ["git", "-C", str(clone)]
+        subprocess.run(git + ["init", "-q"], check=True)
+        subprocess.run(git + ["-c", "user.name=t", "-c", "user.email=t@example.com",
+                              "-c", "commit.gpgsign=false",
+                              "commit", "-q", "--allow-empty", "-m", "x"], check=True)
+        sha = subprocess.run(git + ["rev-parse", "--short", "HEAD"], check=True,
+                             capture_output=True, text=True).stdout.strip()
+        code, out, _ = cli("--lexifina", str(clone), "--allowlist", self.allowlist)
+        self.assertEqual(code, 0)
+        self.assertEqual(out, f"checked 0 file(s) against lexifina {sha}\n")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,13 @@
+# Citation allowlist
+
+Sources the reference files may cite by link only, because `scripts/check_citations.py` cannot resolve them in lexifina (an act lexifina does not hold, or a regulation, since lexifina holds statutes only). A citation label that starts with a Key below passes rule 1, and that Key must also be listed in the reference file's `sources`. Every row needs an official URL (a Supreme Court E-Library `showdocs` page or the issuing agency's own site); the checker fails a row without one (rule 3). When lexifina starts to hold an act, the checker warns (rule 7): cite it from lexifina and delete its row.
+
+| Key | URL | Why not in lexifina |
+|---|---|---|
+| RA 7277 | https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/3140 | Not in lexifina's record; reported in lexifina/global-law#36 |
+| RA 8293 | https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/4371 | Not in lexifina's record; reported in lexifina/global-law#36 |
+| RA 10963 | https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/80559 | Not in lexifina's record; reported in lexifina/global-law#36 |
+| RA 11765 | https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036 | Not in lexifina's record; reported in lexifina/global-law#36 |
+| IC Memorandum Circular 2023-01 | https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/96925 | IRR; lexifina holds statutes only |
+| IC Memorandum Circular 2023-02 | https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/96935 | IRR; lexifina holds statutes only |
+| CDA Memorandum Circular 2023-14 | https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/96961 | IRR; lexifina holds statutes only |
