@@ -590,9 +590,14 @@ class MainTest(unittest.TestCase):
         return cli("--lexifina", str(FIXTURE),
                    "--allowlist", allowlist or self.allowlist, *files)
 
+    def clean_reference(self):
+        # Why this way: a run with no file arguments falls back to the repo's real
+        # skills/philippine-dev-law/references/*.md, so a test that asserts the
+        # file count or an exact output would break once those files exist.
+        return self.write("demo.md", front() + obligation("RA 10173 Sec. 16", URL))
+
     def test_main_returns_0_when_clean(self):
-        ref = self.write("demo.md", front() + obligation("RA 10173 Sec. 16", URL))
-        code, out, err = self.check(ref)
+        code, out, err = self.check(self.clean_reference())
         self.assertEqual(code, 0)
         # The fixture sits inside this repo, so a git lookup that walked up would
         # print this repo's sha; it is not a clone and must say so.
@@ -624,10 +629,10 @@ class MainTest(unittest.TestCase):
     def test_allowlist_row_without_url_fails(self):
         allowlist = self.write(
             "empty-url.md", "| Key | URL | Why |\n|---|---|---|\n| RA 7277 |  | n |\n")
-        code, out, _ = self.check(allowlist=allowlist)
+        code, out, _ = self.check(self.clean_reference(), allowlist=allowlist)
         self.assertEqual(code, 1)
         self.assertIn(f"{allowlist}:3: rule 3: ", out)
-        self.assertIn("checked 0 file(s)", out)
+        self.assertIn("checked 1 file(s)", out)
 
     def test_main_returns_2_without_clone(self):
         no_data = self.tmp / "no-data"
@@ -650,8 +655,8 @@ class MainTest(unittest.TestCase):
     @unittest.skipUnless(shutil.which("git"), "git is not installed")
     def test_prints_the_short_head_sha_of_a_git_clone(self):
         clone = self.tmp / "clone"
-        (clone / "data").mkdir(parents=True)
-        shutil.copy(FIXTURE / "data" / "laws.csv", clone / "data" / "laws.csv")
+        # The whole fixture, so the clean reference's citation resolves in it.
+        shutil.copytree(FIXTURE, clone)
         git = ["git", "-C", str(clone)]
         subprocess.run(git + ["init", "-q"], check=True)
         subprocess.run(git + ["-c", "user.name=t", "-c", "user.email=t@example.com",
@@ -659,9 +664,10 @@ class MainTest(unittest.TestCase):
                               "commit", "-q", "--allow-empty", "-m", "x"], check=True)
         sha = subprocess.run(git + ["rev-parse", "--short", "HEAD"], check=True,
                              capture_output=True, text=True).stdout.strip()
-        code, out, _ = cli("--lexifina", str(clone), "--allowlist", self.allowlist)
+        code, out, _ = cli("--lexifina", str(clone), "--allowlist", self.allowlist,
+                           self.clean_reference())
         self.assertEqual(code, 0)
-        self.assertEqual(out, f"checked 0 file(s) against lexifina {sha}\n")
+        self.assertEqual(out, f"checked 1 file(s) against lexifina {sha}\n")
 
 
 if __name__ == "__main__":

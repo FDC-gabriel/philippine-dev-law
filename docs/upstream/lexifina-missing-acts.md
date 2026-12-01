@@ -1,20 +1,4 @@
-<!--
-Draft issue for lexifina. NOT posted. Post only with the owner's explicit yes.
-
-Where: https://github.com/lexifina/global-law/issues/new/choose → "Missing jurisdiction or law"
-(YAML issue form, adds the `coverage` label). Paste each section below into the matching field.
-Why global-law and not philippines-law: CONTRIBUTING.md routes "Ask for a jurisdiction that is missing"
-here and says "If you are not sure, open an issue here"; the form's own description covers "a ... body
-of law that is not here, or is thin". philippines-law has no issue forms of its own.
-
-Before posting (CONTRIBUTING.md, "AI-assisted work is welcome ... you have checked every line and
-source yourself, and you say that a model helped"):
-  [x] Find the E-Library pages (owner found them via E-Library search, 2026-12-01).
-  [ ] Open each link in the table yourself and confirm it is the act named.
-      (Claude confirmed on 2026-12-01 that all four return HTTP 200 and open on the right act number and date.)
-  [ ] Re-run the check in "Anything else" if more than a few days have passed.
-  [ ] Delete this comment block.
--->
+<!-- Posted by the owner as https://github.com/lexifina/global-law/issues/36 on 2026-12-01. This file is the draft it was posted from. -->
 
 **Title:** Philippines: four Republic Acts missing from philippines/national/acts (RA 7277, 8293, 10963, 11765)
 
