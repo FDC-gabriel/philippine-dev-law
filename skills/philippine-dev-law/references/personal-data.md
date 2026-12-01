@@ -15,12 +15,12 @@ What [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10
 
 ### Meet a lawful-processing condition before processing personal information
 
-- **Obligation:** Personal information may be processed only if not otherwise prohibited by law and at least one listed condition exists: the data subject's consent, necessity for a contract with the data subject, a legal obligation of the controller, protecting the data subject's vitally important interests, responding to a national emergency, complying with public order and safety requirements or fulfilling functions of public authority, or the legitimate interests of the controller or a third party unless overridden by the data subject's fundamental rights; where consent is the condition, it is a freely given, specific, informed indication of will, evidenced by written, electronic or recorded means.
+- **Obligation:** Personal information may be processed only if not otherwise prohibited by law and when at least one of these conditions exists: the data subject has given consent; the processing is necessary and related to the fulfillment of a contract with the data subject, or to taking steps at the data subject's request before entering into a contract; it is necessary for compliance with a legal obligation to which the controller is subject; it is necessary to protect vitally important interests of the data subject, including life and health; it is necessary to respond to a national emergency, to comply with the requirements of public order and safety, or to fulfill functions of public authority, which necessarily includes processing personal data to fulfill its mandate; or it is necessary for the legitimate interests pursued by the controller or by a third party or parties to whom the data is disclosed, except where those interests are overridden by fundamental rights and freedoms of the data subject which require protection under the Philippine Constitution; where consent is relied on, it is a freely given, specific, informed indication of will, evidenced by written, electronic or recorded means, and an agent specifically authorized by the data subject may give it on their behalf.
 - **Applies when:** `personal-info`, `location`, `people-media`, `minors`: the product processes information that identifies a person.
 - **Cite:** [RA 10173 Sec. 12](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-12.md), [RA 10173 Sec. 3(b)](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-03.md)
 - **Agency:** NPC
 - **Changes:** none known (checked 2026-12-01). The NPC's guidelines on consent and on legitimate interest are listed under Read. Implementing rules: [RA 10173 IRR Sec. 21](https://privacy.gov.ph/implementing-rules-regulations-data-privacy-act-2012/).
-- **See a lawyer when:** you cannot match a processing activity to any listed condition; you rely on legitimate interests or on the contract condition for data users did not expect you to process; a user or the NPC disputes your stated basis.
+- **See a lawyer when:** before you start processing personal information for a new purpose; before you rely on legitimate interests as the condition; when a user or the NPC disputes the condition you rely on.
 - **Read:** [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10173) · [Guidelines on Consent (NPC Circular 2023-04)](https://privacy.gov.ph/wp-content/uploads/2023/11/NPC-Circular-No.-2023-04_Guidelines-on-Consent_07Nov2023.pdf) · [Guidelines on Legitimate Interest (NPC Circular 2023-07)](https://privacy.gov.ph/wp-content/uploads/2024/01/NPC-Circular-No.-2023-07_Guidelines-on-Legitimate-Interest_13-December-2023.pdf) · [LawPhil page](https://lawphil.net/statutes/repacts/ra2012/ra_10173_2012.html)
 
 > Quote — [RA 10173 Sec. 12](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-12.md)
@@ -46,58 +46,89 @@ What [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10
 > It may also be given on behalf of the data subject by an agent specifically authorized by the data
 > subject to do so.
 
-### Declare the purpose, collect only what is needed, retain only as long as necessary
+### Follow the processing principles: declared purpose, accuracy, proportionality, limited retention
 
-- **Obligation:** Personal information must be collected for specified and legitimate purposes declared before, or as soon as reasonably practicable after, collection and later processed only in a way compatible with them, processed fairly and lawfully, kept adequate and not excessive for those purposes, and retained only as long as necessary to fulfil them, for legal claims, for legitimate business purposes or as provided by law.
+- **Obligation:** The processing of personal information is allowed subject to compliance with the Act and other laws allowing disclosure of information to the public and to adherence to the principles of transparency, legitimate purpose and proportionality, and personal information must be: collected for specified and legitimate purposes determined and declared before, or as soon as reasonably practicable after, collection and later processed only in a way compatible with those purposes; processed fairly and lawfully; accurate, relevant and, where necessary for the purposes of the processing, kept up to date, with inaccurate or incomplete data rectified, supplemented, destroyed or its further processing restricted; adequate and not excessive in relation to the purposes; retained only for as long as necessary for the fulfillment of the purposes, for the establishment, exercise or defense of legal claims, for legitimate business purposes, or as provided by law; and kept in a form which permits identification of data subjects for no longer than necessary for the purposes, except that information collected for other purposes may be processed for historical, statistical or scientific purposes and, in cases laid down in law, stored for longer periods if those laws guarantee adequate safeguards; the controller must ensure that these principles are implemented.
 - **Applies when:** `personal-info`, `location`, `people-media`, `minors`: the product processes information that identifies a person.
 - **Cite:** [RA 10173 Sec. 11](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-11.md)
 - **Agency:** NPC
 - **Changes:** none known (checked 2026-12-01). Implementing rules: [RA 10173 IRR Sec. 17-19](https://privacy.gov.ph/implementing-rules-regulations-data-privacy-act-2012/).
-- **See a lawyer when:** you want to use collected data for a purpose you did not declare; you plan to keep data after an account is closed; a user or the NPC disputes your stated purpose or retention.
+- **See a lawyer when:** before you use collected data for a purpose you did not declare; before you set how long data is kept, including after an account is closed; when a user or the NPC disputes your stated purpose or retention.
 - **Read:** [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10173) · [LawPhil page](https://lawphil.net/statutes/repacts/ra2012/ra_10173_2012.html)
+
+> Quote — [RA 10173 Sec. 11](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-11.md)
+> The processing of personal information shall be allowed, subject to compliance with the requirements
+> of this Act and other laws allowing disclosure of information to the public and adherence to the
+> principles of transparency, legitimate purpose and proportionality.
 
 > Quote — [RA 10173 Sec. 11](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-11.md)
 > Collected for specified and legitimate purposes determined and declared before, or as soon as
 > reasonably practicable after collection, and later processed in a way compatible with such declared,
-> specified and legitimate purposes only;
-
-> Quote — [RA 10173 Sec. 11](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-11.md)
-> (d) Adequate and not excessive in relation to the purposes for which they are collected and
-> processed; (e) Retained only for as long as necessary for the fulfillment of the purposes for which
-> the data was obtained or for the establishment, exercise or defense of legal claims, or for
-> legitimate business purposes, or as provided by law;
+> specified and legitimate purposes only; (b) Processed fairly and lawfully; (c) Accurate, relevant
+> and, where necessary for purposes for which it is to be used the processing of personal information,
+> kept up to date; inaccurate or incomplete data must be rectified, supplemented, destroyed or their
+> further processing restricted; (d) Adequate and not excessive in relation to the purposes for which
+> they are collected and processed; (e) Retained only for as long as necessary for the fulfillment of
+> the purposes for which the data was obtained or for the establishment, exercise or defense of legal
+> claims, or for legitimate business purposes, or as provided by law; and (f) Kept in a form which
+> permits identification of data subjects for no longer than is necessary for the purposes for which
+> the data were collected and processed: Provided, That personal information collected for other
+> purposes may lie processed for historical, statistical or scientific purposes, and in cases laid
+> down in law may be stored for longer periods: Provided, further, That adequate safeguards are
+> guaranteed by said laws authorizing their processing. The personal information controller must
+> ensure implementation of personal information processing principles set out herein.
 
 ### Process sensitive personal information only in the cases the Act allows
 
-- **Obligation:** The processing of sensitive personal information (about race, ethnic origin, marital status, age, color, religious, philosophical or political affiliations; health, education, genetic or sexual life; offences and court proceedings; government-issued identifiers such as social security numbers, health records, licenses and tax returns; and information that an executive order or an act of Congress keeps classified) and of privileged information is prohibited except in the cases listed, which include consent specific to the purpose given before the processing.
-- **Applies when:** `personal-info`, `minors`: the product collects any category in the quoted Sec. 3(l) list, which names age.
+- **Obligation:** The processing of sensitive personal information (information about race, ethnic origin, marital status, age, color, or religious, philosophical or political affiliations; about health, education, genetic or sexual life, or any proceeding for an offense committed or alleged, its disposal or the sentence of any court; issued by government agencies peculiar to an individual, including but not limited to social security numbers, previous or current health records, licenses or their denials, suspension or revocation, and tax returns; or specifically established by an executive order or an act of Congress to be kept classified) and of privileged information is prohibited except in these cases: consent specific to the purpose given before the processing or, for privileged information, consent given before processing by all parties to the exchange; processing provided for by existing laws and regulations that guarantee protection of the information, where those laws do not require consent; processing necessary to protect the life and health of the data subject or another person when the data subject is not legally or physically able to express consent before the processing; processing necessary to achieve the lawful and noncommercial objectives of public organizations and their associations, confined to the bona fide members of those organizations or associations, without transfer of the information to third parties and with the data subject's consent obtained before processing; processing necessary for medical treatment by a medical practitioner or medical treatment institution that ensures an adequate level of protection; or processing necessary to protect lawful rights and interests in court proceedings, to establish, exercise or defend legal claims, or when provided to government or public authority.
+- **Applies when:** `personal-info`, `minors`: the product processes any category listed in Sec. 3(l), which names age.
 - **Cite:** [RA 10173 Sec. 13](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-13.md), [RA 10173 Sec. 3(l)](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-03.md)
 - **Agency:** NPC
 - **Changes:** none known (checked 2026-12-01). Implementing rules: [RA 10173 IRR Sec. 22](https://privacy.gov.ph/implementing-rules-regulations-data-privacy-act-2012/).
-- **See a lawyer when:** the product collects any Sec. 3(l) category, such as health data or government ID numbers, without consent specific to the purpose and given before processing; you plan to rely on another case listed in Sec. 13.
+- **See a lawyer when:** before you process any category listed in Sec. 3(l), such as health data, government ID numbers or age; before you rely on a Sec. 13 case other than consent; when the NPC contacts you about sensitive personal information.
 - **Read:** [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10173) · [Guidelines on Consent (NPC Circular 2023-04)](https://privacy.gov.ph/wp-content/uploads/2023/11/NPC-Circular-No.-2023-04_Guidelines-on-Consent_07Nov2023.pdf) · [LawPhil page](https://lawphil.net/statutes/repacts/ra2012/ra_10173_2012.html)
 
 > Quote — [RA 10173 Sec. 13](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-13.md)
 > The processing of sensitive personal information and privileged information shall be prohibited,
 > except in the following cases: (a) The data subject has given his or her consent, specific to the
 > purpose prior to the processing, or in the case of privileged information, all parties to the
-> exchange have given their consent prior to processing;
+> exchange have given their consent prior to processing; (b) The processing of the same is provided
+> for by existing laws and regulations: Provided, That such regulatory enactments guarantee the
+> protection of the sensitive personal information and the privileged information: Provided, further,
+> That the consent of the data subjects are not required by law or regulation permitting the
+> processing of the sensitive personal information or the privileged information; (c) The processing
+> is necessary to protect the life and health of the data subject or another person, and the data
+> subject is not legally or physically able to express his or her consent prior to the processing; (d)
+> The processing is necessary to achieve the lawful and noncommercial objectives of public
+> organizations and their associations: Provided, That such processing is only confined and related to
+> the bona fide members of these organizations or their associations: Provided, further, That the
+> sensitive personal information are not transferred to third parties: Provided, finally, That consent
+> of the data subject was obtained prior to processing; (e) The processing is necessary for purposes
+> of medical treatment, is carried out by a medical practitioner or a medical treatment institution,
+> and an adequate level of protection of personal information is ensured; or (f) The processing
+> concerns such personal information as is necessary for the protection of lawful rights and interests
+> of natural or legal persons in court proceedings, or the establishment, exercise or defense of legal
+> claims, or when provided to government or public authority.
 
 > Quote — [RA 10173 Sec. 3(l)](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-03.md)
 > Sensitive personal information refers to personal information: (1) About an individual's race,
 > ethnic origin, marital status, age, color, and religious, philosophical or political affiliations;
 > (2) About an individual's health, education, genetic or sexual life of a person, or to any
 > proceeding for any offense committed or alleged to have been committed by such person, the disposal
-> of such proceedings, or the sentence of any court in such proceedings;
+> of such proceedings, or the sentence of any court in such proceedings; (3) Issued by government
+> agencies peculiar to an individual which includes, but not limited to, social security numbers,
+> previous or cm-rent health records, licenses or its denials, suspension or revocation, and tax
+> returns; and (4) Specifically established by an executive order or an act of Congress to be kept
+> classified.
 
-### Tell people what you process before you collect it
+### Furnish data subjects the listed information before their data enters your processing system
 
-- **Obligation:** A data subject is entitled to be informed whether their personal information is, will be or has been processed and to be furnished, before it enters the processing system or at the next practical opportunity (subject to the proviso to Sec. 16(b)), with a description of the information, the purposes, the scope and method of processing, the recipients or classes of recipients, the methods of automated access, the controller's identity and contact details, the storage period and the existence of their rights to access, correction and complaint to the NPC, and what was supplied may not be amended without prior notification of the data subject.
+- **Obligation:** A data subject is entitled to be informed whether their personal information shall be, is being or has been processed, and to be furnished, before it enters the processing system of the controller or at the next practical opportunity (subject to the proviso to Sec. 16(b)), with: a description of the information to be entered; the purposes for which it is or is to be processed; the scope and method of processing; the recipients or classes of recipients to whom it is or may be disclosed; the methods used for automated access, if the data subject allows it, and the extent to which that access is authorized; the identity and contact details of the controller or its representative; the period for which it will be stored; and the existence of the data subject's rights to access and correction and to lodge a complaint before the NPC; information supplied or declared to the data subject on these matters may not be amended without prior notification of the data subject.
 - **Applies when:** `personal-info`, `location`, `people-media`, `minors`: the product processes information that identifies a person.
 - **Cite:** [RA 10173 Sec. 16(a)-(b)](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-16.md)
 - **Agency:** NPC
 - **Changes:** none known (checked 2026-12-01). [RA 10173 IRR Sec. 34](https://privacy.gov.ph/implementing-rules-regulations-data-privacy-act-2012/) lists further items to be furnished, such as the basis of processing when it is not consent; read it for the full list.
-- **See a lawyer when:** you plan to skip the notice by relying on the proviso to Sec. 16(b) (a subpoena, obvious purposes, a contract or service, employment or a legal obligation); you change purposes, recipients or retention after users were told; the product is child-facing and you are unsure how the notice must be written for children.
+- **See a lawyer when:** before you skip the notice by relying on the proviso to Sec. 16(b) (a subpoena, obvious purposes, a contract or service, employment or a legal obligation); before you change purposes, recipients or retention that users were told about; when the product is child-facing.
 - **Read:** [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10173) · [pribado](https://github.com/reiinnprojects/pribado) for notice and Privacy Impact Assessment drafts · [Guidelines on Child-Oriented Transparency (NPC Advisory 2024-03)](https://privacy.gov.ph/wp-content/uploads/2024/12/Advisory-2024.12.17-Guidelines-on-Child-Oriented-Transparency-w-SGD.pdf) · [LawPhil page](https://lawphil.net/statutes/repacts/ra2012/ra_10173_2012.html)
 
 > Quote — [RA 10173 Sec. 16(a)-(b)](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-16.md)
@@ -120,14 +151,14 @@ What [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10
 > of an employer-employee relationship, between the collector and the data subject, or when the
 > information is being collected and processed as a result of legal obligation;
 
-### Give people access to their data and correct it on request
+### Give data subjects reasonable access on demand and correct disputed inaccuracies
 
-- **Obligation:** A data subject is entitled to reasonable access, on demand, to the contents of their processed personal information, its sources, the names and addresses of recipients, the manner and reasons of processing and disclosure, information on automated processes that will likely be the sole basis of a decision significantly affecting them, the dates it was last accessed and modified and the controller's identity, and to dispute an inaccuracy and have the controller correct it immediately unless the request is vexatious or otherwise unreasonable.
+- **Obligation:** A data subject is entitled to reasonable access, upon demand, to the contents of their processed personal information, the sources from which it was obtained, the names and addresses of its recipients, the manner by which it was processed, the reasons for its disclosure to recipients, information on automated processes where the data will or is likely to be the sole basis for any decision significantly affecting the data subject, the date it was last accessed and modified, and the designation, name or identity and address of the controller; and to dispute an inaccuracy or error and have the controller correct it immediately and accordingly, unless the request is vexatious or otherwise unreasonable; where the information has been corrected, the controller must ensure the accessibility of both the new and the retracted information and their simultaneous receipt by recipients, and third parties who previously received the information must be informed of its inaccuracy and rectification upon the data subject's reasonable request.
 - **Applies when:** `personal-info`, `location`, `people-media`, `minors`: the product holds personal information about a person who can make a request.
 - **Cite:** [RA 10173 Sec. 16(c)-(d)](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-16.md)
 - **Agency:** NPC
 - **Changes:** none known (checked 2026-12-01). Implementing rules: [RA 10173 IRR Sec. 34](https://privacy.gov.ph/implementing-rules-regulations-data-privacy-act-2012/).
-- **See a lawyer when:** a request arrives and you cannot trace where a person's data went; you consider refusing a request as vexatious or unreasonable; the NPC forwards a complaint.
+- **See a lawyer when:** a request for access or correction arrives; before you refuse a request as vexatious or unreasonable; when the NPC forwards a complaint.
 - **Read:** [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10173) · [LawPhil page](https://lawphil.net/statutes/repacts/ra2012/ra_10173_2012.html)
 
 > Quote — [RA 10173 Sec. 16(c)-(d)](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-16.md)
@@ -140,45 +171,56 @@ What [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10
 > information concerning the data subject were last accessed and modified; and (8) The designation, or
 > name or identity and address of the personal information controller; (d) Dispute the inaccuracy or
 > error in the personal information and have the personal information controller correct it
-> immediately and accordingly, unless the request is vexatious or otherwise unreasonable.
+> immediately and accordingly, unless the request is vexatious or otherwise unreasonable. If the
+> personal information have been corrected, the personal information controller shall ensure the
+> accessibility of both the new and the retracted information and the simultaneous receipt of the new
+> and the retracted information by recipients thereof: Provided, That the third parties who have
+> previously received such processed personal information shall he informed of its inaccuracy and its
+> rectification upon reasonable request of the data subject;
 
-### Let people suspend, withdraw or remove their data, and take a copy
+### Let data subjects suspend, withdraw, block, remove or destroy their data, and take a copy
 
-- **Obligation:** A data subject is entitled to suspend, withdraw or order the blocking, removal or destruction of their personal information from the controller's filing system on discovery and substantial proof that it is incomplete, outdated, false, unlawfully obtained, used for unauthorized purposes or no longer necessary for the purposes it was collected for, and, where it is processed by electronic means in a structured and commonly used format, to obtain a copy in an electronic or structured format that allows further use.
+- **Obligation:** A data subject is entitled to suspend, withdraw or order the blocking, removal or destruction of their personal information from the controller's filing system upon discovery and substantial proof that it is incomplete, outdated, false, unlawfully obtained, used for unauthorized purposes or no longer necessary for the purposes for which it was collected, in which case the controller may notify third parties who previously received the information; and, where personal information is processed by electronic means and in a structured and commonly used format, the data subject has the right to obtain from the controller a copy of the data undergoing processing in an electronic or structured format that is commonly used and allows further use, and the NPC may specify that format and the technical standards, modalities and procedures for its transfer.
 - **Applies when:** `personal-info`, `location`, `people-media`, `minors`: the product holds personal information about a person who can make a request.
 - **Cite:** [RA 10173 Sec. 16(e)](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-16.md), [RA 10173 Sec. 18](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-18.md)
 - **Agency:** NPC
 - **Changes:** none known (checked 2026-12-01). Implementing rules: [RA 10173 IRR Sec. 34](https://privacy.gov.ph/implementing-rules-regulations-data-privacy-act-2012/), [RA 10173 IRR Sec. 36](https://privacy.gov.ph/implementing-rules-regulations-data-privacy-act-2012/).
-- **See a lawyer when:** a person demands removal of data you must keep for another law or a legal claim; a person claims their data was unlawfully obtained or used for an unauthorized purpose; the NPC specifies a portability format.
+- **See a lawyer when:** a person demands removal of data you must keep for another law or a legal claim; when a person claims their data was unlawfully obtained or used for an unauthorized purpose; when the NPC specifies a portability format.
 - **Read:** [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10173) · [LawPhil page](https://lawphil.net/statutes/repacts/ra2012/ra_10173_2012.html)
 
 > Quote — [RA 10173 Sec. 16(e)](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-16.md)
 > Suspend, withdraw or order the blocking, removal or destruction of his or her personal information
 > from the personal information controller's filing system upon discovery and substantial proof that
 > the personal information are incomplete, outdated, false, unlawfully obtained, used for unauthorized
-> purposes or are no longer necessary for the purposes for which they were collected.
+> purposes or are no longer necessary for the purposes for which they were collected. In this case,
+> the personal information controller may notify third parties who have previously received such
+> processed personal information;
 
 > Quote — [RA 10173 Sec. 18](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-18.md)
 > The data subject shall have the right, where personal information is processed by electronic means
 > and in a structured and commonly used format, to obtain from the personal information controller a
 > copy of data undergoing processing in an electronic or structured format, which is commonly used and
-> allows for further use by the data subject.
+> allows for further use by the data subject. The Commission may specify the electronic format
+> referred to above, as well as the technical standards, modalities and procedures for their transfer.
 
 ### Implement reasonable security measures
 
-- **Obligation:** A personal information controller must implement reasonable and appropriate organizational, physical and technical measures against accidental or unlawful destruction, alteration, disclosure and other unlawful processing, taking into account the nature of the information, the risks, the size of the organization and the cost, and including, subject to NPC guidelines, network safeguards, a security policy, a process for addressing foreseeable vulnerabilities and regular monitoring for breaches; it must ensure that third parties processing for it implement the same measures, and that its personnel hold personal information in strict confidentiality where it is not intended for public disclosure.
+- **Obligation:** A personal information controller must implement reasonable and appropriate organizational, physical and technical measures intended to protect personal information against any accidental or unlawful destruction, alteration and disclosure and any other unlawful processing, and against natural dangers such as accidental loss or destruction and human dangers such as unlawful access, fraudulent misuse, unlawful destruction, alteration and contamination; the appropriate level of security must take into account the nature of the personal information, the risks represented by the processing, the size of the organization and complexity of its operations, current data privacy best practices and the cost of security implementation; subject to NPC guidelines, the measures must include safeguards to protect its computer network against accidental, unlawful or unauthorized usage or interference with its functioning or availability, a security policy for the processing of personal information, a process for identifying and accessing reasonably foreseeable vulnerabilities in its computer networks and for taking preventive, corrective and mitigating action against security incidents that can lead to a security breach, and regular monitoring for security breaches with a process for taking the same action; the controller must further ensure that third parties processing personal information on its behalf implement these security measures; and its employees, agents or representatives involved in the processing must operate and hold personal information under strict confidentiality if it is not intended for public disclosure, an obligation that continues even after leaving the public service, transfer to another position or upon termination of employment or contractual relations.
 - **Applies when:** `personal-info`, `location`, `people-media`, `minors`: the product processes information that identifies a person.
 - **Cite:** [RA 10173 Sec. 20(a)-(e)](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-20.md)
 - **Agency:** NPC
 - **Changes:** none known (checked 2026-12-01). Sec. 20(c) makes the measures subject to NPC guidelines; the NPC's circular on the security of personal data is listed under Read. Implementing rules: [RA 10173 IRR Sec. 25-29](https://privacy.gov.ph/implementing-rules-regulations-data-privacy-act-2012/).
-- **See a lawyer when:** you hold sensitive personal information or data on many users and have no written security policy; a suspected intrusion or leak has occurred (see the breach duty); a customer or the NPC asks for your security policies.
+- **See a lawyer when:** before you store any sensitive personal information; when an intrusion or leak is suspected (see the breach duty); when a customer or the NPC asks for your security policies.
 - **Read:** [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10173) · [Security of Personal Data in the Government and the Private Sector (NPC Circular 2023-06)](https://privacy.gov.ph/wp-content/uploads/2024/03/NPC-Circular-Repeal-16-01-Signed.pdf) · [pribado](https://github.com/reiinnprojects/pribado) for gap review and Privacy Impact Assessment drafts · [LawPhil page](https://lawphil.net/statutes/repacts/ra2012/ra_10173_2012.html)
 
 > Quote — [RA 10173 Sec. 20(a)-(e)](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-20.md)
 > The personal information controller must implement reasonable and appropriate organizational,
 > physical and technical measures intended for the protection of personal information against any
 > accidental or unlawful destruction, alteration and disclosure, as well as against any other unlawful
-> processing.
+> processing. (b) The personal information controller shall implement reasonable and appropriate
+> measures to protect personal information against natural dangers such as accidental loss or
+> destruction, and human dangers such as unlawful access, fraudulent misuse, unlawful destruction,
+> alteration and contamination.
 
 > Quote — [RA 10173 Sec. 20(a)-(e)](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-20.md)
 > The determination of the appropriate level of security under this section must take into account the
@@ -205,12 +247,12 @@ What [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10
 
 ### Notify the NPC and affected people of a qualifying breach
 
-- **Obligation:** A personal information controller must promptly notify the NPC and affected data subjects when sensitive personal information, or other information that may be used to enable identity fraud, is reasonably believed to have been acquired by an unauthorized person and the controller or the NPC believes that acquisition is likely to give rise to a real risk of serious harm to an affected data subject, describing at least the nature of the breach, the sensitive personal information possibly involved and the measures taken, and delaying notification only as far as needed to determine the scope of the breach, prevent further disclosures or restore the integrity of the system; concealing a breach involving sensitive personal information, intentionally or by omission, after knowing of the duty to notify is penalized under Sec. 30.
+- **Obligation:** A personal information controller must promptly notify the NPC and affected data subjects when sensitive personal information, or other information that may, under the circumstances, be used to enable identity fraud, is reasonably believed to have been acquired by an unauthorized person and the controller or the NPC believes that the unauthorized acquisition is likely to give rise to a real risk of serious harm to any affected data subject; the notification must at least describe the nature of the breach, the sensitive personal information possibly involved and the measures taken by the entity to address the breach, and may be delayed only to the extent necessary to determine the scope of the breach, to prevent further disclosures or to restore reasonable integrity to the information and communications system; in evaluating if notification is unwarranted the NPC may take into account the controller's compliance with Sec. 20 and good faith in the acquisition of the information, may exempt a controller where notification would not be in the public interest or the interests of the affected data subjects, and may authorize postponement where notification may hinder the progress of a criminal investigation related to a serious breach; concealing a breach involving sensitive personal information, intentionally or by omission, after having knowledge of the obligation to notify is penalized under Sec. 30.
 - **Applies when:** `personal-info`, `location`, `people-media`, `minors`: the product holds personal information and a breach of it is suspected or has happened.
 - **Cite:** [RA 10173 Sec. 20(f)](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-20.md), [RA 10173 Sec. 30](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-30.md)
 - **Agency:** NPC
 - **Changes:** none known (checked 2026-12-01). The Act's text sets no fixed deadline, report form or procedure; they are set by [RA 10173 IRR Sec. 38-42](https://privacy.gov.ph/implementing-rules-regulations-data-privacy-act-2012/) and [NPC Circular 16-03 Sec. 17](https://privacy.gov.ph/wp-content/uploads/2022/01/sgd-npc-circular-16-03-personal-data-breach-management.pdf) (notifying the NPC) and [NPC Circular 16-03 Sec. 18](https://privacy.gov.ph/wp-content/uploads/2022/01/sgd-npc-circular-16-03-personal-data-breach-management.pdf) (notifying data subjects); read the current text there.
-- **See a lawyer when:** an unauthorized acquisition of sensitive personal information, or of data usable for identity fraud, is suspected or confirmed, before you decide whether notification is required or whether to delay it; the NPC contacts you about a breach.
+- **See a lawyer when:** an unauthorized acquisition of sensitive personal information, or of data usable for identity fraud, is suspected or confirmed, before you decide whether notification is required or whether to delay it; when the NPC contacts you about a breach.
 - **Read:** [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10173) · [NPC Circular 16-03 (Personal Data Breach Management)](https://privacy.gov.ph/wp-content/uploads/2022/01/sgd-npc-circular-16-03-personal-data-breach-management.pdf) · [RA 10173 IRR](https://privacy.gov.ph/implementing-rules-regulations-data-privacy-act-2012/) · [LawPhil page](https://lawphil.net/statutes/repacts/ra2012/ra_10173_2012.html)
 
 > Quote — [RA 10173 Sec. 20(f)](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-20.md)
@@ -224,7 +266,13 @@ What [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10
 > personal information possibly involved, and the measures taken by the entity to address the breach.
 > Notification may be delayed only to the extent necessary to determine the scope of the breach, to
 > prevent further disclosures, or to restore reasonable integrity to the information and
-> communications system.
+> communications system. (1) In evaluating if notification is unwarranted, the Commission may take
+> into account compliance by the personal information controller with this section and existence of
+> good faith in the acquisition of personal information. (2) The Commission may exempt a personal
+> information controller from notification where, in its reasonable judgment, such notification would
+> not be in the public interest or in the interests of the affected data subjects. (3) The Commission
+> may authorize postponement of notification where it may hinder the progress of a criminal
+> investigation related to a serious breach.
 
 > Quote — [RA 10173 Sec. 30](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-30.md)
 > The penalty of imprisonment of one (1) year and six (6) months to five (5) years and a fine of not
@@ -233,14 +281,14 @@ What [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10
 > of the obligation to notify the Commission pursuant to Section 20(f), intentionally or by omission
 > conceals the fact of such security breach.
 
-### Stay responsible for vendors and for data sent abroad
+### Stay responsible for personal information you subcontract or transfer to a third party for processing
 
-- **Obligation:** A personal information controller may subcontract the processing of personal information but remains responsible for information under its control or custody, including information transferred to a third party for processing domestically or internationally, must ensure proper safeguards for confidentiality and against unauthorized use, and must use contractual or other reasonable means to provide a comparable level of protection, while the processor must itself comply with the Act.
+- **Obligation:** A personal information controller may subcontract the processing of personal information, provided it is responsible for ensuring that proper safeguards are in place to ensure the confidentiality of the personal information processed, prevent its use for unauthorized purposes, and generally comply with the requirements of the Act and other laws for processing of personal information, and the personal information processor must comply with all the requirements of the Act and other applicable laws; the controller is responsible for personal information under its control or custody, including information transferred to a third party for processing, whether domestically or internationally, subject to cross-border arrangement and cooperation, is accountable for complying with the Act, and must use contractual or other reasonable means to provide a comparable level of protection while the information is being processed by a third party.
 - **Applies when:** `personal-info`, `location`, `people-media`, `minors`: a third party processes the data for the product.
 - **Cite:** [RA 10173 Sec. 14](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-14.md), [RA 10173 Sec. 21](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-21.md)
 - **Agency:** NPC
 - **Changes:** none known (checked 2026-12-01). Implementing rules: [RA 10173 IRR Sec. 43-45](https://privacy.gov.ph/implementing-rules-regulations-data-privacy-act-2012/) (the contract or legal act with a processor) and [RA 10173 IRR Sec. 50](https://privacy.gov.ph/implementing-rules-regulations-data-privacy-act-2012/); [NPC Circular 16-03 Sec. 15](https://privacy.gov.ph/wp-content/uploads/2022/01/sgd-npc-circular-16-03-personal-data-breach-management.pdf) states that the duty to notify a breach stays with the controller when processing is outsourced.
-- **See a lawyer when:** a third-party service receives personal data and you have no written agreement with it; personal data is stored or processed outside the Philippines; a vendor reports a breach to you.
+- **See a lawyer when:** a third-party service receives personal data from the product; when personal data is stored or processed outside the Philippines; when a vendor reports a breach to you.
 - **Read:** [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10173) · [Model Contractual Clauses for Cross-Border Transfers (NPC Advisory 2024-01)](https://privacy.gov.ph/wp-content/uploads/2024/06/Published-NPC-Advisory-No.-2024-01-Contractual-Clauses-for-Cross-Border-Transfers_30May24.pdf) · [LawPhil page](https://lawphil.net/statutes/repacts/ra2012/ra_10173_2012.html)
 
 > Quote — [RA 10173 Sec. 14](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-14.md)
@@ -266,7 +314,7 @@ What [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10
 - **Cite:** [RA 10173 Sec. 21(b)](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-21.md), [NPC Circular 2022-04 Sec. 2](https://privacy.gov.ph/wp-content/uploads/2023/05/Circular-2022-04-2.pdf), [NPC Circular 2022-04 Sec. 8](https://privacy.gov.ph/wp-content/uploads/2023/05/Circular-2022-04-2.pdf)
 - **Agency:** NPC
 - **Changes:** none known (checked 2026-12-01). [NPC Circular 2022-04 Sec. 40](https://privacy.gov.ph/wp-content/uploads/2023/05/Circular-2022-04-2.pdf) supersedes NPC Circular 17-01 in its entirety. Implementing rules: [RA 10173 IRR Sec. 26](https://privacy.gov.ph/implementing-rules-regulations-data-privacy-act-2012/).
-- **See a lawyer when:** no one is designated; the designated person leaves; one person is to serve several companies; the NPC asks for your DPO's details.
+- **See a lawyer when:** before you designate or replace the accountable person; when one person is to serve several companies; when the NPC asks for your DPO's details.
 - **Read:** [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10173) · [NPC Circular 2022-04 (Registration, Designation of Data Protection Officer)](https://privacy.gov.ph/wp-content/uploads/2023/05/Circular-2022-04-2.pdf) · [RA 10173 IRR](https://privacy.gov.ph/implementing-rules-regulations-data-privacy-act-2012/) · [LawPhil page](https://lawphil.net/statutes/repacts/ra2012/ra_10173_2012.html)
 
 > Quote — [RA 10173 Sec. 21(b)](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-21.md)
@@ -281,17 +329,17 @@ What [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10
 - **Cite:** [NPC Circular 2022-04 Sec. 5](https://privacy.gov.ph/wp-content/uploads/2023/05/Circular-2022-04-2.pdf), [NPC Circular 2022-04 Sec. 6](https://privacy.gov.ph/wp-content/uploads/2023/05/Circular-2022-04-2.pdf), [NPC Circular 2022-04 Sec. 7](https://privacy.gov.ph/wp-content/uploads/2023/05/Circular-2022-04-2.pdf)
 - **Agency:** NPC
 - **Changes:** [NPC Circular 2022-04 Sec. 40](https://privacy.gov.ph/wp-content/uploads/2023/05/Circular-2022-04-2.pdf) supersedes NPC Circular 17-01 in its entirety and deems IRR provisions inconsistent with it repealed or modified; the IRR's earlier registration rules are [RA 10173 IRR Sec. 46-47](https://privacy.gov.ph/implementing-rules-regulations-data-privacy-act-2012/); read the current text in the circular.
-- **See a lawyer when:** you cannot tell whether the mandatory-registration criteria in Sec. 5 of NPC Circular 2022-04 cover you; the product makes automated decisions about users or profiles them; the NPC writes to you about registration or a sworn declaration.
+- **See a lawyer when:** before you decide whether the mandatory-registration criteria in Sec. 5 of NPC Circular 2022-04 cover you; before the product makes automated decisions about users or profiles them; when the NPC writes to you about registration or a sworn declaration.
 - **Read:** [NPC Circular 2022-04 (Registration, Designation of Data Protection Officer)](https://privacy.gov.ph/wp-content/uploads/2023/05/Circular-2022-04-2.pdf) · [RA 10173 IRR](https://privacy.gov.ph/implementing-rules-regulations-data-privacy-act-2012/)
 
-### Register the processing system when a government contract gives access to sensitive personal information
+### Register your processing system when a government contract reaches the Sec. 24 volume of sensitive personal information
 
-- **Obligation:** In entering into any contract that may involve accessing or requiring sensitive personal information from 1,000 or more individuals, an agency must require the contractor and its employees to register their personal information processing system with the NPC and to comply with the other provisions of the Act.
+- **Obligation:** In entering into any contract that may involve accessing or requiring sensitive personal information from 1,000 or more individuals, an agency must require the contractor and its employees to register their personal information processing system with the NPC in accordance with the Act and to comply with the other provisions of the Act, including the immediately preceding section ([RA 10173 Sec. 23](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-23.md)), in the same manner as agencies and government employees comply with such requirements.
 - **Applies when:** `personal-info`: the product is supplied under contract to a government agency and gives access to sensitive personal information.
 - **Cite:** [RA 10173 Sec. 24](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-24.md)
 - **Agency:** NPC; the contracting government agency
 - **Changes:** none known (checked 2026-12-01). How to register: [NPC Circular 2022-04 Sec. 9](https://privacy.gov.ph/wp-content/uploads/2023/05/Circular-2022-04-2.pdf) (registration process); the IRR's version is [RA 10173 IRR Sec. 46](https://privacy.gov.ph/implementing-rules-regulations-data-privacy-act-2012/).
-- **See a lawyer when:** you bid for or hold a government contract that gives your product access to sensitive personal information; you are unsure whether the contract's personal-data volume reaches the threshold in the quoted text.
+- **See a lawyer when:** before you bid for or accept a government contract that gives your product access to sensitive personal information; before you decide whether the contract's personal-data volume reaches the threshold in the quoted text.
 - **Read:** [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10173) · [LawPhil page](https://lawphil.net/statutes/repacts/ra2012/ra_10173_2012.html)
 
 > Quote — [RA 10173 Sec. 24](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-24.md)
