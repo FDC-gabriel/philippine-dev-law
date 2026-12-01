@@ -12,6 +12,7 @@ from check_citations import (  # noqa: E402
     parse_reference,
     resolve,
     typed_figures,
+    verbatim_in,
 )
 
 URL = "https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-16.md"
@@ -238,13 +239,41 @@ class HelpersTest(unittest.TestCase):
         # A P or PHP glued to a word is not a peso mark.
         self.assertEqual(figures("SEP5 and APHP 5"), [])
 
-    def test_resolve_finds_padded_files_and_act_folders(self):
+    def test_resolve_finds_files_by_their_exact_name_and_act_folders(self):
         sec16 = Citation("RA 10173 Sec. 16", URL, 1)
-        sec4 = Citation("RA 10175 Sec. 4", URL_4.replace("sec-004", "sec-4"), 1)
+        sec4 = Citation("RA 10175 Sec. 4", URL_4, 1)
         act = Citation("RA 10173", URL_ACT, 1)
         self.assertEqual(resolve(sec16, FIXTURE), FIXTURE / "ra/2012/10173/sec-16.md")
         self.assertEqual(resolve(sec4, FIXTURE), FIXTURE / "ra/2012/10175/sec-004.md")
         self.assertEqual(resolve(act, FIXTURE), FIXTURE / "ra/2012/10173")
+
+    def test_resolve_rejects_other_paddings_of_a_real_file(self):
+        # GitHub would 404 on these, so a green check would ship a dead link.
+        for url in (URL_4.replace("sec-004", "sec-4"),
+                    URL_4.replace("sec-004", "sec-0004"),
+                    URL.replace("sec-16", "sec-016")):
+            with self.subTest(url=url):
+                self.assertIsNone(resolve(Citation("x", url, 1), FIXTURE))
+
+    def test_verbatim_in_accepts_whole_tokens(self):
+        law = "within fifteen (15) days of the order, a fine of Php500,000.00 applies."
+        for quote in ("(15) days", "fifteen (15) days of the order,",
+                      "Php500,000.00", "a fine of Php500,000.00 applies.", "(15)"):
+            with self.subTest(quote=quote):
+                self.assertTrue(verbatim_in(quote, law))
+
+    def test_verbatim_in_rejects_cuts_inside_a_word_or_number(self):
+        law = "within fifteen (15) days of the order, a fine of Php500,000.00 applies."
+        for quote in ("5) days", "(1", "ifteen (15)", "fine of Php500", "Php500,000",
+                      ",000.00", "000.00 applies", "fine of Php500,000.00 appl"):
+            with self.subTest(quote=quote):
+                self.assertFalse(verbatim_in(quote, law))
+
+    def test_verbatim_in_checks_every_occurrence(self):
+        self.assertTrue(verbatim_in("ab", "xab ab"))
+        self.assertFalse(verbatim_in("ab", "xab abc"))
+        # The clean occurrence overlaps the bad one (a cut inside "ba").
+        self.assertTrue(verbatim_in("a-a", "ba-a-a"))
 
     def test_resolve_returns_none_for_other_urls_and_missing_targets(self):
         for url in (ELIBRARY, URL99, f"{BASE}/tree/main/ra/2012/99999",
@@ -276,6 +305,12 @@ class CitationRulesTest(unittest.TestCase):
 
     def test_unknown_lexifina_file(self):
         self.assertEqual(rules(run(obligation("RA 10173 Sec. 99", URL99))), [1])
+
+    def test_padding_variant_of_a_real_file_is_a_dead_link(self):
+        # The fixture holds sec-004.md; sec-4.md is a 404 on GitHub.
+        url = URL_4.replace("sec-004", "sec-4")
+        head = front(sources=("RA 10173", "RA 10175"))
+        self.assertEqual(rules(run(obligation("RA 10175 Sec. 4", url), head)), [1])
 
     def test_malformed_lexifina_url(self):
         url = f"{BASE}/blob/main/data/laws.csv"
@@ -351,6 +386,28 @@ class QuoteRulesTest(unittest.TestCase):
     def test_stray_quote_is_checked_too(self):
         body = f"> Quote — [RA 10173 Sec. 20]({URL20})\n> Made-up words.\n"
         self.assertEqual(rules(run(body)), [2])
+
+    def cut(self, text, *rows):
+        quote = ("RA 10173 Sec. 29", URL29, *rows)
+        body = obligation("RA 10173 Sec. 29", URL29, text=text, quotes=[quote])
+        return rules(run(body))
+
+    def test_quote_may_not_end_inside_a_number(self):
+        # Cut from "(Php500,000.00)": it would back a P500 fine the law never sets.
+        self.assertEqual(
+            self.cut("Fine of ₱500.", "Five hundred thousand pesos (Php500"), [2])
+        self.assertEqual(
+            self.cut("Fine of ₱2,000.", "Two million pesos (Php2,000"), [2])
+
+    def test_quote_may_not_start_inside_a_number_or_word(self):
+        self.assertEqual(self.cut("A fine applies.", "000.00) shall be imposed"), [2])
+        self.assertEqual(self.cut("A fine applies.", "mprisonment ranging from"), [2])
+
+    def test_whole_token_quote_still_passes(self):
+        pesos = "Five hundred thousand pesos (Php500,000.00)"
+        self.assertEqual(self.cut("Fine of ₱500,000.", pesos), [])
+        years = "from one (1) year to three (3) years"
+        self.assertEqual(self.cut("Up to 3 years.", years), [])
 
 
 class FrontMatterRulesTest(unittest.TestCase):

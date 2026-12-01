@@ -208,6 +208,25 @@ def figures(text: str) -> list[str]:
     return [digits for digits, _ in typed_figures(text)]
 
 
+# Why this way: a number is one token however it is punctuated ("500,000.00"),
+# so a quote cut at the comma in "Php500,000.00" counts as splitting it.
+TOKEN = re.compile(r"[^\W_]+(?:[.,][0-9]+)*")
+
+
+def verbatim_in(quote: str, law: str) -> bool:
+    """True when quote sits in law without starting or ending inside a token."""
+    # Why this way: a plain substring test lets a quote cut from "Php500,000.00"
+    # as "(Php500", or from "(15) days" as "5) days", back a figure the law does
+    # not state. The edges must fall on token boundaries at some occurrence.
+    inside = {p for m in TOKEN.finditer(law) for p in range(m.start() + 1, m.end())}
+    start = law.find(quote)
+    while start != -1:
+        if start not in inside and start + len(quote) not in inside:
+            return True
+        start = law.find(quote, start + 1)
+    return False
+
+
 def _value(number: str) -> Decimal:
     return Decimal(number.replace(",", ""))
 
@@ -215,12 +234,13 @@ def _value(number: str) -> Decimal:
 def resolve(citation: Citation, lexifina: Path) -> Path | None:
     file = LEX_FILE.fullmatch(citation.url)
     if file:
-        folder = lexifina / file["kind"] / file["year"] / file["number"]
-        # Why this way: lexifina pads section numbers inconsistently (sec-16,
-        # sec-004), so the file is found by its integer, never by spelling.
-        pattern = re.compile(rf"{file['part']}-0*{int(file['n'])}\.md")
-        found = (p for p in sorted(folder.glob("*.md")) if pattern.fullmatch(p.name))
-        return next(found, None)
+        # Why this way: the file name must match the URL to the letter. lexifina
+        # pads section numbers inconsistently (sec-16, sec-004), and a URL that
+        # only matches by integer (sec-4) is a 404 on GitHub while the check
+        # passes. Integers are compared only between label and URL.
+        path = lexifina / file["kind"] / file["year"] / file["number"]
+        path /= f"{file['part']}-{file['n']}.md"
+        return path if path.is_file() else None
     act = LEX_ACT.fullmatch(citation.url)
     if act:
         folder = lexifina / act["kind"] / act["year"] / act["number"]
@@ -316,9 +336,10 @@ def check_reference(
             continue
         # Why this way: the file's first line is its "# Section 16" title, not law text.
         law = normalise(path.read_text(encoding="utf-8").partition("\n")[2])
-        if text not in law:
+        if not verbatim_in(text, law):
             where = path.relative_to(lexifina)
-            report(quote.line, 2, f"quote is not verbatim text of {where}")
+            report(quote.line, 2, f"quote is not verbatim text of {where} "
+                                  "(or it starts or ends inside a word or number)")
 
     # Rule 4. Why this way: `name` may carry a directory, so the area is its stem.
     area = Path(name).stem
