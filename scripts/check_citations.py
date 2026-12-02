@@ -42,9 +42,11 @@ MENTION = re.compile(
 # keep the order they always had.
 FIELD_NAMES = ("Summary", "Obligation", "Applies when", "Cite", "Agency", "Changes",
                "See a lawyer when", "Read")
-# Why this way: the design caps a Summary at 35 words so a whole file's summaries
-# fit in one reply. Rule 9 enforces it.
-SUMMARY_MAX_WORDS = 35
+# Why this way: the design caps a Summary at 50 words (Ruling 50) so the online
+# store's checklist still fits one reply. 35 was the first cap; in the first two
+# reference files 11 of 29 summaries narrowed a duty, actor or exception to fit it,
+# nearly all at exactly 35 words. Rule 9 enforces the cap.
+SUMMARY_MAX_WORDS = 50
 
 QUOTE_SHAPE = ("a quote is `> Quote — [label](url)` then `> text` lines, all from "
                "column 0, with nothing else on the header line")

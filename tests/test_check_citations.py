@@ -714,14 +714,14 @@ class SummaryRulesTest(unittest.TestCase):
     def check(self, summary):
         return rules(run(obligation("RA 10173 Sec. 16", URL, summary=summary)))
 
-    def test_summary_up_to_35_words_passes(self):
-        self.assertEqual(self.check("word " * 35), [])
+    def test_summary_up_to_50_words_passes(self):
+        self.assertEqual(self.check("word " * 50), [])
 
-    def test_summary_over_35_words_is_rule_9(self):
-        self.assertEqual(self.check("word " * 36), [9])
+    def test_summary_over_50_words_is_rule_9(self):
+        self.assertEqual(self.check("word " * 51), [9])
 
     def test_wrapped_summary_counts_every_line(self):
-        self.assertEqual(self.check("word " * 20 + "\n  " + "word " * 16), [9])
+        self.assertEqual(self.check("word " * 30 + "\n  " + "word " * 21), [9])
 
     def test_summary_with_a_figure_is_rule_9(self):
         self.assertEqual(self.check("Report a breach within 72 hours."), [9])
@@ -744,7 +744,7 @@ class SummaryRulesTest(unittest.TestCase):
         self.assertEqual(self.check("\n  Keep personal information secure."), [])
 
     def test_each_failing_summary_is_reported(self):
-        body = (obligation("RA 10173 Sec. 16", URL, summary="word " * 36)
+        body = (obligation("RA 10173 Sec. 16", URL, summary="word " * 51)
                 + obligation("RA 10173 Sec. 16", URL, summary="Pay 5% of it."))
         self.assertEqual(rules(run(body)), [9, 9])
 
