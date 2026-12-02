@@ -90,12 +90,11 @@ A missing Summary is already covered by `test_missing_field_is_rule_8` once `FIE
   - `REQUIRED_SENTENCES` gains, verbatim: `"Every reply starts with the disclaimer line, word for word."`, `"Number the items across the whole answer, so \"expand 7\" names one item."`, `"Expand shows one area per reply."`, `"If you have no search tool, read the whole file, in parts, and read every part."`, `"If the passage cannot be isolated, give the E-Library link and say quoting is unavailable for that provision."`
   - `test_every_applies_when_names_a_trait`: for each reference file, every line starting `- **Applies when:**` holds at least one backticked token from `TRAITS` (message names file and line number). Remove the now-redundant per-file `assertTrue(tokens, …)` from `test_trait_ids_match`.
   - `test_scenarios_parse`: imports `run_scenarios` (on the path via `discover -s tests`); `parse_scenarios(SCENARIOS.read_text(...))` returns 5 scenarios, each Expected set non-empty and a subset of the reference file stems.
-  - `test_runner_fails_on_no_scenarios`: monkeypatch `run_scenarios.SCENARIOS` to a temp file holding `# none\n`; `main()` returns 1 without calling `claude` (patch `subprocess.run` to raise if called).
 - [ ] **Step 2:** Run `python3 -m unittest tests.test_skill -v` → the new tests FAIL.
 - [ ] **Step 3: Implement.**
   - `run_scenarios.py`: after parsing, no scenarios → print `FAIL no scenarios parsed from tests/scenarios.md` and return 1.
-  - `SKILL.md` §4 rewritten to the design's answer shape: order (disclaimer, stale warning, traits used, index line of areas with item counts, one section per area, hand-offs, `Not checked:` last); per area the `#` title, "loaded for", the file's intro paragraph word for word, then numbered items `- [ ] **<title>**` / Summary word for word / `Cite: <Cite links> · Agency: <Agency> · applies because: <trait IDs>`; build them by searching each loaded file for lines starting `### ` and `- **Summary:**`, `- **Applies when:**`, `- **Cite:**`, `- **Agency:**`, plus its lines up to the first `###`; the show-every-matching-obligation and uncertain-trait rules unchanged; close each area with how to expand.
-  - New "Expand" subsection: `expand <n>`, `expand <area>`, `expand all`; the full Obligation, Applies when, Cite, Agency, Changes and See a lawyer when, word for word (today's §4 field rules move here); one area per reply; each expand reply opens with the disclaimer and ends with `Not checked:` naming areas not yet expanded.
+  - `SKILL.md` §4 rewritten to the design's answer shape: order (disclaimer, stale warning, traits used, one section per area, hand-offs, `Not checked:` last); per area the `#` title, "loaded for", the file's intro paragraph word for word, then numbered items `- [ ] **<title>**` / Summary word for word / `Cite: <Cite links> · Agency: <Agency> · applies because: <trait IDs>`; build them by searching each loaded file for lines starting `### ` and `- **Summary:**`, `- **Applies when:**`, `- **Cite:**`, `- **Agency:**`, plus its lines up to the first `###`; the show-every-matching-obligation and uncertain-trait rules unchanged; close each area with how to expand.
+  - New "Expand" subsection: `expand <n>` and `expand <area>`; the full Obligation, Applies when, Cite, Agency, Changes and See a lawyer when, word for word (today's §4 field rules move here); one area per reply; each expand reply opens with the disclaimer and ends with `Not checked:` naming areas not yet expanded.
   - §5: the NIRC rule (a Cite label `RA 8424 Sec. 18 (NIRC Sec. n …)` → show only the `SEC. n.` passage from the response).
   - §6 gains the five required sentences where they belong.
   - Keep `SKILL.md` under 300 lines.
@@ -126,16 +125,15 @@ Same procedure for each file; the table gives each task's file and extras.
 - [ ] **Step 5:** Self-check: `git diff` shows only added Summary lines (plus Task 3's new obligation, Task 5's one word). List in the report any summary where a rule forced you to write "with conditions; expand to read them".
 - [ ] **Step 6: Commit** the reference file (and allowlist if touched).
 
-### Task 9: README, spec, allowlist, CI
+### Task 9: README, spec, allowlist
 
-**Files:** Modify `README.md`, `docs/superpowers/specs/2026-12-01-philippine-dev-law-design.md`, `citations/allowlist.md`, `.github/workflows/citations.yml`.
+**Files:** Modify `README.md`, `docs/superpowers/specs/2026-12-01-philippine-dev-law-design.md`, `citations/allowlist.md`.
 
 - [ ] **Step 1: README.** "How it works" describes the compact answer and expand; Contributing adds the Summary field and its rules (rule 9 enforces length, figures and links; review enforces the rest); fix ledger minors M1–M11 (in `.superpowers/sdd/2026-12-01-philippine-dev-law/progress.md`, lines "Task 12: minor (deferred)"): "in six areas" in the opening; "any provision lexifina holds"; "legal search terms and citations"; rule 7 warns only for RA/PD/EO/BP/CA keys; "most of the link-only citations"; value-added tax (VAT) expanded; a citation's label (not link) starts with a key, act-folder links carry no section, held Acts also need rows; "no lawyer has reviewed the files"; rule 6 catches RA/PD/EO/BP/CA mentions only; "weekly while the repository is active (GitHub pauses scheduled runs after 60 days without activity)". The example session stays as it is (it is the real routing reply).
 - [ ] **Step 2: Spec.** §6.2 step 3's answer shape and §6.3's field list match the design; §6.5 lists rule 9 and the rule 1 and rule 5 additions. Add one line under the title: "Amended 2026-12-02 by 2026-12-02-checklist-summaries-design.md."
 - [ ] **Step 3: Allowlist.** Delete the RA 7277 row (no file cites it); README's sentence about #36 stays true.
-- [ ] **Step 4: CI.** `git ls-remote --tags https://github.com/actions/checkout` → if a `v5` tag exists, change `actions/checkout@v4` to `@v5`; otherwise leave it and say so in the report.
-- [ ] **Step 5:** `python3 -m unittest discover -s tests` → all PASS; `python3 scripts/check_citations.py` → `checked 6 file(s)…`, exit 0.
-- [ ] **Step 6: Commit** the four files.
+- [ ] **Step 4:** `python3 -m unittest discover -s tests` → all PASS; `python3 scripts/check_citations.py` → `checked 6 file(s)…`, exit 0.
+- [ ] **Step 5: Commit** the three files.
 
 ### Task 10: Verification and paid checks (controller; owner approves each paid item)
 
@@ -160,5 +158,6 @@ Same procedure for each file; the table gives each task's file and extras.
 - **Runner and skill tests in Task 2:** they share `tests/test_skill.py`, and the parse test imports the runner; splitting would make two tasks edit one file.
 - **Paid checks only in Task 10, controller-run:** subagents never trigger billing; the owner approves each run once, after all `skills/` changes, so the five routing runs happen once.
 - **Live checklist run as a plain command, not a runner option:** it is a one-off proof of the new shape; a runner mode would be code with one caller.
+- **Cut in the ponytail pass (owner approved 2026-12-02):** a test for the runner's zero-scenario guard (its setup outweighed the two-line guard, and `main()` would treat unittest's `discover` argument as the reply folder); `expand all` (the same as expanding each area in turn); the CI `actions/checkout` bump (speculative until GitHub warns); the index line of areas and counts (the one-reply checklist's area headings are the overview).
 - **Left out:** tailoring summaries to a product (interpretation), a one-line "See a lawyer when" (doubles the review), a generated index file (second copy to drift), checking spelled-out numbers by code (a word list with false hits; review catches it).
 - **Would invalidate this plan:** rule 9's 35-word cap proving too tight for many obligations (then raise it once, by ruling, not per file), or the lexifina call showing `read_law` cannot return the NIRC file at all (then §5 gives the link for every NIRC citation).

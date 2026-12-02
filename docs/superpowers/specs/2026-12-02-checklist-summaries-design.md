@@ -72,7 +72,7 @@ Summary rules. The checker enforces 1–4; the reviewer enforces 5–9:
 
 ### SKILL.md §4: the answer
 
-One reply, in this order: the disclaimer line, the stale-file warning if any, the traits used, an index line naming each loaded area and its item count, then one section per loaded area, then hand-offs, then `Not checked:`, always last.
+One reply, in this order: the disclaimer line, the stale-file warning if any, the traits used, then one section per loaded area, then hand-offs, then `Not checked:`, always last.
 
 Each area section:
 
@@ -84,7 +84,7 @@ Each area section:
       <Summary, word for word>
       Cite: <the Cite field's links> · Agency: <Agency> · applies because: personal-info
 …
-Say "expand 2", "expand personal data" or "expand all" for the full text and when to see a lawyer.
+Say "expand 2" or "expand personal data" for the full text and when to see a lawyer.
 ```
 
 - Items are numbered across the whole answer so "expand 7" is unambiguous.
@@ -95,7 +95,7 @@ Say "expand 2", "expand personal data" or "expand all" for the full text and whe
 
 ### Expand
 
-"expand <n>", "expand <area>" and "expand all" show the full Obligation, Applies when, Cite, Agency, Changes and See a lawyer when, word for word, as §4 does today. One area per reply. Each reply opens with the disclaimer and ends with `Not checked:`, which names any areas still to expand. Read and quotes stay on request.
+"expand <n>" and "expand <area>" show the full Obligation, Applies when, Cite, Agency, Changes and See a lawyer when, word for word, as §4 does today. One area per reply. Each reply opens with the disclaimer and ends with `Not checked:`, which names any areas still to expand. Read and quotes stay on request.
 
 ### Every reply
 
@@ -110,7 +110,7 @@ Decided by controller rulings; listed here so the plan covers them:
 - **Checker (Ruling 44 lifts the freeze for these):** rule 5 also sees threshold counts ("n or more/less/fewer", "n times") and "per cent"; a Cite link to a whole act fails rule 1; delete the test-only `figures()` helper.
 - **Tests:** every obligation's Applies when names a trait (per obligation, not per file); `parse_scenarios` gets a free unit test (five scenarios, every Expected area a real file); `run_scenarios.py` fails when no scenario parses.
 - **Content and data:** fix the OCR slip "warrantless" at `online-selling.md:455` after checking E-Library; delete the unused RA 7277 allowlist row.
-- **CI:** `actions/checkout` to the current major, if it exists when built; the README says the weekly run stops after 60 days without repo activity.
+- **CI:** the README says the weekly run stops after 60 days without repo activity. (The `actions/checkout` bump was cut in the plan's ponytail pass: wait for GitHub's warning.)
 - **README:** the new answer shape and expand; the deferred wording fixes (M1–M11 in the ledger: "in six areas", "any provision lexifina holds", the checker's real reach, "no lawyer has reviewed").
 - **Spec:** amend §6.2 step 3 and §6.3 to this design.
 
