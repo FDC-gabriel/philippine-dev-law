@@ -15,6 +15,7 @@ What [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10
 
 ### Meet a lawful-processing condition before processing personal information
 
+- **Summary:** Personal information may be processed only if no law otherwise prohibits it and a listed condition exists, such as freely given, specific and informed consent; the other conditions each have their own limits.
 - **Obligation:** Personal information may be processed only if not otherwise prohibited by law and when at least one of these conditions exists: the data subject has given consent; the processing is necessary and related to the fulfillment of a contract with the data subject, or to taking steps at the data subject's request before entering into a contract; it is necessary for compliance with a legal obligation to which the controller is subject; it is necessary to protect vitally important interests of the data subject, including life and health; it is necessary to respond to a national emergency, to comply with the requirements of public order and safety, or to fulfill functions of public authority, which necessarily includes processing personal data to fulfill its mandate; or it is necessary for the legitimate interests pursued by the controller or by a third party or parties to whom the data is disclosed, except where those interests are overridden by fundamental rights and freedoms of the data subject which require protection under the Philippine Constitution; where consent is relied on, it is a freely given, specific, informed indication of will, evidenced by written, electronic or recorded means, and an agent specifically authorized by the data subject may give it on their behalf.
 - **Applies when:** `personal-info`, `location`, `people-media`, `minors`: the product processes information that identifies a person.
 - **Cite:** [RA 10173 Sec. 12](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-12.md), [RA 10173 Sec. 3(b)](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-03.md)
@@ -48,6 +49,7 @@ What [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10
 
 ### Follow the processing principles: declared purpose, accuracy, proportionality, limited retention
 
+- **Summary:** The controller must ensure personal information is collected for declared, legitimate purposes, processed fairly and lawfully, accurate, adequate and not excessive, and retained and kept identifiable only as the Act's stated grounds allow.
 - **Obligation:** The processing of personal information is allowed subject to compliance with the Act and other laws allowing disclosure of information to the public and to adherence to the principles of transparency, legitimate purpose and proportionality, and personal information must be: collected for specified and legitimate purposes determined and declared before, or as soon as reasonably practicable after, collection and later processed only in a way compatible with those purposes; processed fairly and lawfully; accurate, relevant and, where necessary for the purposes of the processing, kept up to date, with inaccurate or incomplete data rectified, supplemented, destroyed or its further processing restricted; adequate and not excessive in relation to the purposes; retained only for as long as necessary for the fulfillment of the purposes, for the establishment, exercise or defense of legal claims, for legitimate business purposes, or as provided by law; and kept in a form which permits identification of data subjects for no longer than necessary for the purposes, except that information collected for other purposes may be processed for historical, statistical or scientific purposes and, in cases laid down in law, stored for longer periods if those laws guarantee adequate safeguards; the controller must ensure that these principles are implemented.
 - **Applies when:** `personal-info`, `location`, `people-media`, `minors`: the product processes information that identifies a person.
 - **Cite:** [RA 10173 Sec. 11](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-11.md)
@@ -80,6 +82,7 @@ What [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10
 
 ### Process sensitive personal information only in the cases the Act allows
 
+- **Summary:** Processing sensitive personal information (for example about health or age) or privileged information is prohibited except in the cases the Act lists; each case has its own conditions, so expand to read them.
 - **Obligation:** The processing of sensitive personal information (information about race, ethnic origin, marital status, age, color, or religious, philosophical or political affiliations; about health, education, genetic or sexual life, or any proceeding for an offense committed or alleged, its disposal or the sentence of any court; issued by government agencies peculiar to an individual, including but not limited to social security numbers, previous or current health records, licenses or their denials, suspension or revocation, and tax returns; or specifically established by an executive order or an act of Congress to be kept classified) and of privileged information is prohibited except in these cases: consent specific to the purpose given before the processing or, for privileged information, consent given before processing by all parties to the exchange; processing provided for by existing laws and regulations that guarantee protection of the information, where those laws do not require consent; processing necessary to protect the life and health of the data subject or another person when the data subject is not legally or physically able to express consent before the processing; processing necessary to achieve the lawful and noncommercial objectives of public organizations and their associations, confined to the bona fide members of those organizations or associations, without transfer of the information to third parties and with the data subject's consent obtained before processing; processing necessary for medical treatment by a medical practitioner or medical treatment institution that ensures an adequate level of protection; or processing necessary to protect lawful rights and interests in court proceedings, to establish, exercise or defend legal claims, or when provided to government or public authority.
 - **Applies when:** `personal-info`, `minors`: the product processes any category listed in Sec. 3(l), which names age.
 - **Cite:** [RA 10173 Sec. 13](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-13.md), [RA 10173 Sec. 3(l)](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-03.md)
@@ -123,6 +126,7 @@ What [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10
 
 ### Furnish data subjects the listed information before their data enters your processing system
 
+- **Summary:** Data subjects are entitled to be informed of processing and furnished the listed details before their data enters the controller's system or at the next practical opportunity, subject to the Act's exceptions.
 - **Obligation:** A data subject is entitled to be informed whether their personal information shall be, is being or has been processed, and to be furnished, before it enters the processing system of the controller or at the next practical opportunity (subject to the proviso to Sec. 16(b)), with: a description of the information to be entered; the purposes for which it is or is to be processed; the scope and method of processing; the recipients or classes of recipients to whom it is or may be disclosed; the methods used for automated access, if the data subject allows it, and the extent to which that access is authorized; the identity and contact details of the controller or its representative; the period for which it will be stored; and the existence of the data subject's rights to access and correction and to lodge a complaint before the NPC; information supplied or declared to the data subject on these matters may not be amended without prior notification of the data subject.
 - **Applies when:** `personal-info`, `location`, `people-media`, `minors`: the product processes information that identifies a person.
 - **Cite:** [RA 10173 Sec. 16(a)-(b)](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-16.md)
@@ -153,6 +157,7 @@ What [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10
 
 ### Give data subjects reasonable access on demand and correct disputed inaccuracies
 
+- **Summary:** Data subjects are entitled to reasonable access on demand to the listed details about their processed information; they may dispute an inaccuracy and have it corrected immediately unless the request is vexatious or otherwise unreasonable.
 - **Obligation:** A data subject is entitled to reasonable access, upon demand, to the contents of their processed personal information, the sources from which it was obtained, the names and addresses of its recipients, the manner by which it was processed, the reasons for its disclosure to recipients, information on automated processes where the data will or is likely to be the sole basis for any decision significantly affecting the data subject, the date it was last accessed and modified, and the designation, name or identity and address of the controller; and to dispute an inaccuracy or error and have the controller correct it immediately and accordingly, unless the request is vexatious or otherwise unreasonable; where the information has been corrected, the controller must ensure the accessibility of both the new and the retracted information and their simultaneous receipt by recipients, and third parties who previously received the information must be informed of its inaccuracy and rectification upon the data subject's reasonable request.
 - **Applies when:** `personal-info`, `location`, `people-media`, `minors`: the product holds personal information about a person who can make a request.
 - **Cite:** [RA 10173 Sec. 16(c)-(d)](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-16.md)
@@ -180,6 +185,7 @@ What [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10
 
 ### Let data subjects suspend, withdraw, block, remove or destroy their data, and take a copy
 
+- **Summary:** Data subjects may suspend, withdraw or order blocking, removal or destruction of their data on substantial proof of listed grounds, and may obtain a copy of data processed electronically in a structured, commonly used format.
 - **Obligation:** A data subject is entitled to suspend, withdraw or order the blocking, removal or destruction of their personal information from the controller's filing system upon discovery and substantial proof that it is incomplete, outdated, false, unlawfully obtained, used for unauthorized purposes or no longer necessary for the purposes for which it was collected, in which case the controller may notify third parties who previously received the information; and, where personal information is processed by electronic means and in a structured and commonly used format, the data subject has the right to obtain from the controller a copy of the data undergoing processing in an electronic or structured format that is commonly used and allows further use, and the NPC may specify that format and the technical standards, modalities and procedures for its transfer.
 - **Applies when:** `personal-info`, `location`, `people-media`, `minors`: the product holds personal information about a person who can make a request.
 - **Cite:** [RA 10173 Sec. 16(e)](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-16.md), [RA 10173 Sec. 18](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-18.md)
@@ -205,6 +211,7 @@ What [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10
 
 ### Implement reasonable security measures
 
+- **Summary:** A controller must implement reasonable and appropriate organizational, physical and technical measures and ensure its processors do too; its employees and agents involved in processing must keep non-public personal information strictly confidential, even after leaving.
 - **Obligation:** A personal information controller must implement reasonable and appropriate organizational, physical and technical measures intended to protect personal information against any accidental or unlawful destruction, alteration and disclosure and any other unlawful processing, and against natural dangers such as accidental loss or destruction and human dangers such as unlawful access, fraudulent misuse, unlawful destruction, alteration and contamination; the appropriate level of security must take into account the nature of the personal information, the risks represented by the processing, the size of the organization and complexity of its operations, current data privacy best practices and the cost of security implementation; subject to NPC guidelines, the measures must include safeguards to protect its computer network against accidental, unlawful or unauthorized usage or interference with or hindering of their functioning or availability, a security policy for the processing of personal information, a process for identifying and accessing reasonably foreseeable vulnerabilities in its computer networks and for taking preventive, corrective and mitigating action against security incidents that can lead to a security breach, and regular monitoring for security breaches with a process for taking the same action; the controller must further ensure that third parties processing personal information on its behalf implement these security measures; and its employees, agents or representatives involved in the processing must operate and hold personal information under strict confidentiality if it is not intended for public disclosure, an obligation that continues even after leaving the public service, transfer to another position or upon termination of employment or contractual relations.
 - **Applies when:** `personal-info`, `location`, `people-media`, `minors`: the product processes information that identifies a person.
 - **Cite:** [RA 10173 Sec. 20(a)-(e)](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-20.md)
@@ -247,6 +254,7 @@ What [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10
 
 ### Notify the NPC and affected people of a qualifying breach
 
+- **Summary:** A controller must promptly notify the NPC and affected people of a reasonably believed unauthorized acquisition of sensitive personal information or data usable for identity fraud, where a real risk of serious harm is likely.
 - **Obligation:** A personal information controller must promptly notify the NPC and affected data subjects when sensitive personal information, or other information that may, under the circumstances, be used to enable identity fraud, is reasonably believed to have been acquired by an unauthorized person and the controller or the NPC believes that the unauthorized acquisition is likely to give rise to a real risk of serious harm to any affected data subject; the notification must at least describe the nature of the breach, the sensitive personal information possibly involved and the measures taken by the entity to address the breach, and may be delayed only to the extent necessary to determine the scope of the breach, to prevent further disclosures or to restore reasonable integrity to the information and communications system; in evaluating if notification is unwarranted the NPC may take into account the controller's compliance with Sec. 20 and good faith in the acquisition of the information, may, in its reasonable judgment, exempt a controller where notification would not be in the public interest or in the interests of the affected data subjects, and may authorize postponement where notification may hinder the progress of a criminal investigation related to a serious breach; concealing a breach involving sensitive personal information, intentionally or by omission, after having knowledge of the obligation to notify is penalized under Sec. 30.
 - **Applies when:** `personal-info`, `location`, `people-media`, `minors`: the product holds personal information and a breach of it is suspected or has happened.
 - **Cite:** [RA 10173 Sec. 20(f)](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-20.md), [RA 10173 Sec. 30](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-30.md)
@@ -281,8 +289,121 @@ What [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10
 > of the obligation to notify the Commission pursuant to Section 20(f), intentionally or by omission
 > conceals the fact of such security breach.
 
+### Penalties under the Act
+
+- **Summary:** Imprisonment and fines for acts such as unauthorized processing, access and disclosure, reaching a company's responsible officers who took part or allowed it through gross negligence; other liability and some further penalties apply on top.
+- **Obligation:** The Act sets imprisonment and a fine for each of the following acts, given below as the imprisonment range followed by the fine range (the penalty for concealing a security breach is in the obligation to notify of a breach). Sec. 25: processing personal information without the data subject's consent or without being authorized under the Act or any existing law carries 1 year to 3 years and ₱500,000 to ₱2,000,000, and for sensitive personal information 3 years to 6 years and ₱500,000 to ₱4,000,000. Sec. 26: through negligence providing access to personal information without being authorized under the Act or any existing law carries 1 year to 3 years and ₱500,000 to ₱2,000,000, and for sensitive personal information 3 years to 6 years and ₱500,000 to ₱4,000,000. Sec. 27: knowingly or negligently disposing of, discarding or abandoning an individual's personal information in an area accessible to the public, or otherwise placing it in its container for trash collection, carries 6 months to 2 years and ₱100,000 to ₱500,000, and for sensitive personal information 1 year to 3 years and ₱100,000 to ₱1,000,000. Sec. 28: processing personal information for purposes not authorized by the data subject, or otherwise authorized under the Act or under existing laws, carries 1 year and 6 months to 5 years and ₱500,000 to ₱1,000,000, and for sensitive personal information 2 years to 7 years and ₱500,000 to ₱2,000,000. Sec. 29: knowingly and unlawfully, or violating data confidentiality and security data systems, breaking in any way into any system where personal and sensitive personal information is stored carries 1 year to 3 years and ₱500,000 to ₱2,000,000. Sec. 31: a personal information controller or processor, or any of its officials, employees or agents, who with malice or in bad faith discloses unwarranted or false information relative to any personal or sensitive personal information obtained by them is subject to 1 year and 6 months to 5 years and ₱500,000 to ₱1,000,000. Sec. 32: a personal information controller or processor, or any of its officials, employees or agents, who without the data subject's consent discloses personal information to a third party, not covered by Sec. 31, is subject to 1 year to 3 years and ₱500,000 to ₱1,000,000, and for sensitive personal information 3 years to 5 years and ₱500,000 to ₱2,000,000. Sec. 33: any combination or series of the acts defined in Secs. 25 to 32 makes the person subject to 3 years to 6 years and ₱1,000,000 to ₱5,000,000. Sec. 34: if the offender is a corporation, partnership or any juridical person, the penalty is imposed on the responsible officers, as the case may be, who participated in, or by their gross negligence allowed, the commission of the crime, and the court may suspend or revoke any of its rights under the Act; an alien offender is, in addition to the penalties prescribed, deported without further proceedings after serving them; a public official or employee found guilty of acts penalized under Secs. 27 and 28 also suffers, in addition to the penalties prescribed, perpetual or temporary absolute disqualification from office, as the case may be. Sec. 35: the maximum penalty in the scale of penalties respectively provided for the preceding offenses is imposed when the personal information of at least 100 persons is harmed, affected or involved as the result of the above mentioned actions. Sec. 36: when the offender or the person responsible is a public officer, as defined in the Administrative Code of the Philippines, in the exercise of their duties, an accessory penalty of disqualification to occupy public office for a term double the term of the criminal penalty imposed is applied. The IRR adds that any natural or juridical person, or other body, involved in the processing of personal data who fails to comply with the Act, the IRR and the NPC's other issuances is liable and subject to the corresponding sanction, penalty or fine, without prejudice to any civil or criminal liability, as may be applicable; that in the case of criminal acts the NPC recommends the person who committed the unlawful act or omission for prosecution based on substantial evidence; and that violations of the Act, the IRR, and the NPC's other issuances and orders are, upon notice and hearing, subject to compliance and enforcement orders, cease and desist orders, a temporary or permanent ban on the processing of personal data, or payment of fines under a schedule the NPC is to publish.
+- **Applies when:** `personal-info`, `location`, `people-media`, `minors`: the product processes or stores information that identifies a person.
+- **Cite:** [RA 10173 Sec. 25](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-25.md), [RA 10173 Sec. 26](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-26.md), [RA 10173 Sec. 27](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-27.md), [RA 10173 Sec. 28](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-28.md), [RA 10173 Sec. 29](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-29.md), [RA 10173 Sec. 31](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-31.md), [RA 10173 Sec. 32](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-32.md), [RA 10173 Sec. 33](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-33.md), [RA 10173 Sec. 34](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-34.md), [RA 10173 Sec. 35](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-35.md), [RA 10173 Sec. 36](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-36.md), [RA 10173 IRR Sec. 51](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/70735), [RA 10173 IRR Sec. 65](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/70735)
+- **Agency:** NPC
+- **Changes:** none known (checked 2026-12-01). The IRR restates these penalties in [RA 10173 IRR Sec. 52-63](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/70735); read the current rules in NPC's annotated IRR (as amended) under Read.
+- **See a lawyer when:** when you disclose personal information to a third party, give a person access to it or discard it; when the NPC, a prosecutor or the police contact you or an officer of your company about a possible offence; when a foreign national or a public official or employee is among those who run the processing; before you decide whether the large-scale threshold in the quoted text is reached.
+- **Read:** [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10173) · [RA 10173 IRR](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/70735) · [NPC's annotated IRR (as amended)](https://privacy.gov.ph/wp-content/uploads/2023/06/IRR_RA-10173-as-amended.pdf) · [LawPhil page](https://lawphil.net/statutes/repacts/ra2012/ra_10173_2012.html)
+
+> Quote — [RA 10173 Sec. 25](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-25.md)
+> (a) The unauthorized processing of personal information shall be penalized by imprisonment ranging
+> from one (1) year to three (3) years and a fine of not less than Five hundred thousand pesos
+> (Php500,000.00) but not more than Two million pesos (Php2,000,000.00) shall be imposed on persons
+> who process personal information without the consent of the data subject, or without being
+> authorized under this Act or any existing law. (b) The unauthorized processing of personal sensitive
+> information shall be penalized by imprisonment ranging from three (3) years to six (6) years and a
+> fine of not less than Five hundred thousand pesos (Php500,000.00) but not more than Four million
+> pesos (Php4,000,000.00) shall be imposed on persons who process personal information without the
+> consent of the data subject, or without being authorized under this Act or any existing law.
+
+> Quote — [RA 10173 Sec. 26](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-26.md)
+> (a) Accessing personal information due to negligence shall be penalized by imprisonment ranging from
+> one (1) year to three (3) years and a fine of not less than Five hundred thousand pesos
+> (Php500,000.00) but not more than Two million pesos (Php2,000,000.00) shall be imposed on persons
+> who, due to negligence, provided access to personal information without being authorized under this
+> Act or any existing law. (b) Accessing sensitive personal information due to negligence shall be
+> penalized by imprisonment ranging from three (3) years to six (6) years and a fine of not less than
+> Five hundred thousand pesos (Php500,000.00) but not more than Four million pesos (Php4,000,000.00)
+> shall be imposed on persons who, due to negligence, provided access to personal information without
+> being authorized under this Act or any existing law.
+
+> Quote — [RA 10173 Sec. 27](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-27.md)
+> (a) The improper disposal of personal information shall be penalized by imprisonment ranging from
+> six (6) months to two (2) years and a fine of not less than One hundred thousand pesos
+> (Php100,000.00) but not more than Five hundred thousand pesos (Php500,000.00) shall be imposed on
+> persons who knowingly or negligently dispose, discard or abandon the personal information of an
+> individual in an area accessible to the public or has otherwise placed the personal information of
+> an individual in its container for trash collection. b) The improper disposal of sensitive personal
+> information shall be penalized by imprisonment ranging from one (1) year to three (3) years and a
+> fine of not less than One hundred thousand pesos (Php100,000.00) but not more than One million pesos
+> (Php1,000,000.00) shall be imposed on persons who knowingly or negligently dispose, discard or
+> abandon the personal information of an individual in an area accessible to the public or has
+> otherwise placed the personal information of an individual in its container for trash collection.
+
+> Quote — [RA 10173 Sec. 28](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-28.md)
+> The processing of personal information for unauthorized purposes shall be penalized by imprisonment
+> ranging from one (1) year and six (6) months to five (5) years and a fine of not less than Five
+> hundred thousand pesos (Php500,000.00) but not more than One million pesos (Php1,000,000.00) shall
+> be imposed on persons processing personal information for purposes not authorized by the data
+> subject, or otherwise authorized under this Act or under existing laws. The processing of sensitive
+> personal information for unauthorized purposes shall be penalized by imprisonment ranging from two
+> (2) years to seven (7) years and a fine of not less than Five hundred thousand pesos (Php500,000.00)
+> but not more than Two million pesos (Php2,000,000.00) shall be imposed on persons processing
+> sensitive personal information for purposes not authorized by the data subject, or otherwise
+> authorized under this Act or under existing laws.
+
+> Quote — [RA 10173 Sec. 29](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-29.md)
+> The penalty of imprisonment ranging from one (1) year to three (3) years and a fine of not less than
+> Five hundred thousand pesos (Php500,000.00) but not more than Two million pesos (Php2,000,000.00)
+> shall be imposed on persons who knowingly and unlawfully, or violating data confidentiality and
+> security data systems, breaks in any way into any system where personal and sensitive personal
+> information is stored.
+
+> Quote — [RA 10173 Sec. 31](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-31.md)
+> Any personal information controller or personal information processor or any of its officials,
+> employees or agents, who, with malice or in bad faith, discloses unwarranted or false information
+> relative to any personal information or personal sensitive information obtained by him or her, shall
+> be subject to imprisonment ranging from one (1) year and six (6) months to five (5) years and a fine
+> of not less than Five hundred thousand pesos (Php500,000.00) but not more than One million pesos
+> (Php1,000,000.00).
+
+> Quote — [RA 10173 Sec. 32](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-32.md)
+> (a) Any personal information controller or personal information processor or any of its officials,
+> employees or agents, who discloses to a third party personal information not covered by the
+> immediately preceding section without the consent of the data subject, shall he subject to
+> imprisonment ranging from one (1) year to three (3) years and a fine of not less than Five hundred
+> thousand pesos (Php500,000.00) but not more than One million pesos (Php1,000,000.00). (b) Any
+> personal information controller or personal information processor or any of its officials, employees
+> or agents, who discloses to a third party sensitive personal information not covered by the
+> immediately preceding section without the consent of the data subject, shall be subject to
+> imprisonment ranging from three (3) years to five (5) years and a fine of not less than Five hundred
+> thousand pesos (Php500,000.00) but not more than Two million pesos (Php2,000,000.00).
+
+> Quote — [RA 10173 Sec. 33](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-33.md)
+> Any combination or series of acts as defined in Sections 25 to 32 shall make the person subject to
+> imprisonment ranging from three (3) years to six (6) years and a fine of not less than One million
+> pesos (Php1,000,000.00) but not more than Five million pesos (Php5,000,000.00).
+
+> Quote — [RA 10173 Sec. 34](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-34.md)
+> If the offender is a corporation, partnership or any juridical person, the penalty shall be imposed
+> upon the responsible officers, as the case may be, who participated in, or by their gross
+> negligence, allowed the commission of the crime. If the offender is a juridical person, the court
+> may suspend or revoke any of its rights under this Act. If the offender is an alien, he or she
+> shall, in addition to the penalties herein prescribed, be deported without further proceedings after
+> serving the penalties prescribed. If the offender is a public official or employee and lie or she is
+> found guilty of acts penalized under Sections 27 and 28 of this Act, he or she shall, in addition to
+> the penalties prescribed herein, suffer perpetual or temporary absolute disqualification from
+> office, as the case may be.
+
+> Quote — [RA 10173 Sec. 35](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-35.md)
+> The maximum penalty in the scale of penalties respectively provided for the preceding offenses shall
+> be imposed when the personal information of at least one hundred (100) persons is harmed, affected
+> or involved as the result of the above mentioned actions.
+
+> Quote — [RA 10173 Sec. 36](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-36.md)
+> When the offender or the person responsible for the offense is a public officer as defined in the
+> Administrative Code of the Philippines in the exercise of his or her duties, an accessory penalty
+> consisting in the disqualification to occupy public office for a term double the term of criminal
+> penalty imposed shall he applied.
+
 ### Stay responsible for personal information you subcontract or transfer to a third party for processing
 
+- **Summary:** A controller may subcontract processing provided it ensures proper safeguards for confidentiality, against unauthorized use and for compliance, and stays responsible for information under its control, including information transferred to a third party for processing.
 - **Obligation:** A personal information controller may subcontract the processing of personal information, provided it is responsible for ensuring that proper safeguards are in place to ensure the confidentiality of the personal information processed, prevent its use for unauthorized purposes, and generally comply with the requirements of the Act and other laws for processing of personal information, and the personal information processor must comply with all the requirements of the Act and other applicable laws; the controller is responsible for personal information under its control or custody, including information transferred to a third party for processing, whether domestically or internationally, subject to cross-border arrangement and cooperation, is accountable for complying with the Act, and must use contractual or other reasonable means to provide a comparable level of protection while the information is being processed by a third party.
 - **Applies when:** `personal-info`, `location`, `people-media`, `minors`: a third party processes the data for the product.
 - **Cite:** [RA 10173 Sec. 14](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-14.md), [RA 10173 Sec. 21, first paragraph and (a)](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-21.md)
@@ -309,6 +430,7 @@ What [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10
 
 ### Designate the person accountable for compliance (data protection officer)
 
+- **Summary:** A controller must designate an individual or individuals accountable for its compliance with the Act and make their identity known to any data subject on request; an NPC circular governs designating a data protection officer.
 - **Obligation:** A personal information controller must designate an individual or individuals accountable for the organization's compliance with the Act and make their identity known to any data subject on request; NPC Circular 2022-04 governs the designation of a data protection officer (DPO), as its title states, and its current rules are at the link.
 - **Applies when:** `personal-info`, `location`, `people-media`, `minors`: any controller that processes information identifying a person.
 - **Cite:** [RA 10173 Sec. 21(b)](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-21.md), [NPC Circular 2022-04](https://privacy.gov.ph/wp-content/uploads/2023/05/Circular-2022-04-2.pdf)
@@ -324,6 +446,7 @@ What [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10
 
 ### Register personal data processing systems with the NPC where its registration rules require
 
+- **Summary:** The implementing rules provide that the NPC requires registration of certain processing systems, plus related notifications and reports; an NPC circular governs registration, and its current rules say who must register and how.
 - **Obligation:** The IRR provides that the NPC requires registration of personal data processing systems operating in the country that involve accessing or requiring sensitive personal information of the volume it states, including the systems of contractors, and their personnel, entering into contracts with government agencies, notification of automated processing operations where the processing becomes the sole basis of decisions that would significantly affect the data subject, an annual report of the summary of documented security incidents and personal data breaches, and compliance with other requirements in NPC issuances; NPC Circular 2022-04 governs the registration of personal data processing systems, notification regarding automated decision-making or profiling and the designation of a data protection officer, as its title states, and its current rules say who must register and how.
 - **Applies when:** `personal-info`, `location`, `people-media`, `minors`: the product's operator processes information that identifies a person; the registration rules decide who must register.
 - **Cite:** [RA 10173 IRR Sec. 46](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/70735), [NPC Circular 2022-04](https://privacy.gov.ph/wp-content/uploads/2023/05/Circular-2022-04-2.pdf)
@@ -334,6 +457,7 @@ What [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10
 
 ### Register the processing system under a government contract that may involve accessing or requiring sensitive personal information of the volume Sec. 24 states
 
+- **Summary:** An agency must require a contractor to register its processing system with the NPC when a contract may involve accessing or requiring sensitive personal information from at least the Act's stated number of individuals.
 - **Obligation:** In entering into any contract that may involve accessing or requiring sensitive personal information from 1,000 or more individuals, an agency must require the contractor and its employees to register their personal information processing system with the NPC in accordance with the Act and to comply with the other provisions of the Act, including the immediately preceding section ([RA 10173 Sec. 23](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-23.md)), in the same manner as agencies and government employees comply with such requirements.
 - **Applies when:** `personal-info`: the product is supplied under a contract with a government agency that may involve accessing or requiring sensitive personal information.
 - **Cite:** [RA 10173 Sec. 24](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-24.md)
