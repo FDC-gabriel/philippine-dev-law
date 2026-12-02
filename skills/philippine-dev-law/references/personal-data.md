@@ -457,7 +457,7 @@ What [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10
 
 ### Register the processing system under a government contract that may involve accessing or requiring sensitive personal information of the volume Sec. 24 states
 
-- **Summary:** Agencies must require contractors whose contract may involve accessing or requiring sensitive personal information from the threshold number of individuals, and their employees, to register with the NPC and comply with the Act like agencies.
+- **Summary:** When a contract may involve accessing or requiring sensitive personal information from the Act's stated number of individuals or more, an agency must require the contractor and its employees to register their processing system with the NPC and comply with the Act as agencies and government employees do.
 - **Obligation:** In entering into any contract that may involve accessing or requiring sensitive personal information from 1,000 or more individuals, an agency must require the contractor and its employees to register their personal information processing system with the NPC in accordance with the Act and to comply with the other provisions of the Act, including the immediately preceding section ([RA 10173 Sec. 23](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-23.md)), in the same manner as agencies and government employees comply with such requirements.
 - **Applies when:** `personal-info`: the product is supplied under a contract with a government agency that may involve accessing or requiring sensitive personal information.
 - **Cite:** [RA 10173 Sec. 24](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-24.md)
