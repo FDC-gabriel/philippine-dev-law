@@ -64,11 +64,17 @@ def parse_areas(reply: str) -> set[str] | None:
 
 
 def main() -> int:
+    scenarios = parse_scenarios(SCENARIOS.read_text(encoding="utf-8"))
+    # Why this way: a heading format that stops matching would parse to nothing, run no
+    # scenario and exit 0, a green result that checked nothing.
+    if not scenarios:
+        print(f"FAIL no scenarios parsed from tests/{SCENARIOS.name}", flush=True)
+        return 1
     save = Path(sys.argv[1]) if len(sys.argv) > 1 else None
     if save:
         save.mkdir(parents=True, exist_ok=True)
     failed = 0
-    for i, (name, description, expected) in enumerate(parse_scenarios(SCENARIOS.read_text(encoding="utf-8")), 1):
+    for i, (name, description, expected) in enumerate(scenarios, 1):
         with tempfile.TemporaryDirectory() as tmp:
             skills = Path(tmp) / ".claude" / "skills"
             skills.mkdir(parents=True)

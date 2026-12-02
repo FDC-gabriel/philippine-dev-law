@@ -1,6 +1,13 @@
 import re
+import sys
 import unittest
 from pathlib import Path
+
+# Why this way: `python3 -m unittest tests.test_skill` does not put tests/ on the path,
+# so the runner is added by hand; `discover -s tests` finds it either way.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import run_scenarios  # noqa: E402
 
 SKILL_DIR = Path(__file__).resolve().parent.parent / "skills" / "philippine-dev-law"
 SKILL = SKILL_DIR / "SKILL.md"
@@ -36,6 +43,12 @@ REQUIRED_SENTENCES = [
     "quoting is unavailable",
     "If no manifest file is recognised, ask for the traits directly.",
     "Never say or imply that the product is compliant, legal or safe.",
+    "Every reply starts with the disclaimer line, word for word.",
+    "Number the items across the whole answer, so \"expand 7\" names one item.",
+    "Expand shows one area per reply.",
+    "If you have no search tool, read the whole file, in parts, and read every part.",
+    "If the passage cannot be isolated, give the E-Library link and say quoting is "
+    "unavailable for that provision.",
 ]
 
 TICKED = re.compile(r"`([a-z][a-z-]*)`")
@@ -115,9 +128,26 @@ class SkillTests(unittest.TestCase):
         found = applies_when_traits()
         self.assertEqual(len(found), 6)
         for name, tokens in found.items():
-            # A file that yields no token would pass the subset check by default.
-            self.assertTrue(tokens, f"{name}: no trait ID found in its Applies when fields")
             self.assertLessEqual(tokens, TRAITS, f"{name}: unknown trait ID in Applies when")
+
+    def test_every_applies_when_names_a_trait(self):
+        # The compact answer shows trait IDs, so an obligation whose Applies when
+        # names none would read "applies because:" with nothing after it.
+        for path in sorted(REFERENCES.glob("*.md")):
+            lines = path.read_text(encoding="utf-8").splitlines()
+            for number, line in enumerate(lines, 1):
+                if line.startswith("- **Applies when:**"):
+                    self.assertTrue(set(TICKED.findall(line)) & TRAITS,
+                                    f"{path.name}:{number}: Applies when names no trait ID")
+
+    def test_scenarios_parse(self):
+        scenarios = run_scenarios.parse_scenarios(
+            run_scenarios.SCENARIOS.read_text(encoding="utf-8"))
+        self.assertEqual(len(scenarios), 5)
+        stems = {p.stem for p in REFERENCES.glob("*.md")}
+        for name, _description, expected in scenarios:
+            self.assertTrue(expected, f"{name}: empty Expected set")
+            self.assertLessEqual(expected, stems, f"{name}: Expected names an unknown area")
 
     def test_routing_matches_spec(self):
         pairs = routing_pairs(skill_text())
