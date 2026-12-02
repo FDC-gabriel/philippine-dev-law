@@ -27,7 +27,7 @@ If the description and manifests do not settle them, ask these before routing, a
 
 `third-party-assets` is assumed yes for any software with dependencies, so `references/ip-licences.md` loads for virtually every app.
 
-A trait that none of the description, the manifests or the developer raises is absent, and so is one the description rules out ("no accounts", "no ads or other income"). Once the developer confirms the trait list, every trait not on it is absent. A trait is uncertain only when the developer or the description leaves it open ("not sure", "maybe later"), or when an always-asked question goes unanswered.
+A trait that none of the description, the manifests or the developer raises is absent, and so is one the description rules out ("no accounts", "no ads or other income"). Once the developer confirms the trait list, every trait not on it is absent, unless an always-asked question about it goes unanswered. A trait is uncertain only when the developer or the description leaves it open ("not sure", "maybe later"), or when an always-asked question goes unanswered.
 
 **When a trait is uncertain, include its area.** Over-including costs the developer a few lines they can skip, because each obligation's "Applies when" says when it does not apply. Under-including hides an area that may legally apply, and no lawyer reviews this skill, so nothing else would catch it. Mark an included-because-uncertain trait "(uncertain)" in the answer.
 
