@@ -61,7 +61,7 @@ Each `###` obligation gains one field, placed first:
 Summary rules. The checker enforces 1–4; the reviewer enforces 5–9:
 
 1. Exactly one Summary per obligation (rule 8 counts eight fields).
-2. Not empty, at most 35 words (checker); one sentence (review: counting sentences misfires on "Sec." and "No.").
+2. Not empty, at most 50 words (checker; raised from 35 by Ruling 50 after the first two files' reviews); one sentence (review: counting sentences misfires on "Sec." and "No.").
 3. No figures at all (rule 5's figure pattern must find nothing in it).
 4. No links and no act key (the cite sits beside it; rule 6 already bans bare act keys).
 5. Never broader than the Obligation line. A summary may leave detail out; it never widens a permission or narrows a duty.
@@ -142,7 +142,7 @@ Python ≥ 3.9 and standard library only. No new files beyond tests. No push, re
 - **Summary as a new field, not a rewrite of Obligation:** the Obligation lines passed up to five review rounds each. Keeping them unchanged as the expand text means the summaries add risk only in what they leave out, and the reviewer checks one direction: never broader than the line beside it.
 - **Summary placed first:** it is what the developer reads first and what the search pulls; placing it first keeps the expand order (Obligation onward) unchanged.
 - **No figures in summaries:** the checker cannot judge whether a sentence is faithful, but it can tell whether it holds a number. Banning figures makes the riskiest error class mechanical to catch, and figures stay available one expand away, backed by quotes.
-- **35-word cap:** titles run about 10–15 words; a summary capped at 35 keeps an item near 60 words with its cite line, so the online store's 79 items stay near 5k words, well inside one reply.
+- **50-word cap (first set at 35):** titles run about 10–15 words; a summary capped at 50 keeps an item near 80 words with its cite line, so the online store's 79 items stay near 6.5k words, still well inside one reply. The first cap, 35, was raised by Ruling 50: in the first two files 11 of 29 summaries narrowed a duty, actor or exception, nearly all at exactly 35 words, and the reviewers' own fixes needed every word.
 - **Search over an index file:** a platform search tool already ships with every agent harness the skill targets, so no build step and no second copy to drift; reading whole files is the fallback, not the path.
 - **Trait IDs instead of full Applies when in the compact view:** the compact view is over-inclusive by design (every item matching a confirmed or uncertain trait), so the developer loses nothing safety-relevant; the scope text that lets them rule an item out comes with expand. This narrows Ruling 35 to the expand view, said here so it is not changed silently.
 - **Review fixes folded in:** they touch the same files (`SKILL.md`, `personal-data.md`, the checker, the README), and each paid scenario re-run should cover all `SKILL.md` changes at once.

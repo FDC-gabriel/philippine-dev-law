@@ -13,7 +13,7 @@
 ## Global Constraints
 
 - Python ≥ 3.9, standard library only. No dependency file.
-- Summary: the first field of every `###` obligation, written `- **Summary:** <one sentence>`, at most 35 words, no figure (nothing `typed_figures` finds), no markdown link, no act key.
+- Summary: the first field of every `###` obligation, written `- **Summary:** <one sentence>`, at most 50 words (Ruling 50; first 35), no figure (nothing `typed_figures` finds), no markdown link, no act key.
 - Summary review rules: never broader than the Obligation line; a permission or exception says it is conditional; the same actor as the Obligation line; a penalty keeps its cumulative or saving clause in words; no "compliant", "legal" or "safe".
 - Obligation, Applies when, Cite, Agency, Changes, See a lawyer when, Read and every quote stay byte-for-byte as they are, except the named fixes (the new personal-data penalties obligation, the `online-selling.md` OCR slip).
 - Disclaimer line, exact: `Information, not legal advice. Law text from lexifina is as first enacted; known amendments are noted.`
