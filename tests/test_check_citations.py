@@ -12,7 +12,6 @@ sys.path.insert(0, "scripts")
 from check_citations import (  # noqa: E402
     Citation,
     check_reference,
-    figures,
     load_allowlist,
     main,
     normalise,
@@ -24,7 +23,7 @@ from check_citations import (  # noqa: E402
 
 URL = "https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-16.md"
 
-# Line numbers the tests assert against: Cite bullet 14, quote header 20, prose 24.
+# Line numbers the tests assert against: Cite bullet 15, quote header 21, prose 25.
 SAMPLE = f"""\
 ---
 area: personal-data
@@ -37,6 +36,7 @@ sources:
 # Personal data
 
 ### Report a breach to the regulator
+- **Summary:** Tell the regulator about a serious breach.
 - **Obligation:** Tell the National Privacy Commission about a serious breach.
 - **Applies when:** `personal-info`
 - **Cite:** [RA 10173 Sec. 16]({URL})
@@ -67,7 +67,7 @@ class ParseReferenceTest(unittest.TestCase):
         first = self.ref.citations[0]
         self.assertEqual(first.label, "RA 10173 Sec. 16")
         self.assertEqual(first.url, URL)
-        self.assertEqual(first.line, 14)
+        self.assertEqual(first.line, 15)
 
     def test_groups_fields_by_obligation(self):
         self.assertEqual(len(self.ref.obligations), 1)
@@ -76,7 +76,7 @@ class ParseReferenceTest(unittest.TestCase):
         self.assertEqual(ob.line, 11)
         self.assertEqual(
             list(ob.fields),
-            ["Obligation", "Applies when", "Cite", "Agency", "Changes",
+            ["Summary", "Obligation", "Applies when", "Cite", "Agency", "Changes",
              "See a lawyer when", "Read"],
         )
         self.assertIn(f"[RA 10173 Sec. 16]({URL})", ob.fields["Cite"])
@@ -87,7 +87,7 @@ class ParseReferenceTest(unittest.TestCase):
         self.assertEqual(len(quotes), 1)
         quote = quotes[0]
         self.assertEqual(quote.citation.label, "RA 10173 Sec. 16")
-        self.assertEqual(quote.line, 20)
+        self.assertEqual(quote.line, 21)
         self.assertEqual(
             quote.text,
             "The data subject is entitled to be informed "
@@ -96,7 +96,7 @@ class ParseReferenceTest(unittest.TestCase):
 
     def test_reports_bare_act_mentions(self):
         # RA 10173 sits in link labels and front matter only, so it is not bare.
-        self.assertEqual(self.ref.bare_mentions, [(24, "RA 10175")])
+        self.assertEqual(self.ref.bare_mentions, [(25, "RA 10175")])
 
     def test_joins_wrapped_field_lines(self):
         ref = parse_reference(
@@ -190,9 +190,12 @@ def front(area="demo", checked="2026-12-01", reviewed="[]", sources=("RA 10173",
 
 
 def obligation(label, url, text="Keep personal information secure.", quotes=(),
-               read="the quote below.", cite_tail=""):
-    """A conforming obligation; Cite sits right after Obligation so it keeps its line."""
-    out = (f"### T\n- **Obligation:** {text}\n- **Cite:** [{label}]({url}){cite_tail}\n"
+               read="the quote below.", cite_tail="",
+               summary="Keep personal information secure."):
+    """A conforming obligation; Summary sits right after the heading and Cite right
+    after Obligation, so Cite is the heading's line plus 2."""
+    out = (f"### T\n- **Summary:** {summary}\n- **Obligation:** {text}\n"
+           f"- **Cite:** [{label}]({url}){cite_tail}\n"
            "- **Applies when:** `personal-info`\n- **Agency:** NPC\n"
            f"- **Changes:** none known\n- **See a lawyer when:** unsure\n"
            f"- **Read:** {read}\n")
@@ -212,18 +215,22 @@ def rules(problems):
     return [p.rule for p in problems if not p.warning]
 
 
+def digit_runs(text):
+    return [digits for digits, _ in typed_figures(text)]
+
+
 class HelpersTest(unittest.TestCase):
     def test_normalise_collapses_whitespace(self):
         self.assertEqual(normalise("  a \n\t b  c  "), "a b c")
 
     def test_figures_follow_the_definition(self):
         self.assertEqual(
-            figures("Pay ₱500,000 or PHP 1,000.50 or P20 within 15 calendar days; "
-                    "3% and 2 percent, a 10-year term, 6 months, 48 hours"),
+            digit_runs("Pay ₱500,000 or PHP 1,000.50 or P20 within 15 calendar days; "
+                       "3% and 2 percent, a 10-year term, 6 months, 48 hours"),
             ["500,000", "1,000.50", "20", "15", "3", "2", "10", "6", "48"],
         )
         self.assertEqual(
-            figures("₱ 75, then 10 working days and 5 business days"),
+            digit_runs("₱ 75, then 10 working days and 5 business days"),
             ["75", "10", "5"],
         )
 
@@ -246,10 +253,16 @@ class HelpersTest(unittest.TestCase):
         # A list marker before a word is not a figure.
         self.assertEqual(typed_figures("(1) Safeguards to protect its network"), [])
 
+    def test_typed_figures_read_counts_and_per_cent(self):
+        self.assertEqual(typed_figures("100 or more individuals, 1,000 or fewer, 5 times"),
+                         [("100", "count"), ("1,000", "count"), ("5", "count")])
+        self.assertEqual(typed_figures("5 per cent and 2 percentum"),
+                         [("5", "percent"), ("2", "percent")])
+
     def test_figures_ignore_plain_numbers(self):
-        self.assertEqual(figures("See Section 4 of the 2012 act, item 3"), [])
+        self.assertEqual(digit_runs("See Section 4 of the 2012 act, item 3"), [])
         # A P or PHP glued to a word is not a peso mark.
-        self.assertEqual(figures("SEP5 and APHP 5"), [])
+        self.assertEqual(digit_runs("SEP5 and APHP 5"), [])
 
     def test_resolve_finds_files_by_their_exact_name_and_act_folders(self):
         sec16 = Citation("RA 10173 Sec. 16", URL, 1)
@@ -302,9 +315,15 @@ class CitationRulesTest(unittest.TestCase):
         self.assertEqual(rules(run(body, head)), [])
 
     def test_whole_act_url_needs_a_label_without_section(self):
-        self.assertEqual(rules(run(obligation("RA 10173", URL_ACT))), [])
-        self.assertEqual(rules(run(obligation("RA 10173 Sec. 16", URL_ACT))), [1])
+        # A whole-act link is no Cite link (see below), so these sit in Read.
+        whole = obligation("RA 10173 Sec. 16", URL, read=f"[RA 10173]({URL_ACT})")
+        self.assertEqual(rules(run(whole)), [])
+        sec = obligation("RA 10173 Sec. 16", URL, read=f"[RA 10173 Sec. 16]({URL_ACT})")
+        self.assertEqual(rules(run(sec)), [1])
         self.assertEqual(rules(run(obligation("RA 10173", URL))), [1])
+
+    def test_cite_link_to_a_whole_act_is_rule_1(self):
+        self.assertEqual(rules(run(obligation("RA 10173", URL_ACT))), [1])
 
     def test_label_section_must_match_url(self):
         self.assertEqual(rules(run(obligation("RA 10173 Sec. 20", URL))), [1])
@@ -344,7 +363,7 @@ class CitationRulesTest(unittest.TestCase):
     def test_problems_come_back_in_line_order(self):
         body = obligation("RA 10173 Sec. 20", URL)  # rule 1, on the Cite line
         got = run(body, front(reviewed=None))  # rule 4, on the first line
-        self.assertEqual([(p.line, p.rule) for p in got], [(1, 4), (10, 1)])
+        self.assertEqual([(p.line, p.rule) for p in got], [(1, 4), (11, 1)])
 
     def test_allowlist_key_must_end_at_a_word_boundary(self):
         body = obligation("RA 82930 Sec. 1", ELIBRARY)
@@ -410,7 +429,7 @@ class ObligationShapeTest(unittest.TestCase):
     GOOD = obligation("RA 10173 Sec. 16", URL)
     CITE = f"- **Cite:** [RA 10173 Sec. 16]({URL})\n"
     LAWPHIL = "[LawPhil page](https://lawphil.net/statutes/repacts/)"
-    FIELDS = ("Obligation", "Applies when", "Cite", "Agency", "Changes",
+    FIELDS = ("Summary", "Obligation", "Applies when", "Cite", "Agency", "Changes",
               "See a lawyer when", "Read")
 
     def swap_cite(self, new):
@@ -447,7 +466,7 @@ class ObligationShapeTest(unittest.TestCase):
 
     def test_unclosed_bracket_before_an_indented_wrap(self):
         cite = f"- **Cite:** [RA 10173 Sec. 16]({URL}) [as amended,\n  {self.LAWPHIL}\n"
-        # Line 11: the `[` with no `](`; line 12: a free-label link in the Cite field.
+        # Line 12: the `[` with no `](`; line 13: a free-label link in the Cite field.
         self.assertEqual(rules(run(self.swap_cite(cite))), [8, 1])
 
     def test_misnamed_bullets_are_rule_8(self):
@@ -546,7 +565,8 @@ class QuoteRulesTest(unittest.TestCase):
         body = obligation("RA 8293 Sec. 172", ELIBRARY,
                           quotes=[("RA 8293 Sec. 172", ELIBRARY, "Some text.")])
         self.assertEqual(rules(run(body, head, {"RA 8293": ELIBRARY})), [2])
-        body = obligation("RA 10173", URL_ACT,
+        # The Cite link is a provision file; only the quote header names a whole act.
+        body = obligation("RA 10173 Sec. 16", URL,
                           quotes=[("RA 10173", URL_ACT, "Some text.")])
         self.assertEqual(rules(run(body)), [2])
 
@@ -640,6 +660,10 @@ class FigureRulesTest(unittest.TestCase):
                           text="Act within 15 days of the breach.")
         self.assertEqual(rules(run(body)), [5])
 
+    def test_unquoted_count_in_obligation_is_rule_5(self):
+        body = obligation("RA 10173 Sec. 16", URL, text="Notify 100 or more individuals.")
+        self.assertEqual(rules(run(body)), [5])
+
     def test_figure_needs_same_unit_in_quote(self):
         # The "20" in "SEC. 20." is a section number, not a deadline.
         body = obligation("RA 10173 Sec. 20", URL20,
@@ -684,6 +708,38 @@ class FigureRulesTest(unittest.TestCase):
         self.assertEqual(rules(run(body)), [5, 5])
 
 
+class SummaryRulesTest(unittest.TestCase):
+    """Rule 9: a Summary is short, states no figure and holds no link."""
+
+    def check(self, summary):
+        return rules(run(obligation("RA 10173 Sec. 16", URL, summary=summary)))
+
+    def test_summary_up_to_35_words_passes(self):
+        self.assertEqual(self.check("word " * 35), [])
+
+    def test_summary_over_35_words_is_rule_9(self):
+        self.assertEqual(self.check("word " * 36), [9])
+
+    def test_wrapped_summary_counts_every_line(self):
+        self.assertEqual(self.check("word " * 20 + "\n  " + "word " * 16), [9])
+
+    def test_summary_with_a_figure_is_rule_9(self):
+        self.assertEqual(self.check("Report a breach within 72 hours."), [9])
+        self.assertEqual(self.check("Notify 100 or more individuals."), [9])
+
+    def test_summary_with_a_link_is_rule_9(self):
+        summary = f"Keep data secure, see [the Act]({URL})."
+        self.assertIn(9, rules(run(obligation("RA 10173 Sec. 16", URL, summary=summary))))
+
+    def test_plain_summary_without_digits_passes(self):
+        self.assertEqual(self.check("Report a breach within the period the Act sets."), [])
+
+    def test_each_failing_summary_is_reported(self):
+        body = (obligation("RA 10173 Sec. 16", URL, summary="word " * 36)
+                + obligation("RA 10173 Sec. 16", URL, summary="Pay 5% of it."))
+        self.assertEqual(rules(run(body)), [9, 9])
+
+
 class BareMentionAndWarningTest(unittest.TestCase):
     def test_bare_mention_fails(self):
         body = "Also see RA 10175.\n\n" + obligation("RA 10173 Sec. 16", URL)
@@ -697,7 +753,7 @@ class BareMentionAndWarningTest(unittest.TestCase):
         self.assertEqual(problems[0].rule, 7)
         self.assertIs(problems[0].warning, True)
         self.assertEqual(problems[0].file, "demo.md")
-        self.assertEqual(problems[0].line, 11)
+        self.assertEqual(problems[0].line, 12)
 
     def test_allowlisted_act_missing_from_lexifina_does_not_warn(self):
         body = obligation("RA 7277 Sec. 1", ELIBRARY)
@@ -784,7 +840,7 @@ class MainTest(unittest.TestCase):
                          + obligation("RA 8293 Sec. 172", ELIBRARY))
         code, out, _ = self.check(ref)
         self.assertEqual(code, 0)
-        self.assertIn(f"{ref}:11: warning: rule 7: ", out)
+        self.assertIn(f"{ref}:12: warning: rule 7: ", out)
 
     def test_missing_file_is_a_problem(self):
         gone = str(self.tmp / "gone.md")

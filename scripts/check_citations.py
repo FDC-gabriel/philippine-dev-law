@@ -37,9 +37,14 @@ MENTION = re.compile(
     re.IGNORECASE,
 )
 
-# The seven fields every obligation has, once each, written `- **<Name>:**`.
-FIELD_NAMES = ("Obligation", "Applies when", "Cite", "Agency", "Changes",
+# The eight fields every obligation has, once each, written `- **<Name>:**`.
+# Summary comes first: it is the line a checklist reply lifts, and the other seven
+# keep the order they always had.
+FIELD_NAMES = ("Summary", "Obligation", "Applies when", "Cite", "Agency", "Changes",
                "See a lawyer when", "Read")
+# Why this way: the design caps a Summary at 35 words so a whole file's summaries
+# fit in one reply. Rule 9 enforces it.
+SUMMARY_MAX_WORDS = 35
 
 QUOTE_SHAPE = ("a quote is `> Quote — [label](url)` then `> text` lines, all from "
                "column 0, with nothing else on the header line")
@@ -299,10 +304,19 @@ NUMBER = r"[0-9]+(?:,[0-9]{3})*(?:\.[0-9]+)?"
 # statute style "seventy-two (72) hours" read as 72 hours. Units match
 # case-insensitively. shortcut: a range such as "10-15 days" yields only 15,
 # upgrade if a reference needs ranges in its Obligation line.
+# Why this way: a threshold such as "100 or more individuals" or "5 times" is a
+# figure a wrong Obligation line can invent as easily as a deadline, so it is typed
+# "count" and needs the same number in a quote. The two number groups differ because
+# Python forbids a repeated group name: `count` is the number of a percent or unit
+# figure, `tally` the number of this kind. "per cent" and "percentum" are how
+# statutes write percent. shortcut: only "or more", "or less", "or fewer" and
+# "times" mark a count, so "at least 100" or "twice" is not read, upgrade when a
+# reference states a threshold that way.
 FIGURE = re.compile(
     rf"(?:₱\s*|(?<![A-Za-z])(?:(?i:php)\s*|P))(?P<amount>{NUMBER})"
-    rf"|(?P<count>{NUMBER})\)?[\s-]*(?:(?P<percent>%|(?i:percent\b))"
+    rf"|(?P<count>{NUMBER})\)?[\s-]*(?:(?P<percent>%|(?i:per\s*cent(?:um)?\b))"
     r"|(?i:(?:(?:calendar|working|business)\s+)?(?P<unit>day|hour|month|year)s?\b))"
+    rf"|(?P<tally>{NUMBER})\)?\s+(?i:or\s+(?:more|less|fewer)\b|times\b)"
 )
 
 
@@ -311,18 +325,17 @@ def normalise(text: str) -> str:
 
 
 def typed_figures(text: str) -> list[tuple[str, str]]:
-    """Each figure as (digit run, kind): currency, percent, day, hour, month or year."""
+    """Each figure as (digit run, kind): currency, percent, count, day, hour, month
+    or year."""
     found = []
     for m in FIGURE.finditer(text):
         if m["amount"]:
             found.append((m["amount"], "currency"))
+        elif m["tally"]:
+            found.append((m["tally"], "count"))
         else:
             found.append((m["count"], "percent" if m["percent"] else m["unit"].lower()))
     return found
-
-
-def figures(text: str) -> list[str]:
-    return [digits for digits, _ in typed_figures(text)]
 
 
 # Why this way: a number is one token however it is punctuated ("500,000.00"),
@@ -454,6 +467,11 @@ def check_reference(
         if cite.line not in strict_lines and not names_a_source:
             continue
         key, message = _check_citation(cite, lexifina, allowlist)
+        # Why this way: a Cite link is what a reader opens to check the claim, and a
+        # whole act is not a provision. The act key still counts for rule 4, so only
+        # the message is replaced; a quote header with a whole-act URL is rule 2's.
+        if cite.line in cite_lines and LEX_ACT.fullmatch(cite.url):
+            message = "a Cite link must point at a provision file, not a whole act"
         if message:
             report(cite.line, 1, message)
         # Why this way: a key is kept even when rule 1 failed on the citation,
@@ -541,6 +559,28 @@ def check_reference(
         cite_at = ob.field_lines.get("Cite", [])
         if cite_at and not any(c.line in cite_at for c in ref.citations):
             report(cite_at[0], 8, "the Cite field holds no link")
+
+    # Rule 9. Why this way: a Summary is what a developer reads in place of the
+    # Obligation line, so it must carry nothing that could drift from the quotes: no
+    # figure (rule 5's own pattern, so "72 hours" or "100 or more" cannot slip in),
+    # no link (the Cite field sits beside it). Rule 6 already bans a bare act key.
+    # shortcut: words are whitespace-separated tokens, so "and/or" counts as one;
+    # upgrade if a Summary games the cap that way.
+    for ob in ref.obligations:
+        summary = ob.fields.get("Summary")
+        if summary is None:
+            continue
+        at = ob.field_lines["Summary"][0]
+        words = len(summary.split())
+        if words > SUMMARY_MAX_WORDS:
+            report(at, 9, f"the Summary of obligation {ob.title!r} is {words} words; "
+                          f"keep it to {SUMMARY_MAX_WORDS} or fewer")
+        if typed_figures(summary):
+            report(at, 9, f"the Summary of obligation {ob.title!r} holds a figure; "
+                          "leave numbers to the Obligation line and its quote")
+        if LINK.search(summary):
+            report(at, 9, f"the Summary of obligation {ob.title!r} holds a link; "
+                          "links belong in Cite and Read")
 
     # Why this way: line order is the order an editor reads a file, so the CLI
     # can print this list as it is.
