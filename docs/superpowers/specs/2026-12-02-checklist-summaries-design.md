@@ -61,7 +61,7 @@ Each `###` obligation gains one field, placed first:
 Summary rules. The checker enforces 1–4; the reviewer enforces 5–9:
 
 1. Exactly one Summary per obligation (rule 8 counts eight fields).
-2. One sentence, at most 35 words.
+2. Not empty, at most 35 words (checker); one sentence (review: counting sentences misfires on "Sec." and "No.").
 3. No figures at all (rule 5's figure pattern must find nothing in it).
 4. No links and no act key (the cite sits beside it; rule 6 already bans bare act keys).
 5. Never broader than the Obligation line. A summary may leave detail out; it never widens a permission or narrows a duty.
