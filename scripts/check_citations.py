@@ -571,6 +571,11 @@ def check_reference(
         if summary is None:
             continue
         at = ob.field_lines["Summary"][0]
+        # Why this way: rule 8 only asks that the bullet exists, so `- **Summary:**`
+        # with nothing after it would pass every other check here. The parser strips
+        # a bullet's value, so blank text arrives as "" and strip() is belt and braces.
+        if not summary.strip():
+            report(at, 9, f"the Summary of obligation {ob.title!r} is empty")
         words = len(summary.split())
         if words > SUMMARY_MAX_WORDS:
             report(at, 9, f"the Summary of obligation {ob.title!r} is {words} words; "

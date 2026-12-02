@@ -734,6 +734,15 @@ class SummaryRulesTest(unittest.TestCase):
     def test_plain_summary_without_digits_passes(self):
         self.assertEqual(self.check("Report a breach within the period the Act sets."), [])
 
+    def test_empty_or_blank_summary_is_rule_9(self):
+        # A bare `- **Summary:**` bullet has the field, so rule 8 passes it.
+        for summary in ("", "   ", "\t"):
+            with self.subTest(summary=summary):
+                self.assertEqual(self.check(summary), [9])
+
+    def test_summary_text_on_the_wrapped_line_is_not_empty(self):
+        self.assertEqual(self.check("\n  Keep personal information secure."), [])
+
     def test_each_failing_summary_is_reported(self):
         body = (obligation("RA 10173 Sec. 16", URL, summary="word " * 36)
                 + obligation("RA 10173 Sec. 16", URL, summary="Pay 5% of it."))
