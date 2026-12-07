@@ -110,7 +110,7 @@ In a checklist the skill shows this item as a numbered checkbox: the `###` title
 ## Limits
 
 - **Not legal advice.** Every reply opens with this line: `Information, not legal advice. Law text from lexifina is as first enacted; known amendments are noted.` No lawyer has reviewed these files (`reviewed-by` is empty in every one), and a language model helped write them. The skill never says a product is compliant, legal or safe. A short checklist means no loaded item matched your traits, not that the product is fine.
-- **Summaries leave detail out.** A checklist item's Summary is one sentence with no figures: the full conditions, exceptions, amounts and deadlines are in the expanded text. Expand an item before you act on it.
+- **Summaries leave detail out.** A checklist item's Summary is one sentence with no figures, and it leaves out detail such as conditions, exceptions, amounts and deadlines. Expand an item to read its full Obligation line. Some amounts and deadlines are only in the cited provision, so read that before you act.
 - **Text as first enacted.** lexifina holds each law as first enacted. Each item's Changes field names the amendments known to the file and cites them, but the skill does not merge them into the text. Where lexifina holds an amending act that restates a section, the item cites that act's section.
 - **Nine laws are cited by link only.** For these the skill gives an official link and what the file says the law requires, not a quote:
   - RA 8293, the Intellectual Property Code, and RA 9150 and RA 10372, which amend it
