@@ -133,7 +133,7 @@ What [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10
 - **Agency:** NPC
 - **Changes:** none known (checked 2026-12-01). [RA 10173 IRR Sec. 34](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/70735) lists further items to be furnished, such as the basis of processing when it is not consent; read it for the full list.
 - **See a lawyer when:** before you skip the notice by relying on the proviso to Sec. 16(b) (a subpoena, obvious purposes, a contract or service, employment or a legal obligation); before you change purposes, recipients or retention that users were told about; when the product is child-facing.
-- **Read:** [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10173) · [pribado](https://github.com/reiinnprojects/pribado) for notice and Privacy Impact Assessment drafts · [Guidelines on Child-Oriented Transparency (NPC Advisory 2024-03)](https://privacy.gov.ph/wp-content/uploads/2024/12/Advisory-2024.12.17-Guidelines-on-Child-Oriented-Transparency-w-SGD.pdf) · [LawPhil page](https://lawphil.net/statutes/repacts/ra2012/ra_10173_2012.html)
+- **Read:** [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10173) · [Guidelines on Child-Oriented Transparency (NPC Advisory 2024-03)](https://privacy.gov.ph/wp-content/uploads/2024/12/Advisory-2024.12.17-Guidelines-on-Child-Oriented-Transparency-w-SGD.pdf) · [LawPhil page](https://lawphil.net/statutes/repacts/ra2012/ra_10173_2012.html)
 
 > Quote — [RA 10173 Sec. 16(a)-(b)](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-16.md)
 > The data subject is entitled to: (a) Be informed whether personal information pertaining to him or
@@ -218,7 +218,7 @@ What [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10
 - **Agency:** NPC
 - **Changes:** none known (checked 2026-12-01). Sec. 20(c) makes the measures subject to NPC guidelines; the NPC's circular on the security of personal data is listed under Read. Implementing rules: [RA 10173 IRR Sec. 25-29](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/70735).
 - **See a lawyer when:** before you store any sensitive personal information; when an intrusion or leak is suspected (see the breach duty); when a customer or the NPC asks for your security policies.
-- **Read:** [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10173) · [Security of Personal Data in the Government and the Private Sector (NPC Circular 2023-06)](https://privacy.gov.ph/wp-content/uploads/2024/03/NPC-Circular-Repeal-16-01-Signed.pdf) · [pribado](https://github.com/reiinnprojects/pribado) for gap review and Privacy Impact Assessment drafts · [LawPhil page](https://lawphil.net/statutes/repacts/ra2012/ra_10173_2012.html)
+- **Read:** [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10173) · [Security of Personal Data in the Government and the Private Sector (NPC Circular 2023-06)](https://privacy.gov.ph/wp-content/uploads/2024/03/NPC-Circular-Repeal-16-01-Signed.pdf) · [LawPhil page](https://lawphil.net/statutes/repacts/ra2012/ra_10173_2012.html)
 
 > Quote — [RA 10173 Sec. 20(a)-(e)](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-20.md)
 > The personal information controller must implement reasonable and appropriate organizational,
