@@ -109,14 +109,14 @@ Decided by controller rulings; listed here so the plan covers them:
 - **Quoting the tax code:** lexifina files National Internal Revenue Code (NIRC) Secs. 18 onward in one 499 KB file (`ra/1997/8424/sec-018.md`, cited 25 times). `SKILL.md` §5: when a Cite label names an NIRC section in parentheses, show only that `SEC. n.` passage from the response; if it cannot be isolated, give the E-Library link and say quoting is unavailable for that provision. Report the one-file layout upstream: the owner's call. **Amended by Ruling 56 (2026-12-07):** a live call showed lexifina's free `read_law` serves this file in pages of about 40k characters, with the cited sections about 12 pages in, so `SKILL.md` §5 now never fetches it: it gives the E-Library link and says quoting is unavailable for that provision.
 - **Checker (Ruling 44 lifts the freeze for these):** rule 5 also sees threshold counts ("n or more/less/fewer", "n times") and "per cent"; a Cite link to a whole act fails rule 1; delete the test-only `figures()` helper.
 - **Tests:** every obligation's Applies when names a trait (per obligation, not per file); `parse_scenarios` gets a free unit test (five scenarios, every Expected area a real file); `run_scenarios.py` fails when no scenario parses.
-- **Content and data:** fix the OCR slip "warrantless" at `online-selling.md:455` after checking E-Library; delete the unused RA 7277 allowlist row.
+- **Content and data:** fix the OCR slip "warrantless" at `online-selling.md:455` after checking E-Library; delete the unused RA 7277 allowlist row. **Amended by Ruling 52 (2026-12-02):** the E-Library copy of RA 11967 Sec. 26 prints "warrantless" too, so it is the official text, not an OCR slip; the line stays unchanged.
 - **CI:** the README says the weekly run stops after 60 days without repo activity. (The `actions/checkout` bump was cut in the plan's ponytail pass: wait for GitHub's warning.)
 - **README:** the new answer shape and expand; the deferred wording fixes (M1–M11 in the ledger: "in six areas", "any provision lexifina holds", the checker's real reach, "no lawyer has reviewed").
 - **Spec:** amend §6.2 step 3 and §6.3 to this design.
 
 ### Not changed
 
-The six areas, the routing table, the nine traits, the scenarios and their Expected lines, the quote procedure (apart from the NIRC passage rule), and the disclaimer text.
+The six areas, the routing table, the nine traits, the scenarios and their Expected lines, the quote procedure (apart from the NIRC rule, which Rulings 56 and 57 made "never fetch the one-file Code, link it"), and the disclaimer text.
 
 ## Constraints
 
