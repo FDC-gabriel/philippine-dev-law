@@ -19,8 +19,8 @@ TRAITS = {
     "sells-online", "moves-money", "earns-income", "third-party-assets",
 }
 
-DISCLAIMER = ("Information, not legal advice. Law text from lexifina is as first "
-              "enacted; known amendments are noted.")
+DISCLAIMER = ("Information, not legal advice. Law text is as first enacted; "
+              "known amendments are noted.")
 
 # Spec §6.2: the routing table, trait ID -> the reference files it loads.
 ROUTING = {
