@@ -1,21 +1,21 @@
 philippine-dev-law
 Third-party attribution
 
-Law text: lexifina
+Law text: Lexifina
 https://github.com/lexifina/philippines-law
 
-The skill quotes Philippine law from lexifina, a public record of
+The skill quotes Philippine law from Lexifina, a public record of
 Philippine law kept as a git history with one file per provision, and
-fetches each quote from lexifina's free keyless API
-(https://global-law.lexifina.com). The citation links in the skill's
-reference files point at lexifina's provision files, and
-scripts/check_citations.py checks them against a local clone of
-lexifina.
+fetches each quote from Lexifina's free keyless API
+(https://global-law.lexifina.com). Most citation links in the skill's
+reference files point at Lexifina's files, and
+scripts/check_citations.py checks those against a local clone of
+Lexifina.
 
-The law text is public domain; lexifina's LICENSE gives the basis.
-lexifina dedicates its own contributions (the arrangement of the
+The law text is public domain; Lexifina's LICENSE gives the basis.
+Lexifina dedicates its own contributions (the arrangement of the
 history, the commit messages, the tables and the tools) to the public
 domain under CC0 1.0 Universal.
 
-In the README, the skill's files and the skill's replies, lexifina is
+In the README, the skill's files and the skill's replies, Lexifina is
 called "the law database".
