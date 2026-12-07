@@ -47,6 +47,7 @@ REQUIRED_SENTENCES = [
     "Number the items across the whole answer, so \"expand 7\" names one item.",
     "Expand shows one area per reply.",
     "If you have no search tool, read the whole file, in parts, and read every part.",
+    "Never fetch `ra/1997/8424/sec-018.md`, from a Cite link or a Read link.",
     "Give the E-Library link and say quoting is unavailable for that provision.",
 ]
 
