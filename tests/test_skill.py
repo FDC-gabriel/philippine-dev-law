@@ -53,6 +53,8 @@ REQUIRED_SENTENCES = [
 ]
 
 TICKED = re.compile(r"`([a-z][a-z-]*)`")
+# The backticked tokens, comma-separated, right after the field name.
+LEADING_TRAITS = re.compile(r"- \*\*Applies when:\*\* ((?:`[a-z][a-z-]*`(?:,\s*)?)+)")
 
 
 def skill_text() -> str:
@@ -133,13 +135,17 @@ class SkillTests(unittest.TestCase):
 
     def test_every_applies_when_names_a_trait(self):
         # The compact answer shows trait IDs, so an obligation whose Applies when
-        # names none would read "applies because:" with nothing after it.
+        # names none would read "applies because:" with nothing after it. SKILL.md
+        # reads the backticked tokens at the START of the line, so a trait ID only
+        # later in the scope text does not count.
         for path in sorted(REFERENCES.glob("*.md")):
             lines = path.read_text(encoding="utf-8").splitlines()
             for number, line in enumerate(lines, 1):
                 if line.startswith("- **Applies when:**"):
-                    self.assertTrue(set(TICKED.findall(line)) & TRAITS,
-                                    f"{path.name}:{number}: Applies when names no trait ID")
+                    lead = LEADING_TRAITS.match(line)
+                    self.assertTrue(lead and set(TICKED.findall(lead[1])) & TRAITS,
+                                    f"{path.name}:{number}: Applies when starts with no "
+                                    "trait ID")
 
     def test_scenarios_parse(self):
         scenarios = run_scenarios.parse_scenarios(

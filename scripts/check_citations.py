@@ -241,6 +241,17 @@ def parse_reference(text: str) -> Reference:
             joined = current.fields[open_field] + " " + line.strip()
             current.fields[open_field] = joined.strip()
             current.field_lines[open_field].append(i + 1)
+            # Why this way: SKILL.md builds the checklist by searching for these four
+            # field bullets, and a search returns only the bullet's own line. A wrapped
+            # Summary would reach the agent as a permission with its condition cut off,
+            # and a wrapped Cite as a citation with links missing, though every rule
+            # here passes the joined text. Obligation, Changes, See a lawyer when and
+            # Read are read from the whole ### block on expand, so they may wrap. The
+            # report sits on the continuation line, not on a field_lines count, which
+            # would also fire on a repeated bullet that the duplicate report covers.
+            if open_field in ("Summary", "Applies when", "Cite", "Agency"):
+                shape.append((i + 1, f"keep {open_field} on one line: the checklist "
+                                     "search reads only the bullet's own line"))
         else:
             open_field = None
             if QUOTE_LINE.match(line):
@@ -310,15 +321,21 @@ NUMBER = r"[0-9]+(?:,[0-9]{3})*(?:\.[0-9]+)?"
 # figure a wrong Obligation line can invent as easily as a deadline, so it is typed
 # "count" and needs the same number in a quote. The two number groups differ because
 # Python forbids a repeated group name: `count` is the number of a percent or unit
-# figure, `tally` the number of this kind. "per cent" and "percentum" are how
-# statutes write percent. shortcut: only "or more", "or less", "or fewer" and
-# "times" mark a count, so "at least 100" or "twice" is not read, upgrade when a
-# reference states a threshold that way.
+# figure, `tally` the number of this kind, `least` the number after "at least".
+# "per cent" and "percentum" are how statutes write percent. "at least" skips up to
+# three words so "at least one hundred (100) persons" reads as 100; it yields to a
+# percent or unit after the number, so "at least two (2) years" stays years, and
+# `(?!,?[0-9])` stops "1,000" from being cut to "1". shortcut: only "or more", "or
+# less", "or fewer", "times" and "at least" mark a count, so "twice" is not read,
+# upgrade when a reference states a threshold that way.
 FIGURE = re.compile(
     rf"(?:₱\s*|(?<![A-Za-z])(?:(?i:php)\s*|P))(?P<amount>{NUMBER})"
     rf"|(?P<count>{NUMBER})\)?[\s-]*(?:(?P<percent>%|(?i:per\s*cent(?:um)?\b))"
     r"|(?i:(?:(?:calendar|working|business)\s+)?(?P<unit>day|hour|month|year)s?\b))"
     rf"|(?P<tally>{NUMBER})\)?\s+(?i:or\s+(?:more|less|fewer)\b|times\b)"
+    rf"|(?i:at\s+least)\s+(?:[a-z-]+\s+){{0,3}}\(?(?P<least>{NUMBER})(?!,?[0-9])"
+    r"(?!\)?[\s-]*(?:%|(?i:per\s*cent|(?:(?:calendar|working|business)\s+)?"
+    r"(?:day|hour|month|year)s?\b)))"
 )
 
 
@@ -333,8 +350,8 @@ def typed_figures(text: str) -> list[tuple[str, str]]:
     for m in FIGURE.finditer(text):
         if m["amount"]:
             found.append((m["amount"], "currency"))
-        elif m["tally"]:
-            found.append((m["tally"], "count"))
+        elif m["tally"] or m["least"]:
+            found.append((m["tally"] or m["least"], "count"))
         else:
             found.append((m["count"], "percent" if m["percent"] else m["unit"].lower()))
     return found
@@ -564,26 +581,27 @@ def check_reference(
 
     # Rule 9. Why this way: a Summary is what a developer reads in place of the
     # Obligation line, so it must carry nothing that could drift from the quotes: no
-    # figure (rule 5's own pattern, so "72 hours" or "100 or more" cannot slip in),
-    # no link (the Cite field sits beside it). Rule 6 already bans a bare act key.
-    # shortcut: words are whitespace-separated tokens, so "and/or" counts as one;
-    # upgrade if a Summary games the cap that way.
+    # digit, no link (the Cite field sits beside it). Any digit fails, not rule 5's
+    # FIGURE pattern, which misses "under 18", "within 72h", "100+" and "1st month".
+    # Rule 6 already bans a bare act key. shortcut: a number word ("seventy-two
+    # hours") passes, so it stays a review item, upgrade if one slips past review;
+    # words are whitespace-separated tokens, so "and/or" counts as one, upgrade if a
+    # Summary games the cap that way.
     for ob in ref.obligations:
         summary = ob.fields.get("Summary")
         if summary is None:
             continue
         at = ob.field_lines["Summary"][0]
         # Why this way: rule 8 only asks that the bullet exists, so `- **Summary:**`
-        # with nothing after it would pass every other check here. The parser strips
-        # a bullet's value, so blank text arrives as "" and strip() is belt and braces.
-        if not summary.strip():
+        # with nothing after it would pass every other check here.
+        if not summary:
             report(at, 9, f"the Summary of obligation {ob.title!r} is empty")
         words = len(summary.split())
         if words > SUMMARY_MAX_WORDS:
             report(at, 9, f"the Summary of obligation {ob.title!r} is {words} words; "
                           f"keep it to {SUMMARY_MAX_WORDS} or fewer")
-        if typed_figures(summary):
-            report(at, 9, f"the Summary of obligation {ob.title!r} holds a figure; "
+        if re.search(r"[0-9]", summary):
+            report(at, 9, f"the Summary of obligation {ob.title!r} holds a digit; "
                           "leave numbers to the Obligation line and its quote")
         if LINK.search(summary):
             report(at, 9, f"the Summary of obligation {ob.title!r} holds a link; "

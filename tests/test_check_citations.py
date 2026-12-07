@@ -169,6 +169,7 @@ URL99 = f"{BASE}/blob/main/ra/2012/10173/sec-99.md"
 URL_4 = f"{BASE}/blob/main/ra/2012/10175/sec-004.md"
 URL13 = f"{BASE}/blob/main/ra/2012/10175/sec-013.md"
 URL29 = f"{BASE}/blob/main/ra/2012/10173/sec-29.md"
+URL35 = f"{BASE}/blob/main/ra/2012/10173/sec-35.md"
 URL_ACT = f"{BASE}/tree/main/ra/2012/10173"
 ELIBRARY = "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/4371"
 SEC20_HEAD = "SEC. 20. Security of Personal Information."
@@ -258,6 +259,22 @@ class HelpersTest(unittest.TestCase):
                          [("100", "count"), ("1,000", "count"), ("5", "count")])
         self.assertEqual(typed_figures("5 per cent and 2 percentum"),
                          [("5", "percent"), ("2", "percent")])
+
+    def test_typed_figures_read_at_least_counts(self):
+        self.assertEqual(
+            typed_figures("at least one hundred (100) persons, at least 100 persons, "
+                          "At Least 1,000 persons"),
+            [("100", "count"), ("100", "count"), ("1,000", "count")],
+        )
+        # A unit or percent after the number wins, and "1,000" is never cut to "1".
+        self.assertEqual(
+            typed_figures("at least two (2) years, at least 5 days, at least 3%, "
+                          "at least 1,000 per cent"),
+            [("2", "year"), ("5", "day"), ("3", "percent"), ("1,000", "percent")],
+        )
+        # No number within three words, or none at all: no figure.
+        self.assertEqual(
+            typed_figures("at least one of these, at least four more words in 7"), [])
 
     def test_figures_ignore_plain_numbers(self):
         self.assertEqual(digit_runs("See Section 4 of the 2012 act, item 3"), [])
@@ -390,7 +407,8 @@ class ReferenceLinkTest(unittest.TestCase):
     def test_wrapped_cite_field_links_are_all_checked(self):
         body = obligation("RA 10173 Sec. 16", URL, cite_tail=(
             "\n  [LawPhil page](https://lawphil.net/statutes/repacts/)"))
-        self.assertEqual(rules(run(body)), [1])
+        # Rule 1 on the wrapped link, then rule 8 for the wrap itself.
+        self.assertEqual(rules(run(body)), [1, 8])
 
     def test_act_key_label_in_read_still_checked(self):
         self.assertEqual(rules(run(self.read(f"[RA 10173 Sec. 99]({URL99})"))), [1])
@@ -466,8 +484,30 @@ class ObligationShapeTest(unittest.TestCase):
 
     def test_unclosed_bracket_before_an_indented_wrap(self):
         cite = f"- **Cite:** [RA 10173 Sec. 16]({URL}) [as amended,\n  {self.LAWPHIL}\n"
-        # Line 12: the `[` with no `](`; line 13: a free-label link in the Cite field.
-        self.assertEqual(rules(run(self.swap_cite(cite))), [8, 1])
+        # Line 12: the `[` with no `](`; line 13: a free-label link in the Cite field
+        # (rule 1) and the wrap itself (rule 8).
+        self.assertEqual(rules(run(self.swap_cite(cite))), [8, 1, 8])
+
+    def test_wrapped_search_fields_are_rule_8(self):
+        # SKILL.md finds these four by their bullet line alone, so a wrap would
+        # hide the rest of the field from the agent.
+        for name in ("Summary", "Applies when", "Cite", "Agency"):
+            with self.subTest(field=name):
+                bullet = next(r for r in self.GOOD.splitlines(keepends=True)
+                              if r.startswith(f"- **{name}:**"))
+                problems = run(self.GOOD.replace(bullet, bullet + "  and more words.\n"))
+                self.assertEqual([p.rule for p in problems if p.rule == 8], [8])
+                self.assertIn(f"keep {name} on one line",
+                              next(p.message for p in problems if p.rule == 8))
+
+    def test_other_fields_may_wrap(self):
+        # Expand reads the whole ### block, so these four are not searched by line.
+        for name in ("Obligation", "Changes", "See a lawyer when", "Read"):
+            with self.subTest(field=name):
+                bullet = next(r for r in self.GOOD.splitlines(keepends=True)
+                              if r.startswith(f"- **{name}:**"))
+                body = self.GOOD.replace(bullet, bullet + "  and more.\n")
+                self.assertEqual(rules(run(body)), [])
 
     def test_misnamed_bullets_are_rule_8(self):
         for bullet in ("- **Cite :** ", "- **Cites:** ", "* **Cite:** ", "- **Cite**: "):
@@ -649,6 +689,11 @@ class FigureRulesTest(unittest.TestCase):
     PESOS = ("RA 10173 Sec. 29", URL29,
              "a fine of not less than Five hundred thousand pesos (Php500,000.00)",
              "but not more than Two million pesos (Php2,000,000.00)")
+    # Real lexifina text: RA 10173 Sec. 35 spells the threshold out.
+    LEAST = ("RA 10173 Sec. 35", URL35,
+             "when the personal information of at least one hundred (100) persons",
+             "is harmed, affected or involved as the result of the above mentioned",
+             "actions.")
     HEAD = front(sources=("RA 10173", "RA 10175"))
 
     def check(self, text, quote):
@@ -691,6 +736,16 @@ class FigureRulesTest(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertEqual(self.check(text, self.PESOS), [])
 
+    def test_at_least_count_matches_the_spelled_out_quote(self):
+        self.assertEqual(self.check("The maximum penalty applies when at least 100 "
+                                    "persons are affected.", self.LEAST), [])
+
+    def test_at_least_count_needs_the_same_number_in_the_quote(self):
+        for text in ("The maximum penalty applies when at least 1,000 persons are hit.",
+                     "The maximum penalty applies when at least 10 persons are hit."):
+            with self.subTest(text=text):
+                self.assertEqual(self.check(text, self.LEAST), [5])
+
     def test_figure_is_not_a_prefix_match(self):
         for text, quote in (("Keep it 60 months.", self.MONTHS),
                             ("Fine of ₱500.", self.PESOS)):
@@ -709,7 +764,7 @@ class FigureRulesTest(unittest.TestCase):
 
 
 class SummaryRulesTest(unittest.TestCase):
-    """Rule 9: a Summary is short, states no figure and holds no link."""
+    """Rule 9: a Summary is short, holds no digit and holds no link."""
 
     def check(self, summary):
         return rules(run(obligation("RA 10173 Sec. 16", URL, summary=summary)))
@@ -721,11 +776,19 @@ class SummaryRulesTest(unittest.TestCase):
         self.assertEqual(self.check("word " * 51), [9])
 
     def test_wrapped_summary_counts_every_line(self):
-        self.assertEqual(self.check("word " * 30 + "\n  " + "word " * 21), [9])
+        # Rule 9 on the Summary line, then rule 8 for the wrap on the next line.
+        self.assertEqual(self.check("word " * 30 + "\n  " + "word " * 21), [9, 8])
 
     def test_summary_with_a_figure_is_rule_9(self):
         self.assertEqual(self.check("Report a breach within 72 hours."), [9])
         self.assertEqual(self.check("Notify 100 or more individuals."), [9])
+
+    def test_summary_with_any_digit_is_rule_9(self):
+        # Thresholds and forms rule 5's figure pattern does not read.
+        for summary in ("Not for users under 18.", "Report within 72h.",
+                        "Open to 100+ users.", "Pay 5x the tax.", "Due in the 1st month."):
+            with self.subTest(summary=summary):
+                self.assertEqual(self.check(summary), [9])
 
     def test_summary_with_a_link_is_rule_9(self):
         summary = f"Keep data secure, see [the Act]({URL})."
@@ -741,7 +804,8 @@ class SummaryRulesTest(unittest.TestCase):
                 self.assertEqual(self.check(summary), [9])
 
     def test_summary_text_on_the_wrapped_line_is_not_empty(self):
-        self.assertEqual(self.check("\n  Keep personal information secure."), [])
+        # Only the wrap is reported (rule 8); the Summary is not called empty.
+        self.assertEqual(self.check("\n  Keep personal information secure."), [8])
 
     def test_each_failing_summary_is_reported(self):
         body = (obligation("RA 10173 Sec. 16", URL, summary="word " * 51)
