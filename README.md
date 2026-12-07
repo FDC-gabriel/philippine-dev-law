@@ -89,7 +89,7 @@ One obligation looks like this in its reference file. It is copied as stored fro
 - **Applies when:** `personal-info`, `location`, `people-media`, `minors`: the product processes information that identifies a person.
 - **Cite:** [RA 10173 Sec. 12](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-12.md), [RA 10173 Sec. 3(b)](https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-03.md)
 - **Agency:** NPC
-- **Changes:** none known (checked 2026-12-01). The NPC's guidelines on consent and on legitimate interest are listed under Read. Implementing rules: [RA 10173 IRR Sec. 21](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/70735).
+- **Changes:** none known (checked 2026-12-07). The NPC's guidelines on consent and on legitimate interest are listed under Read. Implementing rules: [RA 10173 IRR Sec. 21](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/70735).
 - **See a lawyer when:** before you start processing personal information for a new purpose; before you rely on legitimate interests as the condition; when a user or the NPC disputes the condition you rely on.
 - **Read:** [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10173) · [Guidelines on Consent (NPC Circular 2023-04)](https://privacy.gov.ph/wp-content/uploads/2023/11/NPC-Circular-No.-2023-04_Guidelines-on-Consent_07Nov2023.pdf) · [Guidelines on Legitimate Interest (NPC Circular 2023-07)](https://privacy.gov.ph/wp-content/uploads/2024/01/NPC-Circular-No.-2023-07_Guidelines-on-Legitimate-Interest_13-December-2023.pdf) · [LawPhil page](https://lawphil.net/statutes/repacts/ra2012/ra_10173_2012.html)
 ```
@@ -122,7 +122,7 @@ In a checklist the skill shows this item as a numbered checkbox: the `###` title
 - **National law only, six areas only.** City and provincial ordinances are not covered; local business permits and local taxes come from them. Other national law, such as employment, accessibility and telecom law, is not covered either.
 - **English only.**
 - **lexifina's keyless limits.** Quoting uses lexifina without a key: 10 calls a minute and 100 a day for each IP (Internet Protocol) address. The skill batches provisions, up to twenty to a call, to stay inside them. When a limit or an outage stops it, it stops calling, gives the Supreme Court E-Library and LawPhil links, and says quoting is unavailable.
-- **Files age.** `ip-licences.md` was last checked on 2026-12-07; the other five reference files on 2026-12-01. After 12 months the skill warns that their Changes notes may be out of date.
+- **Files age.** All six reference files were last checked on 2026-12-07. After 12 months the skill warns that their Changes notes may be out of date.
 
 ## Credits
 
