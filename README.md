@@ -26,7 +26,7 @@ Solo developers and small teams building an app, game, website or API for users 
 ## Install
 
 ```bash
-npx skills add FDC-gabriel/philippine-dev-law
+npx skills add Leir-bg/philippine-dev-law
 ```
 
 Or copy it by hand: copy the folder `skills/philippine-dev-law/` into your project's `.claude/skills/` (this project only) or into `~/.claude/skills/` (all your projects).
