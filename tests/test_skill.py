@@ -44,6 +44,7 @@ REQUIRED_SENTENCES = [
     "If no manifest file is recognised, ask for the traits directly.",
     "Never say or imply that the product is compliant, legal or safe.",
     "Every reply starts with the disclaimer line, word for word.",
+    "Write nothing before the disclaimer line: no greeting, status or plan.",
     "Number the items across the whole answer, so \"expand 7\" names one item.",
     "Expand shows one area per reply.",
     "If you have no search tool, read the whole file, in parts, and read every part.",
