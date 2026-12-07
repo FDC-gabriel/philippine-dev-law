@@ -1,0 +1,6 @@
+__pycache__/
+.DS_Store
+
+# Why this way: the specs, plans and debt ledger are the build process, not the
+# product; they stay on disk for the owner and out of the public repo.
+docs/superpowers/

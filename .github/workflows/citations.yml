@@ -1,0 +1,27 @@
+name: citations
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  # Why this way: the weekly run catches lexifina changing under a merged file
+  # (a provision rewritten or an act added), which no pull request would trigger.
+  schedule:
+    - cron: "0 3 * * 1"
+
+# Why this way: the job only reads the repo, so the token gets nothing more,
+# whatever the repository's default token permissions are.
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Clone lexifina
+        run: git clone --depth 1 https://github.com/lexifina/philippines-law "$RUNNER_TEMP/lexifina"
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Check citations
+        run: python3 scripts/check_citations.py --lexifina "$RUNNER_TEMP/lexifina"
