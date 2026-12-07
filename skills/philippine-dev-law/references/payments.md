@@ -23,7 +23,7 @@ sources:
 
 # Payments
 
-What [RA 11127](https://github.com/lexifina/philippines-law/tree/main/ra/2018/11127), the National Payment Systems Act, [RA 12010](https://github.com/lexifina/philippines-law/tree/main/ra/2024/12010), the Anti-Financial Account Scamming Act (AFASA), and [RA 11765](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036), the Financial Products and Services Consumer Protection Act, require of a product that moves money: registration with and oversight by the Bangko Sentral ng Pilipinas (BSP), the duties and offenses under the anti-scamming act, and the consumer duties of financial service providers, with the financial regulator that enforces each (the BSP, the Securities and Exchange Commission (SEC), the Insurance Commission (IC) or the Cooperative Development Authority (CDA)) and the implementing rules and regulations (IRR) that each regulator issues. It loads for the trait `moves-money`; the text of [RA 11127](https://github.com/lexifina/philippines-law/tree/main/ra/2018/11127) and [RA 12010](https://github.com/lexifina/philippines-law/tree/main/ra/2024/12010) is quoted as first enacted and no amending act was found in lexifina's record or on LawPhil's page for either (checked 2026-12-01), while [RA 11765](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036) is read on the Supreme Court E-Library and restated without quotes. The last obligation restates a duty of payment system providers from [RA 11930 Sec. 9(c)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11930/sec-009.md), which a product that loads only this file would not otherwise see.
+What [RA 11127](https://github.com/lexifina/philippines-law/tree/main/ra/2018/11127), the National Payment Systems Act, [RA 12010](https://github.com/lexifina/philippines-law/tree/main/ra/2024/12010), the Anti-Financial Account Scamming Act (AFASA), and [RA 11765](https://github.com/lexifina/philippines-law/tree/main/ra/2022/11765), the Financial Products and Services Consumer Protection Act, require of a product that moves money: registration with and oversight by the Bangko Sentral ng Pilipinas (BSP), the duties and offenses under the anti-scamming act, and the consumer duties of financial service providers, with the financial regulator that enforces each (the BSP, the Securities and Exchange Commission (SEC), the Insurance Commission (IC) or the Cooperative Development Authority (CDA)) and the implementing rules and regulations (IRR) that each regulator issues. It loads for the trait `moves-money`; the text of [RA 11127](https://github.com/lexifina/philippines-law/tree/main/ra/2018/11127), [RA 12010](https://github.com/lexifina/philippines-law/tree/main/ra/2024/12010) and [RA 11765](https://github.com/lexifina/philippines-law/tree/main/ra/2022/11765) is quoted as first enacted; no amending act was found in lexifina's record or on LawPhil's page for [RA 11127](https://github.com/lexifina/philippines-law/tree/main/ra/2018/11127) or [RA 12010](https://github.com/lexifina/philippines-law/tree/main/ra/2024/12010) (checked 2026-12-01), and none in lexifina's record for [RA 11765](https://github.com/lexifina/philippines-law/tree/main/ra/2022/11765) (checked 2026-12-07). The last obligation restates a duty of payment system providers from [RA 11930 Sec. 9(c)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11930/sec-009.md), which a product that loads only this file would not otherwise see.
 
 ### Operators and participants of payment systems: operators register with the BSP, and participants submit the reports the BSP requires and are subject to the Monetary Board's directives
 
@@ -292,7 +292,7 @@ What [RA 11127](https://github.com/lexifina/philippines-law/tree/main/ra/2018/11
 ### Coordinated verification of a disputed transaction and BSP investigation of Financial Accounts: the carve-outs from the secrecy and data privacy laws, protection for Institutions that comply, and the ban on disclosing the information
 
 - **Summary:** Institutions and Account Owners involved must coordinate verification of disputed transactions on a complaint, another Institution's report or fraud detection; listed secrecy and privacy laws do not apply to it or BSP-investigated accounts; disclosing such information for other purposes, or knowingly or willfully obstructing or delaying the BSP, is punished.
-- **Obligation:** On receipt of a complaint or information from another Institution, or on detection through fraud management systems, the Institutions and Account Owners involved must initiate a coordinated verification process to validate the disputed transaction, regardless of whether the funds remain in the banking system or not; the Bangko Sentral ng Pilipinas (BSP), through a duly authorized officer or body, has the authority to investigate and inquire into Financial Accounts that may be involved in a prohibited act or offense under Sections 4 and 5 of the Act; the provisions of [RA 1405](https://github.com/lexifina/philippines-law/tree/main/ra/1955/1405), as amended, [RA 6426](https://github.com/lexifina/philippines-law/tree/main/ra/1972/6426), as amended, [RA 8367](https://github.com/lexifina/philippines-law/tree/main/ra/1997/8367) and [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10173) do not apply during the coordinated verification process of a disputed transaction, or to Financial Accounts subject of the BSP's investigation; no court below the Court of Appeals may enjoin the BSP from exercising its authority to investigate and inquire, and the information gathered may be used for the enforcement of the Act and in the implementation of relevant provisions of [RA 11765](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036); an Institution, or any of its directors, officers or employees, is held free and harmless from any accountability or liability for any act done in compliance with a BSP order for an inquiry or investigation; unless existing laws otherwise allow, directors, trustees, officers or employees of an Institution, government officials or employees, and other persons who obtained information on a Financial Account subject of a BSP inquiry or investigation must not disclose it for purposes other than those in Sections 12 and 14 of the Act; and knowingly or willfully obstructing, impeding, frustrating or delaying the BSP's inquiry and investigation, or making that prohibited disclosure, is punished under Sec. 16(f) and (g) of the Act.
+- **Obligation:** On receipt of a complaint or information from another Institution, or on detection through fraud management systems, the Institutions and Account Owners involved must initiate a coordinated verification process to validate the disputed transaction, regardless of whether the funds remain in the banking system or not; the Bangko Sentral ng Pilipinas (BSP), through a duly authorized officer or body, has the authority to investigate and inquire into Financial Accounts that may be involved in a prohibited act or offense under Sections 4 and 5 of the Act; the provisions of [RA 1405](https://github.com/lexifina/philippines-law/tree/main/ra/1955/1405), as amended, [RA 6426](https://github.com/lexifina/philippines-law/tree/main/ra/1972/6426), as amended, [RA 8367](https://github.com/lexifina/philippines-law/tree/main/ra/1997/8367) and [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10173) do not apply during the coordinated verification process of a disputed transaction, or to Financial Accounts subject of the BSP's investigation; no court below the Court of Appeals may enjoin the BSP from exercising its authority to investigate and inquire, and the information gathered may be used for the enforcement of the Act and in the implementation of relevant provisions of [RA 11765](https://github.com/lexifina/philippines-law/tree/main/ra/2022/11765); an Institution, or any of its directors, officers or employees, is held free and harmless from any accountability or liability for any act done in compliance with a BSP order for an inquiry or investigation; unless existing laws otherwise allow, directors, trustees, officers or employees of an Institution, government officials or employees, and other persons who obtained information on a Financial Account subject of a BSP inquiry or investigation must not disclose it for purposes other than those in Sections 12 and 14 of the Act; and knowingly or willfully obstructing, impeding, frustrating or delaying the BSP's inquiry and investigation, or making that prohibited disclosure, is punished under Sec. 16(f) and (g) of the Act.
 - **Applies when:** `moves-money`: the product is, or is run by, an Institution ([RA 12010 Sec. 3(f)](https://github.com/lexifina/philippines-law/blob/main/ra/2024/12010/sec-003.md)), or its user is an Account Owner ([RA 12010 Sec. 3(a)](https://github.com/lexifina/philippines-law/blob/main/ra/2024/12010/sec-003.md)) involved in a disputed transaction, or its operator holds information on a Financial Account that the BSP is inquiring into or investigating.
 - **Cite:** [RA 12010 Sec. 8](https://github.com/lexifina/philippines-law/blob/main/ra/2024/12010/sec-008.md), [RA 12010 Sec. 12](https://github.com/lexifina/philippines-law/blob/main/ra/2024/12010/sec-012.md), [RA 12010 Sec. 15](https://github.com/lexifina/philippines-law/blob/main/ra/2024/12010/sec-015.md), [RA 12010 Sec. 16(f)](https://github.com/lexifina/philippines-law/blob/main/ra/2024/12010/sec-016.md), [RA 12010 Sec. 16(g)](https://github.com/lexifina/philippines-law/blob/main/ra/2024/12010/sec-016.md)
 - **Agency:** BSP; the Regional Trial Court has jurisdiction over a violation of the Act ([RA 12010 Sec. 21](https://github.com/lexifina/philippines-law/blob/main/ra/2024/12010/sec-021.md))
@@ -561,57 +561,324 @@ What [RA 11127](https://github.com/lexifina/philippines-law/tree/main/ra/2018/11
 ### Financial regulators: the BSP, SEC and IC enforce the Act on providers under their jurisdiction, the CDA only for cooperatives, and each regulator issues its own rules
 
 - **Summary:** The consumer protection Act covers all financial products or services, payments, remittances and digital ones included, that providers offer or market; the BSP, SEC and IC enforce it on providers under their jurisdiction, the CDA only for cooperatives not under the IC or BSP; each regulator sets its own rules.
-- **Obligation:** The Financial Products and Services Consumer Protection Act applies to all financial products or services offered or marketed by any financial service provider, meaning a person providing financial products or services under the jurisdiction of the financial regulators, which are the Bangko Sentral ng Pilipinas (BSP), the Securities and Exchange Commission (SEC), the Insurance Commission (IC) and the Cooperative Development Authority (CDA), and the term includes investment advisers as defined in Sec. 7 of the Act; financial products or services include payments, remittances and digital financial products or services; the BSP, SEC and IC enforce the Act on the financial service providers under their jurisdiction by virtue of their respective charters, special laws and amendments, and the CDA is an implementing agency only for cooperatives offering financial products or services, except insurance cooperatives, which are under the IC, and cooperative banks and other BSP-supervised cooperative financial institutions, which are under the BSP; and each financial regulator has the authority to formulate its own standards and rules for applying the Act to specific financial products or services within its jurisdiction, to determine the reasonableness of interest charges or fees which a financial service provider may demand, collect or receive for any service or product offered to a financial consumer, and to issue its own rules of procedure concerning administrative actions arising from the Act, and it prepares its own implementing rules and regulations.
+- **Obligation:** The Financial Products and Services Consumer Protection Act applies to all financial products or services offered or marketed by any financial service provider, meaning a person providing financial products or services under the jurisdiction of the financial regulators, which are the Bangko Sentral ng Pilipinas (BSP), the Securities and Exchange Commission (SEC), the Insurance Commission (IC) and the Cooperative Development Authority (CDA), and the term includes investment advisers as defined in Sec. 7 of the Act; financial products or services include payments, remittances and digital financial products or services; the BSP, SEC and IC enforce the Act on the financial service providers under their jurisdiction by virtue of their respective charters, special laws and amendments, and the CDA is an implementing agency only for cooperatives offering financial products or services, except insurance cooperatives, which are under the IC, and cooperative banks and other BSP-supervised cooperative financial institutions, which are under the BSP; and each financial regulator has the authority to formulate its own standards and rules for applying the Act to specific financial products or services within its jurisdiction, to determine the reasonableness of interest charges or fees which a financial service provider may demand, collect or receive for any service or product offered to a financial consumer, and to issue its own rules of procedure concerning administrative actions arising from the Act, and the financial regulators prepare the necessary rules and regulations to implement the Act.
 - **Applies when:** `moves-money`: the product offers or markets payments, remittances or other financial products or services as, or through, a person under the jurisdiction of the BSP, SEC, IC or CDA.
-- **Cite:** [RA 11765 Sec. 3(c)](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036), [RA 11765 Sec. 3(d)](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036), [RA 11765 Sec. 3(e)](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036), [RA 11765 Sec. 4](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036), [RA 11765 Sec. 5](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036), [RA 11765 Sec. 6(a)](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036), [RA 11765 Sec. 18](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036)
+- **Cite:** [RA 11765 Sec. 3(c)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-003.md), [RA 11765 Sec. 3(d)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-003.md), [RA 11765 Sec. 3(e)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-003.md), [RA 11765 Sec. 4](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-004.md), [RA 11765 Sec. 5](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-005.md), [RA 11765 Sec. 6(a)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-006.md), [RA 11765 Sec. 18](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-018.md)
 - **Agency:** BSP, SEC, IC or CDA, according to which has jurisdiction over the provider; the BSP oversees payment systems ([RA 11127 Sec. 5](https://github.com/lexifina/philippines-law/blob/main/ra/2018/11127/sec-005.md))
-- **Changes:** none known (checked 2026-12-01). Implementing rules, one set per regulator, none restated here: [BSP Circular 1160](https://www.bsp.gov.ph/Regulations/Issuances/2022/1160.pdf), the BSP's regulations on financial consumer protection to implement the Act; [IC Memorandum Circular 2023-01](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/96925), amended in its Sections 5 and 6 by [IC Memorandum Circular 2023-02](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/96935); [CDA Memorandum Circular 2023-14](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/96961); [RA 11765 Sec. 18](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036) has each regulator, the SEC included, prepare implementing rules, and this file found no SEC issuance it could open by script and does not name one.
+- **Changes:** none known (checked 2026-12-07). Implementing rules, one set per regulator, none restated here: [BSP Circular 1160](https://www.bsp.gov.ph/Regulations/Issuances/2022/1160.pdf), the BSP's regulations on financial consumer protection to implement the Act; [IC Memorandum Circular 2023-01](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/96925), amended in its Sections 5 and 6 by [IC Memorandum Circular 2023-02](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/96935); [CDA Memorandum Circular 2023-14](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/96961); [RA 11765 Sec. 18](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-018.md) has the financial regulators, the SEC included, prepare the necessary implementing rules, and this file found no SEC issuance it could open by script and does not name one.
 - **See a lawyer when:** before you decide which regulator's rules govern your product; before you market a payment or remittance product to the public; when a regulator contacts you about a consumer complaint or an examination.
-- **Read:** [RA 11765](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036) · [LawPhil page](https://lawphil.net/statutes/repacts/ra2022/ra_11765_2022.html) · the SEC's own site: [SEC website (not checked: blocks scripts)](https://www.sec.gov.ph/fcpa/laws-and-implementing-rules/) · the BSP's rules: [BSP Circular 1160](https://www.bsp.gov.ph/Regulations/Issuances/2022/1160.pdf), and [BSP MORPS Sec. 1103](https://www.bsp.gov.ph/Regulations/MORPS/MORPS.pdf) on operators of payment systems engaged in merchant payment acceptance activities · the BSP's oversight of payment systems: [RA 11127 Sec. 5](https://github.com/lexifina/philippines-law/blob/main/ra/2018/11127/sec-005.md)
+- **Read:** [RA 11765](https://github.com/lexifina/philippines-law/tree/main/ra/2022/11765) · [E-Library page](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036) · [LawPhil page](https://lawphil.net/statutes/repacts/ra2022/ra_11765_2022.html) · the SEC's own site: [SEC website (not checked: blocks scripts)](https://www.sec.gov.ph/fcpa/laws-and-implementing-rules/) · the BSP's rules: [BSP Circular 1160](https://www.bsp.gov.ph/Regulations/Issuances/2022/1160.pdf), and [BSP MORPS Sec. 1103](https://www.bsp.gov.ph/Regulations/MORPS/MORPS.pdf) on operators of payment systems engaged in merchant payment acceptance activities · the BSP's oversight of payment systems: [RA 11127 Sec. 5](https://github.com/lexifina/philippines-law/blob/main/ra/2018/11127/sec-005.md)
+
+> Quote — [RA 11765 Sec. 3(c)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-003.md)
+> (c) Financial product or service refers to financial products or services which are developed or
+> marketed by a financial service provider which may include, but are not limited to, savings,
+> deposits, credit, insurance, pre-need and health maintenance organization (HMO) products,
+> securities, investments, payments, remittances and other similar products and services. This also
+> includes digital financial products or services which pertain to the broad range of financial
+> services accessed and delivered through digital channels;
+
+> Quote — [RA 11765 Sec. 3(d)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-003.md)
+> (d) Financial regulators refer to the Bangko Sentral ng Pilipinas (BSP), Securities and Exchange
+> Commission (SEC), Insurance Commission (IC), and the Cooperative Development Authority (CDA);
+
+> Quote — [RA 11765 Sec. 3(e)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-003.md)
+> (e) Financial service provider refers to a person, natural or juridical, which provides financial
+> products or services that are under the jurisdiction of financial regulators as defined in this
+> Act. This term shall include Investment Advisers as defined under Section 7 of this Act;
+
+> Quote — [RA 11765 Sec. 4](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-004.md)
+> SEC. 4. Scope and Coverage. - This Act applies to all financial products or services offered or
+> marketed by any financial service provider.
+
+> Quote — [RA 11765 Sec. 5](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-005.md)
+> SEC. 5. Financial Regulators. - The BSP, SEC, and IC shall enforce the provisions of this Act on
+> all financial service providers under their jurisdiction by virtue of their respective charters,
+> special laws and amendments thereto. The CDA shall be considered an implementing govenrment agency
+> of this Act only with respect to cooperative offering financial products or services, such as but
+> not limited to, savings and credit, except insurance cooperatives which shall be under the
+> jurisdiction of the IC, and cooperative banks and other BSP-supervised cooperative financial
+> institutions, which shall be under the jurisdiction of the BSP.
+
+> Quote — [RA 11765 Sec. 6(a)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-006.md)
+> (a) Rulemaking. - Financial regulators shall have the authority to formulate their own standard
+> and rules for the application of the provisions of this Act to specific financial products or
+> services within their jurisdiction guided by internationally accepted standards and practices.
+> Financial regulators may also determine reasonableness of interest charges or fees which a
+> financial service provider may demand, collect, or receive for any service or product offered to a
+> financial consumer. Likewise, they may issue their respective rules of procedure concerning
+> administrative actions arising from the implementation of this Act.
+
+> Quote — [RA 11765 Sec. 18](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-018.md)
+> SEC. 18. Implementing Rules and Regulations. - The financial regulators shall prepare the
+> necessary rules and regulations to implement the provisions of this Act within one (1) year from
+> its effectivity.
 
 ### Financial service providers: disclosure, pricing and advertising, and fair and respectful treatment of clients
 
 - **Summary:** Among other duties, a financial service provider must disclose terms and pricing clearly before contracting and on changes, show its consumer assistance contact, regulated status and regulator in ads, answer for marketing statements, not discriminate on listed grounds, except as necessary for risk assessment, and not use abusive collection practices.
 - **Obligation:** A financial service provider must adopt disclosure principles in its communications and contracts with financial consumers, using clear and concise language so that all information concerning the product or service is understood by the target clients, and giving updated and accurate information such as pricing or any cost associated with it, which should be made in a consistent manner to facilitate a comparison between similar financial products or services across the industry; it must give sufficient product disclosure before contracting, to give the client enough basis and time for review, and must provide the client with any change in terms or conditions; its advertising materials must give the contact information of its consumer assistance unit, disclose that it is regulated and identify the relevant financial regulator; it is legally responsible for all statements in the marketing and sales materials it produces relative to its financial products or services, and must make disclosure of information on them available to the public through printed materials, mass media, websites or digital platforms; it must have internal policies and procedures for setting prices that take into consideration, among others, the principle of responsible pricing; and, while it has the right to select its clients, it must not discriminate against clients on the basis of race, age, financial capacity, ethnicity, origin, gender, disability, health condition, sexual orientation, religious affiliation or political affiliation, though it may provide distinction, as necessary, when making a risk assessment on a specific financial product or service, and it is prohibited from employing abusive collection or debt recovery practices against its financial consumers.
-- **Applies when:** `moves-money`: the product offers or markets payments, remittances or other financial products or services as, or through, a financial service provider ([RA 11765 Sec. 3(e)](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036)).
-- **Cite:** [RA 11765 Sec. 8(c)](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036), [RA 11765 Sec. 8(d)](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036)
+- **Applies when:** `moves-money`: the product offers or markets payments, remittances or other financial products or services as, or through, a financial service provider ([RA 11765 Sec. 3(e)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-003.md)).
+- **Cite:** [RA 11765 Sec. 8(c)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-008.md), [RA 11765 Sec. 8(d)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-008.md)
 - **Agency:** BSP, SEC, IC or CDA, according to which has jurisdiction over the provider (see the previous obligation)
-- **Changes:** none known (checked 2026-12-01). Each regulator's implementing rules are listed in the previous obligation; read the current rules there.
+- **Changes:** none known (checked 2026-12-07). Each regulator's implementing rules are listed in the previous obligation; read the current rules there.
 - **See a lawyer when:** before you publish pricing, fees or advertising for a payment or remittance product; before you change the terms and conditions of a product that users already hold; before you decide whom your product accepts or refuses as a client; before you set how your product collects amounts owed.
-- **Read:** [RA 11765](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036) · [LawPhil page](https://lawphil.net/statutes/repacts/ra2022/ra_11765_2022.html) · the rest of Sec. 8, which this file does not restate: [RA 11765 Sec. 8(a)](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036) on board and senior management oversight and [RA 11765 Sec. 8(b)](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036) on product design and delivery, cooling-off and pre-payment of loans · bundling of products and training of staff: [RA 11765 Sec. 9](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036), [RA 11765 Sec. 10](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036)
+- **Read:** [RA 11765](https://github.com/lexifina/philippines-law/tree/main/ra/2022/11765) · [E-Library page](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036) · [LawPhil page](https://lawphil.net/statutes/repacts/ra2022/ra_11765_2022.html) · the rest of Sec. 8, which this file does not restate: [RA 11765 Sec. 8(a)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-008.md) on board and senior management oversight and [RA 11765 Sec. 8(b)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-008.md) on product design and delivery, cooling-off and pre-payment of loans · bundling of products and training of staff: [RA 11765 Sec. 9](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-009.md), [RA 11765 Sec. 10](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-010.md)
+
+> Quote — [RA 11765 Sec. 8(c)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-008.md)
+> (c) Transparency, Disclosure, and responsible Pricing. - Financial service providers must ensure
+> that they adopt disclosure principles in their communications and their contracts with financial
+> consumers, including the use of clear and concise language to ensure that all information
+> concerning the financial product or service is understood by the target clients. This shall also
+> include updated and accurate disclosure of information such as pricing or any cost associated with
+> the product or service, and should be made in a consistent manner to facilitate a comparison
+> between similar financial products or services across the industry.
+
+> Quote — [RA 11765 Sec. 8(c)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-008.md)
+> Sufficient product disclosure must be provided before the contracting of the financial product or
+> service to give the client enough basis and time for review. Any change in the terms or conditions
+> of a financial product or service shall be provided to the client.
+
+> Quote — [RA 11765 Sec. 8(c)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-008.md)
+> In their advertising materials, financial service providers shall disclose the contact information
+> of their consumer assistance unit providing consumer assistance and handling financial consumer
+> complaints. Financial service providers shall also disclose that they are regulated and the
+> advertising materials must identify the relevant financial regulator.
+
+> Quote — [RA 11765 Sec. 8(c)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-008.md)
+> Financial service providers are legally responsible for all statements made in the marketing and
+> sales materials that they produce relative to their financial products or services. Disclosure of
+> information on financial products or services shall be made available to the public by the
+> financial service provider through printed materials, mass media, websites or digital platforms.
+
+> Quote — [RA 11765 Sec. 8(c)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-008.md)
+> Financial service providers must have internal policies and procedures for setting prices for
+> their products and services that take into consideration, among others, the principle of
+> responsible pricing.
+
+> Quote — [RA 11765 Sec. 8(d)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-008.md)
+> (d) Fair and Respectful Treatment of Clients. - Financial service providers shall have the right
+> to select their clients: Provided, That they shall not discriminate against clients on the basis
+> of race, age, financial capacity, ethnicity, origin, gender, disability, health condition, sexual
+> orientation, religious affiliation, or political affiliation: Provided, further, That financial
+> service providers may provide distinction, as necessary, when making a risk assessment on a
+> specific financial product or service.
+
+> Quote — [RA 11765 Sec. 8(d)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-008.md)
+> Financial Service providers are prohibited from employing abusive collection or debt recovery
+> practices against their financial consumers.
 
 ### Financial service providers: client data, a consumer assistance mechanism for complaints, information security, and no waiver of client rights
 
 - **Summary:** Among other duties, a provider must protect client data, letting clients correct it, refuse sharing and request removal; run a free assistance mechanism for complaints, inquiries and requests, suspending interest, fees and charges, or similar accommodations, on disputed or unauthorized transactions pending final report; waivers of listed rights are unenforceable.
 - **Obligation:** A financial service provider must respect the privacy and protect the data of its clients, who have the right to review their data so that inaccurate or deficient data is corrected or amended, to refuse the sharing of their information with a third party, and to request removal of their data from the provider's system if they no longer wish to use its services; it must establish a single consumer assistance mechanism for free assistance to financial consumers on financial transactions concerns, covering complaints, inquiries and requests, give clear information on the actions taken or to be taken on them and, for an alleged disputed amount or unauthorized transactions, suspend the imposition of interest, fees and charges, or provide similar reasonable accommodations, pending the result of its final investigation report, while financial consumers unsatisfied with its handling may elevate their concerns to the financial regulator that has jurisdiction over it; it must adopt and implement information security standards to ensure the safety and protection of the confidentiality, integrity, availability, authenticity and non-repudiation of the client's information and financial transactions and to ensure the data privacy of its clients, and the financial regulators prescribe the minimum information security standards for compliance by all financial service providers; and no provision of a contract for a financial product or service is lawful or enforceable if it waives or otherwise deprives a client of a legal right to sue the provider, receive information, have complaints addressed and resolved, or have non-public client data protected.
-- **Applies when:** `moves-money`: the product offers or markets payments, remittances or other financial products or services as, or through, a financial service provider ([RA 11765 Sec. 3(e)](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036)).
-- **Cite:** [RA 11765 Sec. 8(e)](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036), [RA 11765 Sec. 8(f)](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036), [RA 11765 Sec. 8(g)](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036), [RA 11765 Sec. 12](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036)
+- **Applies when:** `moves-money`: the product offers or markets payments, remittances or other financial products or services as, or through, a financial service provider ([RA 11765 Sec. 3(e)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-003.md)).
+- **Cite:** [RA 11765 Sec. 8(e)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-008.md), [RA 11765 Sec. 8(f)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-008.md), [RA 11765 Sec. 8(g)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-008.md), [RA 11765 Sec. 12](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-012.md)
 - **Agency:** BSP, SEC, IC or CDA, according to which has jurisdiction over the provider (see the regulators obligation above)
-- **Changes:** none known (checked 2026-12-01). Each regulator's implementing rules are listed in the regulators obligation above; read the current rules there. [RA 11765 Sec. 8(e)](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036) also has the financial regulators issue regulations, consistent with the Data Privacy Act and in coordination with the National Privacy Commission, governing the disclosure of client data to a third party.
+- **Changes:** none known (checked 2026-12-07). Each regulator's implementing rules are listed in the regulators obligation above; read the current rules there. [RA 11765 Sec. 8(e)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-008.md) also has the financial regulators issue regulations, consistent with the Data Privacy Act and in coordination with the National Privacy Commission, governing the disclosure of client data to a third party.
 - **See a lawyer when:** before you write the terms of service or user agreement for a payment or remittance product; before you set how your product handles a complaint about a disputed or unauthorized transaction; before you decide which information security standards your product follows; before you share client data with a third party.
-- **Read:** [RA 11765](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036) · [LawPhil page](https://lawphil.net/statutes/repacts/ra2022/ra_11765_2022.html) · the data privacy reference file and [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10173) · the BSP's consumer redress mechanism standards for account-to-account electronic fund transfers: [BSP MORPS Sec. 1104](https://www.bsp.gov.ph/Regulations/MORPS/MORPS.pdf)
+- **Read:** [RA 11765](https://github.com/lexifina/philippines-law/tree/main/ra/2022/11765) · [E-Library page](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036) · [LawPhil page](https://lawphil.net/statutes/repacts/ra2022/ra_11765_2022.html) · the data privacy reference file and [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10173) · the BSP's consumer redress mechanism standards for account-to-account electronic fund transfers: [BSP MORPS Sec. 1104](https://www.bsp.gov.ph/Regulations/MORPS/MORPS.pdf)
+
+> Quote — [RA 11765 Sec. 8(e)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-008.md)
+> (e) Privacy and Protection of Client Data. - Each financial service provider must respect the
+> privacy and protect the data of their clients. Consistent with the provisions of Republic Act No.
+> 10173, otherwise known as the "Data Privacy Act of 2012", the financial regulators shall issue
+> regulations in coordination with the National Privacy Commission, governing the disclosure of
+> client data to a third party.
+
+> Quote — [RA 11765 Sec. 8(e)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-008.md)
+> Clients have the right to review their data to ensure that inaccurate or deficient data is
+> corrected or amended, refuse the sharing of their information to a third party and request the
+> removal of their data from the service provider's system if they no longer wish to use the
+> provider's services.
+
+> Quote — [RA 11765 Sec. 8(f)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-008.md)
+> (f) Financial Consumer Protection Assistance Mechanism. - Each financial service provider must
+> establish a single consumer assistance mechanism for free assistance to financial consumers on
+> financial transactions concerns. This shall include handling of complaints, inquiries and
+> requests.
+
+> Quote — [RA 11765 Sec. 8(f)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-008.md)
+> A financial service provider must provide clear information on the actions taken or to be taken on
+> a complaint, inquiry or request from a financial consumer. In the case of alleged disputed amount
+> or unauthorized transactions, a financial service provider, pending the result of its final
+> investigation report, shall suspend the imposition of interest, fees and charges, or provide
+> similar reasonable accommodations to the financial consumer.
+
+> Quote — [RA 11765 Sec. 8(f)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-008.md)
+> Financial consumers who are unsatisfied with the financial service provider's handling of their
+> complaints, inquiries and requests, may elevate their concerns to the financial regulator which
+> has jurisdiction over the financial service provider concerned.
+
+> Quote — [RA 11765 Sec. 8(g)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-008.md)
+> (g) Information Security Standards. - Financial service providers shall adopt and implement
+> information security standards to ensure the safety and protection of the confidentiality,
+> integrity, availability, authenticity, and non-repudiation of the client's information and
+> financial transactions and to ensure the data privacy of their clients. The financial regulators
+> shall prescribe the minimum information security standards for compliance by all financial service
+> providers.
+
+> Quote — [RA 11765 Sec. 12](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-012.md)
+> SEC. 12. No Waiver of Rights. - No provision of a contract for a financial product or service
+> shall be lawful or enforceable if such provision waives or otherwise deprives a client of a legal
+> right to sue the financial service provider, receive information, have their complaints addressed
+> and resolved, or have their non-public client data protected.
 
 ### Supervision of financial service providers: examinations and reports, enforcement actions, and adjudication of civil claims
 
-- **Summary:** Supervised providers must allow regulator examinations during business hours on request; they, their third-party agents and service providers must submit required reports; for noncompliance, enforcement actions include cease and desist orders without prior hearing on specified grounds, final without a timely hearing request; BSP and SEC adjudicate capped money claims.
-- **Obligation:** A supervised financial service provider must afford its financial regulator full opportunity, at any time during business hours when requested, to examine its records and review its systems and procedures, and the regulator may require the provider and its third-party agents and service providers to submit reports or documents as needed; a regulator may take enforcement actions against its supervised providers for noncompliance, among them restricting excessive or unreasonable interests, fees or charges, disqualifying or suspending responsible directors, trustees, officers or employees, imposing fines, suspension, or penalties for any noncompliance with or breach of the Act, its implementing rules or the regulators' orders, accounting and disgorgement of profits obtained or losses avoided as a result of a violation, including reasonable interest, ordered in addition to a fine, suspending a provider's operation in relation to a particular product or service when, in its judgment, based on findings, the provider is violating the Act and its implementing rules, and issuing without prior hearing a cease and desist order against an act or practice that, in its judgment and unless restrained, amounts to fraud or a violation of the Act and those rules or may unjustly cause grave or irreparable injury or prejudice to financial consumers, which becomes final unless the provider asks for a summary hearing within the period Sec. 6(d)(4) sets; and a regulator adjudicates actions as provided under existing laws, and the Bangko Sentral ng Pilipinas (BSP) and the Securities and Exchange Commission (SEC) in particular adjudicate purely civil claims solely for payment or reimbursement of a sum of money up to the ceiling Sec. 6(f) sets, by final and executory decisions that a court may restrain or set aside only on a petition for certiorari for grave abuse of discretion or lack or excess of jurisdiction, filed within the period Sec. 6(f) sets, and may order the payment or reimbursement of the money, issue subpoenas duces tecum, summon witnesses, when appropriate order the examination, search and seizure of all documents, and books of accounts of any entity or person under investigation as may be necessary for the proper disposition of the cases before them, and punish for contempt.
-- **Applies when:** `moves-money`: the product is, or is run by, a financial service provider ([RA 11765 Sec. 3(e)](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036)) that a financial regulator supervises, or uses third-party agents or service providers to market or transact.
-- **Cite:** [RA 11765 Sec. 6(b) (third paragraph)](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036), [RA 11765 Sec. 6(c) (first paragraph)](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036), [RA 11765 Sec. 6(d)](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036), [RA 11765 Sec. 6(f)](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036)
+- **Summary:** Supervised providers must allow regulator examinations during business hours on request; they, their third-party agents and service providers must submit required reports; enforcement includes cease and desist orders without prior hearing on specified grounds, final without a timely hearing request; BSP and SEC adjudicate consumers' capped, purely civil money claims.
+- **Obligation:** A supervised financial service provider must afford its financial regulator full opportunity, at any time during business hours when requested, to examine its records and review its systems and procedures, and the regulator may require the provider and its third-party agents and service providers to submit reports or documents as needed; a regulator may take enforcement actions against its supervised providers for noncompliance with the Act and other existing laws pertinent to its jurisdiction and authority, among them restricting excessive or unreasonable interests, fees or charges, disqualifying or suspending directors, trustees, officers or employees of the provider responsible for violations of the Act, its implementing rules or the regulators' orders, imposing fines, suspension, or penalties for any noncompliance with or breach of the Act, its implementing rules or the regulators' orders, accounting and disgorgement of profits obtained or losses avoided as a result of a violation, including reasonable interest, ordered in addition to a fine, suspending a provider's operation in relation to a particular product or service when, in its judgment, based on findings, the provider is violating the Act and its implementing rules, and issuing without prior hearing a cease and desist order against an act or practice that, in its judgment and unless restrained, amounts to fraud or a violation of the Act and those rules or may unjustly cause grave or irreparable injury or prejudice to financial consumers, which becomes final unless the provider asks for a summary hearing within the period Sec. 6(d)(4) sets; and a regulator adjudicates actions as provided under existing laws, and the Bangko Sentral ng Pilipinas (BSP) and the Securities and Exchange Commission (SEC) in particular adjudicate actions arising from or in connection with financial transactions that are purely civil in nature, where the financial consumer's claim is solely for payment or reimbursement of a sum of money up to the ceiling Sec. 6(f) sets, by final and executory decisions that a court may restrain or set aside only on a petition for certiorari for grave abuse of discretion or lack or excess of jurisdiction, filed within the period Sec. 6(f) sets, and may order the payment or reimbursement of the money, issue subpoenas duces tecum, summon witnesses, when appropriate order the examination, search and seizure of all documents, and books of accounts of any entity or person under investigation as may be necessary for the proper disposition of the cases before them, and punish for contempt, both directly and indirectly, in accordance with the Rules of Court.
+- **Applies when:** `moves-money`: the product is, or is run by, a financial service provider ([RA 11765 Sec. 3(e)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-003.md)) that a financial regulator supervises, or uses third-party agents or service providers to market or transact.
+- **Cite:** [RA 11765 Sec. 6(b) (third paragraph)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-006.md), [RA 11765 Sec. 6(c) (first paragraph)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-006.md), [RA 11765 Sec. 6(d)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-006.md), [RA 11765 Sec. 6(f)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-006.md)
 - **Agency:** BSP, SEC, IC or CDA, according to which has jurisdiction over the provider (see the regulators obligation above); the BSP and the SEC for the adjudication of civil claims; the courts for certiorari
-- **Changes:** none known (checked 2026-12-01). Each regulator's implementing rules are listed in the regulators obligation above; read the current rules there.
+- **Changes:** none known (checked 2026-12-07). Each regulator's implementing rules are listed in the regulators obligation above; read the current rules there.
 - **See a lawyer when:** when a regulator asks to examine your records, systems or procedures, or asks you for reports or documents; when a regulator issues a cease and desist order or suspends a product against you; when a financial consumer files a complaint or a civil claim against you with the BSP or the SEC.
-- **Read:** [RA 11765](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036) · [LawPhil page](https://lawphil.net/statutes/repacts/ra2022/ra_11765_2022.html) · the rest of Sec. 6, which this file does not restate: oaths and the production of records in examinations in [RA 11765 Sec. 6(b)](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036), data from other government agencies in [RA 11765 Sec. 6(c)](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036), and consumer redress or complaints handling in [RA 11765 Sec. 6(e)](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036)
+- **Read:** [RA 11765](https://github.com/lexifina/philippines-law/tree/main/ra/2022/11765) · [E-Library page](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036) · [LawPhil page](https://lawphil.net/statutes/repacts/ra2022/ra_11765_2022.html) · the rest of Sec. 6, which this file does not restate: oaths and the production of records in examinations in [RA 11765 Sec. 6(b)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-006.md), data from other government agencies in [RA 11765 Sec. 6(c)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-006.md), and consumer redress or complaints handling in [RA 11765 Sec. 6(e)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-006.md)
+
+> Quote — [RA 11765 Sec. 6(b) (third paragraph)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-006.md)
+> The supervised financial service provider shall afford to its respective financial regulator full
+> opportunity to examine its records, and review its systems and procedures, at any time during
+> business hours when requested to do so by the financial regulator.
+
+> Quote — [RA 11765 Sec. 6(c) (first paragraph)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-006.md)
+> (c) Market Monitoring. - Financial regulators shall have the authority to require their respective
+> supervised financial service providers and their third party agents/service providers to submit
+> reports or documents, as needed.
+
+> Quote — [RA 11765 Sec. 6(d)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-006.md)
+> (d) Enforcement. - Financial regulators shall have the authority to impose enforcement actions on
+> their respective supervised financial service providers for noncompliance with this Act and other
+> existing laws pertinent to the jurisdiction and authority of the respective financial regulators.
+> Such enforcement actions may include the following:
+
+> Quote — [RA 11765 Sec. 6(d)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-006.md)
+> (1) Restriction on the ability of the supervised financial service provider to continue to collect
+> excessive or unreasonable interests, fees or charges, including all other interests, fees and
+> charges covered under Republic Act No. 10870, otherwise known as the "Philippine Credit Card
+> Industry Regulation Law";
+
+> Quote — [RA 11765 Sec. 6(d)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-006.md)
+> (2) Disqualification and/or suspension of directors, trustees, officers, or employees of the
+> supervised financial service provider responsible for violations of the provisions of this Act,
+> its implementing rules and regulations (IRR), or orders of the financial regulators;
+
+> Quote — [RA 11765 Sec. 6(d)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-006.md)
+> (3) Imposition of fines, suspension, or penalties for any noncompliance with or breach of this
+> Act, its IRR, or the orders of the financial regulators;
+
+> Quote — [RA 11765 Sec. 6(d)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-006.md)
+> (4) Issuance of a cease and desist order to the financial service provider without the necessity
+> of a prior hearing if in the financial regulator's judgment, the act or practice, unless
+> restrained, amounts to fraud or a violation of the provisions of this Act and its IRR, or may
+> unjustly cause grave or irreparable injury or prejudice to financial consumers. The financial
+> service provider shall be afforded an opportunity to defend its act or practice in a summary
+> hearing before the financial regulator or its designated body, upon request made by the financial
+> service provider within five (5) calendar days from its receipt of the order. If no such hearing
+> is requested within the said period, the order shall be final. If a hearing is requested by the
+> financial service provider, the proceedings shall be conducted summarily without adhering to the
+> technical rules of evidence, and all issues shall be determined primarily on the basis of records,
+> after which the financial regulator may either reconsider or finalize and execute its order;
+
+> Quote — [RA 11765 Sec. 6(d)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-006.md)
+> (5) Suspension of operation of any supervised financial service provider in relation toa
+> particular financial product or service when in the financial regulator's judgment, based on
+> findings, the financial service provider is operating in violation of the provisions of this Act,
+> and its IRR; and
+
+> Quote — [RA 11765 Sec. 6(d)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-006.md)
+> (6) In any proceedings in which the financial regulators may impose a penalty for noncompliance
+> with or breach of this Act and other existing laws under their jurisdiction, the financial
+> regulators, in addition to the imposed fine, may enter an order requiring accounting and
+> disgorgement of profits obtained, or losses avoided, as a result of a violation of this Act and
+> other existing laws, including reasonable interest. The financial regulators are authorized to
+> adopt rules, regulations, and orders concerning the creation and operation of a disgorgement fund,
+> payment to financial consumers, rate of interest, period of accrual, and such other matters as
+> deemed appropriate to implement this provision.
+
+> Quote — [RA 11765 Sec. 6(f)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-006.md)
+> (f) Adjudication. - Financial regulators shall have the authority to adjudicate all actions as
+> provided under existing laws.
+
+> Quote — [RA 11765 Sec. 6(f)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-006.md)
+> The BSP and SEC shall have the authority to adjudicate actions arising from or in connection with
+> financial transactions that are purely civil in nature, and the claim or relief prayed for by the
+> financial consumer id solely for payment or reimbursement of sum of money not exceeding the amount
+> of Ten million pesos (P10,000,000.00). The decision of the financial regulators in the
+> adjudication shall be final and executory, and may not be restrained or set aside by the court
+> except on petition for certiorari on the ground of grave abuse of discretion, or lack or excess of
+> jurisdiction of the financial regulators. The petition for certiorari may only be filed within ten
+> (10) days from receipt by the aggrieved party of the decision: Provided, That in the case of BSP
+> and SEC, the aggrieved party may file the petition with the Court of Appeals. The adjudicatory
+> power shall be exercised by the Head of the concerned financial regulator or a duly authorized
+> officer or body: Provided, That in the case of BSP and SEC, the decision of the authorized officer
+> or body is not appealable to the Monetary Board or to the Commission en banc, respectively.
+
+> Quote — [RA 11765 Sec. 6(f)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-006.md)
+> The BSP and SEC may order the payment or reimbursement of money which is subject to the action
+> filed before them. In the exercise of their adjudicatory powers, they shall have the power to
+> issue subpoena duces tecum and summon witnesses to appear in their proceedings and when
+> appropriate, order the examination, search and seizure of all documents, and books of accounts of
+> any entity or person under investigation as may be necessary for the proper disposition of the
+> cases before them. Further, the BSP and SEC shall have the authority to punish for contempt, both
+> directly and indirectly, in accordance with the pertinent provisions of and penalties prescribed
+> by the Rules of Court.
 
 ### Penalties, administrative sanctions and independent civil actions under the Financial Products and Services Consumer Protection Act, and responsibility for representatives and third-party service providers
 
 - **Summary:** Willfully violating the Act or regulators' issuances brings imprisonment, fine or both, reaching responsible directors and staff; regulators may sue for consumers; any violation also brings administrative sanctions on providers, their directors, staff and agents; providers answer for them, and solidarily for accredited third-party service providers, in marketing and transacting.
 - **Obligation:** A person who willfully violates the Act, or the rules, regulations, orders or instructions that the financial regulators issue to implement it, is punished by imprisonment, a fine, or both, at the discretion of the court, and where a corporation or juridical entity commits the violation the directors, officers, employees or other officers directly responsible are held liable; without prejudice to the enforcement actions in Sec. 6(d) and the criminal sanctions in Sec. 15, the administrative sanctions in the charters of the financial regulators apply to a financial service provider and its directors, trustees, officers, employees or agents for violating the Act or related rules, regulations, orders or instructions, a further fine tied to profit gained or loss avoided may also be imposed, and the provider's authority to operate in relation to a particular product or service may be suspended or cancelled; a regulator, consistent with public interest and protection of financial consumers, may institute an independent civil action on behalf of aggrieved financial consumers for violations of the Act and its implementing rules, and a civil penalty it obtains or settles is added, on its motion, to a disgorgement fund or other fund for the benefit of the aggrieved financial consumers; and a financial service provider is responsible for the acts or omissions of its directors, trustees, officers, employees or agents in marketing and transacting with financial consumers, and is solidarily liable with accredited third-party service providers for their acts or omissions in marketing and transacting, which may include, but are not limited to, debt collection.
-- **Applies when:** `moves-money`: the product is, or is run by, a financial service provider ([RA 11765 Sec. 3(e)](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036)), or uses third-party agents or service providers to market or transact.
-- **Cite:** [RA 11765 Sec. 15](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036), [RA 11765 Sec. 16 (financial service providers)](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036), [RA 11765 Sec. 13](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036), [RA 11765 Sec. 17](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036)
+- **Applies when:** `moves-money`: the product is, or is run by, a financial service provider ([RA 11765 Sec. 3(e)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-003.md)), or uses third-party agents or service providers to market or transact.
+- **Cite:** [RA 11765 Sec. 15](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-015.md), [RA 11765 Sec. 16 (financial service providers)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-016.md), [RA 11765 Sec. 13](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-013.md), [RA 11765 Sec. 17](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-017.md)
 - **Agency:** BSP, SEC, IC or CDA, according to which has jurisdiction over the provider (see the regulators obligation above); the courts for the penalty of imprisonment or fine
-- **Changes:** none known (checked 2026-12-01). Each regulator's implementing rules are listed in the regulators obligation above; read the current rules there.
+- **Changes:** none known (checked 2026-12-07). Each regulator's implementing rules are listed in the regulators obligation above; read the current rules there.
 - **See a lawyer when:** when a regulator alleges a violation of the Act or of its rules, orders or instructions; before you hire or accredit a third party to market, transact or collect debts for you; when a financial consumer claims against you for what a director, officer, employee, agent or third-party service provider did; when a regulator sues on a consumer's behalf.
-- **Read:** [RA 11765](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036) · [LawPhil page](https://lawphil.net/statutes/repacts/ra2022/ra_11765_2022.html) · investment fraud, its administrative sanctions and the prescription of actions: [RA 11765 Sec. 11](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036), [RA 11765 Sec. 16](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036), [RA 11765 Sec. 14](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036)
+- **Read:** [RA 11765](https://github.com/lexifina/philippines-law/tree/main/ra/2022/11765) · [E-Library page](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/95036) · [LawPhil page](https://lawphil.net/statutes/repacts/ra2022/ra_11765_2022.html) · investment fraud, its administrative sanctions and the prescription of actions: [RA 11765 Sec. 11](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-011.md), [RA 11765 Sec. 16](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-016.md), [RA 11765 Sec. 14](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-014.md)
+
+> Quote — [RA 11765 Sec. 15](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-015.md)
+> SEC. 15. Penalties. - Any persons who willfully violates this Act or the rules, regulations,
+> orders, or instructions issued by the financial regulators to implement this Act, shall be
+> punished by imprisonment of not less than one (1) year, but not more than five (5) years, or by a
+> fine of not less than Fifty thousand pesos (P50,000.00) but not more than Two million pesos
+> (P2,000,000.00), or both, at the discretion of the court: Provided, That if the violation is
+> committed by a corporation or a juridical entity, the directors, officers, employees, or other
+> officers who are directly responsible for such violation shall be held liable thereto.
+
+> Quote — [RA 11765 Sec. 16 (financial service providers)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-016.md)
+> SEC. 16. Administrative Sanctions. - Without prejudice to the enforcement actions prescribed under
+> Section 6(d) of this Act and the criminal sanctions provided under Section 15 of this Act, the
+> administrative sanctions of the respective charters of the financial regulators shall be made
+> applicable to a financial service provider, its directors, trustees, officers, employees or agents
+> for violation of this Act or any related rules, regulations, orders or instructions of financial
+> regulators
+
+> Quote — [RA 11765 Sec. 16 (financial service providers)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-016.md)
+> Provided, further, That in case profit is gained or loss is avoided as a result of the violation
+> of this Act or investment fraud, a fine not more than three (3) times the profit gained or loss
+> avoided may also be imposed by the financial regulator
+
+> Quote — [RA 11765 Sec. 16 (financial service providers)](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-016.md)
+> Provided, finally, That in addition to the administrative sanctions that may be imposed, the
+> authority of the financial service provider to operate in relation t a particular financial
+> product or service may be suspended or cancelled by the financial regulator.
+
+> Quote — [RA 11765 Sec. 13](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-013.md)
+> SEC. 13. Liability of a Financial Service Provider on the Acts or Omission of its Authorized
+> Representatives. - The financial service provider shall be responsible for the acts or omissions
+> of its directors, trustees, officers, employees, or agents in marketing and transacting with
+> financial consumers for its financial products or services. The financial service provider shall
+> be solidarily liable with accredited third-party service providers for their acts or omissions in
+> marketing and transacting, which may include, but not limited to, debt collection, with financial
+> consumers for its financial products and services.
+
+> Quote — [RA 11765 Sec. 17](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-017.md)
+> SEC. 17. Independent Civil Action. - A financial regulator, consistent with public interest and
+> protection of financial consumers, is authorized to institute an independent civil action ob
+> behalf of aggrieved financial consumers for violations of this Act and its IRR.
+
+> Quote — [RA 11765 Sec. 17](https://github.com/lexifina/philippines-law/blob/main/ra/2022/11765/sec-017.md)
+> If any of theses proceedings, the financial regulators obtain a civil penalty against any person
+> or entity, or such person or entity agrees to settle such civil penalty, the amount of such civil
+> penalty shall on the motion of the financial regulators, be added to and become part of a
+> disgorgement fund or other fund established for the benefit of the aggrieved financial consumer.
 
 ### Duties of payment system providers under the Anti-OSAEC and Anti-CSAEM Act: any person with direct knowledge reports OSAEC and CSAEM financial activity within 24 hours and 5 days; financial documents on a court order; identification at money transfer and remittance centers
 
