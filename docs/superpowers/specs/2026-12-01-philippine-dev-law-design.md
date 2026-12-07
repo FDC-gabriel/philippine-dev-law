@@ -1,5 +1,7 @@
 # philippine-dev-law — design
 
+Amended 2026-12-02 by 2026-12-02-checklist-summaries-design.md.
+
 Date: 2026-12-01 · Status: draft for approval · Owner: FDC-gabriel
 
 ## 1. Intent
@@ -118,16 +120,22 @@ philippine-dev-law/
    **Always-asked traits.** If the description or manifests do not settle them, ask before routing: Does it earn money in any way? Does it collect any data about users, including analytics or crash reports? Could users be under 18? "Ships third-party code, fonts, assets" is assumed yes for any software with dependencies, so ip-licences loads for virtually every app.
 
    **When a trait is uncertain, include its area.** Over-including costs the developer a few lines they can skip, because each obligation's "Applies when" says when it does not apply. Under-including hides an area that may legally apply, and with no lawyer review nothing else would catch it.
-3. **Answer.** For each loaded area, output the obligations that apply to the confirmed traits, in this shape:
+3. **Answer.** One reply holds a compact checklist: the disclaimer line, a stale-file warning if any, the traits used, one section per loaded area, hand-offs, then the `Not checked:` line, always last. Each section opens with the file's intro paragraph, word for word, then lists the obligations whose "Applies when" names a confirmed or uncertain trait, numbered across the whole answer:
 
    ```
    Information, not legal advice. Law text from lexifina is as first enacted; known amendments are noted.
 
-   ## Personal data
-   - [ ] <obligation in plain English> — applies because: <trait>
-         Cite: RA 10173 Sec. 16 · Agency: NPC · Changes: none known (checked 2026-12-01)
-         See a lawyer when: <trigger>
+   ## Personal data — loaded for: personal-info, location
+   <the file's intro paragraph, word for word>
+
+   - [ ] 1. **<obligation title: the file's ### heading>**
+         <Summary, word for word>
+         Cite: RA 10173 Sec. 16 · Agency: NPC · applies because: personal-info
+   …
+   Say "expand <n>" or "expand <area name>" for the full text and when to see a lawyer.
    ```
+
+   The skill builds each section by searching the file for the `###` titles and the Summary, Applies when, Cite and Agency lines, not by reading it whole. **Expand:** "expand <n>" or "expand <area name>" shows the item's Obligation, Applies when (in full), Cite, Agency, Changes and See a lawyer when, word for word, one area per reply; the Read links and quotes stay on request. Every reply, expand and quote-only replies included, starts with the disclaimer line and ends with `Not checked:`, which in an expand reply also names the loaded areas not yet expanded.
 4. **Quote on request.** When the developer asks for the wording, call lexifina: the MCP tool `read_law` if the developer has the lexifina MCP added, otherwise `curl` the keyless REST equivalent (`/v1/find_provision`, `/v1/read_law`). Show the text verbatim with its lexifina path, the "as first enacted" caveat lexifina returns, and the amendments note from the reference file. Batch several provisions into one `read_law` call (`paths`). For allowlisted citations, give the link instead of a quote.
 5. **Hand-offs.** For a privacy gap review, Privacy Impact Assessment or privacy notice draft, point to `reiinnprojects/pribado`. For tax rates, filing and computation, point to the `openaccountants` Philippine skills (`philippines-vat`, `ph-income-tax`). Suggest; never require them.
 
@@ -155,6 +163,7 @@ sources:                 # every law this file cites
 
 Body: one section per obligation, each with these fields, in a fixed machine-readable citation form the check can parse (exact syntax is the builder's call, but one form only):
 
+- **Summary** (first): one sentence the compact answer shows in place of the Obligation line. The check enforces: not empty, at most 50 words, no figure, no link (and no bare act key, as anywhere). Review enforces: one sentence; never broader than the Obligation line (it may leave detail out, but never widens a permission or narrows a duty); a permission or exception says it is conditional; the same actor as the Obligation line; a penalty keeps the line's cumulative or saving clause in words; plain English, with no "compliant", "legal" or "safe". A hyphenated compound counts as one word when it is ordinary English or the statute's own term; a join made only to fit the cap is a review finding.
 - **Obligation:** one plain-English sentence restating what the cited text requires. No interpretation beyond it. For an amended provision, restate the **latest text that can be cited from lexifina**: where an amending act in lexifina restates the section ("is hereby amended to read as follows"), cite that amending act's section, not the original. Where the latest change is in a link-only source (e.g. RA 10963), state only what the last lexifina-citable text requires, and add "amended by <act>; read the current text at <link>". Never merge amendments by inference.
 - **Figures rule:** a peso amount, percentage, rate, threshold, or number of days appears in an Obligation only inside a tagged quote from lexifina that contains it. Figures from link-only sources are never stated; the link stands in for them.
 - **Applies when:** which traits trigger it.
@@ -184,13 +193,13 @@ Which provisions inside each law become obligations is left to the builder, with
 
 A script plus a GitHub Actions workflow. It fails the build when:
 
-1. a citation in `references/*.md` does not resolve to a lexifina provision file **and** is not in `citations/allowlist.md`;
+1. a citation in `references/*.md` does not resolve to a lexifina provision file **and** is not in `citations/allowlist.md`; a link in a Cite field that points at a whole act's folder, not a provision file, also fails;
 2. a tagged quote does not appear verbatim (whitespace-normalised) in the cited provision's lexifina text;
 3. an allowlist entry has no URL;
 4. a reference file lacks `area`, `last-checked`, `reviewed-by` or `sources`, or cites a law missing from its `sources`;
-5. an Obligation line contains a figure (peso amount, percentage, rate, threshold, day count) that does not appear in a tagged quote attached to that obligation (the §6.3 figures rule).
+5. an Obligation line contains a figure (peso amount, percentage, including one written "per cent", rate, threshold, day count, or a count such as "n or more", "n or less", "n or fewer" or "n times") that does not appear in a tagged quote attached to that obligation (the §6.3 figures rule).
 
-It also reports (warning, not failure) an allowlisted citation that lexifina now resolves, so it can come off the allowlist once the upstream issue is fixed.
+It also reports (warning, not failure) an allowlisted citation that lexifina now resolves, so it can come off the allowlist once the upstream issue is fixed. The checker numbers that warning rule 7, and adds rule 6 (an act named outside a citation link), rule 8 (each obligation has its eight fields, each once, in shape) and rule 9 (the §6.3 Summary: not empty, at most 50 words, no figure by rule 5's pattern, no link).
 
 Resolution must use lexifina's git repository (raw files or a shallow/sparse clone, e.g. `data/paths.json` to find an act's folder), **not** the keyless API: 100 calls a day per IP would not cover the check. Standard library only; no new dependencies. Runs on every pull request and weekly on a schedule (lexifina updates catch-up).
 
