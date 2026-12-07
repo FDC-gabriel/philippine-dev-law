@@ -109,6 +109,8 @@ The developer asks `expand <n>` for one item or `expand <area name>` for every i
 
 Quote only when the developer asks for a provision's wording. Quotes come from lexifina, never from memory and never from the `> Quote` blocks in the reference files. A reply that only quotes still starts with the disclaimer line from section 4 and still ends with a `Not checked:` line.
 
+National Internal Revenue Code (NIRC) provisions are never fetched. A Cite link to `ra/1997/8424/sec-018.md`, labelled like `RA 8424 Sec. 18 (NIRC Sec. 233 as enacted)`, is lexifina's one file for the Code from Sec. 18 onward. The free lexifina service returns that file in pages and these sections are far in, so do not fetch it, not even to look for the section. Give the E-Library link and say quoting is unavailable for that provision. The link is the E-Library link in the obligation's Read field, or `https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/3896`. Say why in plain words: the free lexifina service returns this file in pages and the section is far in. Name that provision in the `Not checked:` line. The steps below are for every other provision.
+
 1. Take the lexifina link in the obligation's Cite field. Its tool path is `philippines/national/acts/` plus the repo path after `https://github.com/lexifina/philippines-law/blob/main/`. Example: `https://github.com/lexifina/philippines-law/blob/main/ra/2012/10173/sec-16.md` gives `philippines/national/acts/ra/2012/10173/sec-16.md`.
 2. One provision: a single `GET`.
 
@@ -126,8 +128,6 @@ Quote only when the developer asks for a provision's wording. Quotes come from l
 
 4. If the developer has the lexifina MCP (`https://global-law.lexifina.com/mcp`), call its `read_law` tool with the same path or paths instead of `curl`.
 5. Show the provision text word for word with its lexifina path, then every caveat lexifina returns, verbatim (the `caveats` strings, also in the response's `text` as `Note:` lines). Then give the obligation's Changes text from the reference file, so the developer sees what amended the provision after the text lexifina holds.
-
-National Internal Revenue Code (NIRC) sections are one file. lexifina holds Secs. 18 onward of RA 8424 in a single file, about 499 KB, so every Cite label like `RA 8424 Sec. 18 (NIRC Sec. 233 as enacted)` links that file. Fetch it as in steps 1 to 4, but do not print the whole response: save it to a file and extract only the passage for the section number named in the parentheses (233 here). Its heading is a line that starts `SEC. 233.`, possibly after a quotation mark, as in `"SEC. 233.`. The passage runs from that heading line to the line before the next line that starts `SEC.` (again possibly after a quotation mark). If there is no such heading, or the next heading is not `SEC. 234.` (the number plus one), the passage cannot be isolated: the file has no heading for some sections, and a passage that ran on into one would show another section's text under this section's number. Show an isolated passage word for word with the lexifina path and every caveat, as in step 5. If the passage cannot be isolated, give the E-Library link and say quoting is unavailable for that provision. The Read field holds the E-Library link.
 
 Keyless access allows 10 calls a minute and 100 a day per IP address, one at a time. Batch provisions into as few calls as the twenty-path limit allows; never call in parallel.
 
