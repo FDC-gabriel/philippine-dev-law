@@ -6,7 +6,7 @@ An Agent Skill for developers. Tell it what your app does and it shows which Phi
 
 An Agent Skill is a folder of instructions and reference files that a coding agent reads. This one takes a description of your product, or a look at your repo's manifest files, and works out what the product does: accounts, location, photos, user posts, payments, income, third-party code. It then loads the reference files for the areas that matter and shows a checklist that fits in one reply. Each item gives the obligation's title, a one-sentence summary, the provisions it cites and the agency that enforces it. Ask to expand an item and the skill shows its full text from the reference file: what the law requires, when it applies, which amendments are known, and when to see a lawyer.
 
-Ask for the exact wording of any provision lexifina holds and the skill fetches it from [lexifina](https://github.com/lexifina/philippines-law), a public record of Philippine law, and shows it word for word.
+Ask for the exact wording of any provision lexifina holds and the skill fetches it from [lexifina](https://github.com/lexifina/philippines-law), a public record of Philippine law, and shows it word for word. The exception is the National Internal Revenue Code (NIRC): for its sections the skill gives the Supreme Court E-Library link and says quoting is unavailable.
 
 It covers six areas of Philippine national law, and within each area selected provisions only:
 
@@ -94,7 +94,7 @@ One obligation looks like this in its reference file. It is copied as stored fro
 - **Read:** [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10173) · [Guidelines on Consent (NPC Circular 2023-04)](https://privacy.gov.ph/wp-content/uploads/2023/11/NPC-Circular-No.-2023-04_Guidelines-on-Consent_07Nov2023.pdf) · [Guidelines on Legitimate Interest (NPC Circular 2023-07)](https://privacy.gov.ph/wp-content/uploads/2024/01/NPC-Circular-No.-2023-07_Guidelines-on-Legitimate-Interest_13-December-2023.pdf) · [LawPhil page](https://lawphil.net/statutes/repacts/ra2012/ra_10173_2012.html)
 ```
 
-In a checklist the skill shows this item as a numbered checkbox: the `###` title, the Summary, and one line with the Cite links, the agency and the traits that made it apply. Say "expand" and the item's number to see its Obligation, Applies when, Changes and See a lawyer when fields as well, word for word. Neither view shows the Read links or the `> Quote` blocks: ask for the links, or for a provision's wording, which the skill fetches from lexifina.
+In a checklist the skill shows this item as a numbered checkbox: the `###` title, the Summary, and one line with the Cite links, the agency and the traits that made it apply. Say "expand" and the item's number to see its Obligation, Applies when, Changes and See a lawyer when fields as well, word for word. Neither view shows the Read links or the `> Quote` blocks: ask for the links, or for this provision's wording, which the skill fetches from lexifina.
 
 ## How it works
 
