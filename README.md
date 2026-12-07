@@ -122,7 +122,7 @@ In a checklist the skill shows this item as a numbered checkbox: the `###` title
 - **National law only, six areas only.** City and provincial ordinances are not covered; local business permits and local taxes come from them. Other national law, such as employment, accessibility and telecom law, is not covered either.
 - **English only.**
 - **lexifina's keyless limits.** Quoting uses lexifina without a key: 10 calls a minute and 100 a day for each IP (Internet Protocol) address. The skill batches provisions, up to twenty to a call, to stay inside them. When a limit or an outage stops it, it stops calling, gives the Supreme Court E-Library and LawPhil links, and says quoting is unavailable.
-- **Files age.** `ip-licences.md` was last checked on 2026-12-07; the other five reference files on 2026-12-01. After 12 months the skill warns that their Changes notes may be out of date.
+- **Files age.** All six reference files were last checked on 2026-12-07. After 12 months the skill warns that their Changes notes may be out of date.
 
 ## Credits
 
