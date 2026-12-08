@@ -463,11 +463,16 @@ def _in_code_form(in_code: str) -> str | None:
 
 
 def _host(url: str) -> str:
-    """The host a browser would contact, lower-cased; "" when the URL has none."""
+    """The host a browser would contact, lower-cased; "" when the URL has none or the
+    host is not plain letters, digits, dots and hyphens."""
     try:
-        return urlparse(url).hostname or ""
+        host = urlparse(url).hostname or ""
     except ValueError:  # urlparse raises on an unclosed `[`, which LINK lets through
         return ""
+    # Why this way: urlparse keeps characters a browser reads as a separator (`\` is a
+    # `/` in http and https URLs, `%2F` decodes to one), so "evil.org\.gov.ph" would
+    # end in .gov.ph while the reader lands on evil.org; only plain [a-z0-9.-] counts.
+    return host if re.fullmatch(r"[a-z0-9.-]+", host) else ""
 
 
 def _lexifina_keys(lexifina: Path) -> set[str]:
