@@ -153,8 +153,11 @@ def run_headless(prompt: str, tools: str, timeout: int, skills: list[Path],
         for skill in skills:
             (skills_dir / skill.name).symlink_to(skill)
         try:
+            # Why this way: Claude writes UTF-8, but text=True alone decodes with the locale
+            # (cp1252 on Windows): "’" turns into mojibake and a byte such as 0x9D raises
+            # UnicodeDecodeError, which would lose the paid reply.
             run = subprocess.run(claude_cmd(prompt, tools), cwd=tmp, capture_output=True,
-                                 text=True, timeout=timeout)
+                                 text=True, encoding="utf-8", timeout=timeout)
             return run.stdout, (run.stderr.strip() if run.returncode else "")
         except subprocess.TimeoutExpired:
             return "", f"timed out after {timeout}s"
