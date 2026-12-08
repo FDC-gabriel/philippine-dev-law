@@ -1,7 +1,9 @@
 import re
 import sys
+import types
 import unittest
 from pathlib import Path
+from unittest import mock
 
 # Why this way: `python3 -m unittest tests.test_skill` does not put tests/ on the path,
 # so the runner is added by hand; `discover -s tests` finds it either way.
@@ -286,6 +288,20 @@ class SuggestionScenarioTests(unittest.TestCase):
                     for part in kind.split("+"):
                         self.assertIn(part.strip(), run_scenarios.RESULT_KINDS,
                                       f"{name}: unknown kind {kind!r} for {title!r}")
+
+    def test_headless_output_decoded_as_utf8(self):
+        # Without encoding=, text=True decodes with the locale (cp1252 on the owner's
+        # machine): a curly apostrophe arrives as mojibake and a byte such as 0x9D raises
+        # UnicodeDecodeError, which would lose a paid reply. No Claude run, no symlinks.
+        seen = {}
+
+        def fake_run(cmd, **kwargs):
+            seen.update(kwargs)
+            return types.SimpleNamespace(stdout="", stderr="", returncode=0)
+
+        with mock.patch.object(run_scenarios.subprocess, "run", fake_run):
+            run_scenarios.run_headless("prompt", "Skill,Read", 5, [])
+        self.assertEqual(seen.get("encoding"), "utf-8")
 
     def test_routing_parser_ignores_suggestion_scenarios(self):
         text = run_scenarios.SCENARIOS.read_text(encoding="utf-8")
