@@ -17,7 +17,14 @@ It covers six areas of Philippine national law, and within each area selected pr
 | `business-tax` | Registration, invoicing and record-keeping duties only, under the Barangay Micro Business Enterprises Act (RA 9178), Revised Corporation Code (RA 11232), Ease of Paying Taxes Act (RA 11976), RA 12023 on value-added tax on digital services, and the Tax Code as first enacted (RA 8424). No tax rates, thresholds or computation. |
 | `ip-licences` | Intellectual Property Code (RA 8293): copyright, trademarks, and keeping the licence and attribution notices of the code, fonts and assets you ship |
 
-The files are in [`skills/philippine-dev-law/references/`](skills/philippine-dev-law/references/).
+The files are in [`skills/ph-dev-law/references/`](skills/ph-dev-law/references/).
+
+## Commands
+
+- `/ph-dev-law` reads your description of the app, or your manifest files, and gives the checklist of obligations. It never reads your source code.
+- `/compliance-suggest` is the step after it. It reads your code on your machine, one area of the checklist at a time, and for each item suggests a change to your code, gives the official steps for a duty carried out outside code, or says "Can't check" for a rule or a penalty. It never edits, creates or deletes a file.
+
+Your code, file contents and product description never go to the law database or to any other service the skill calls. The model provider behind your agent does see what your agent reads, as with any coding agent.
 
 ## Who it is for
 
@@ -29,7 +36,11 @@ Solo developers and small teams building an app, game, website or API for users 
 npx skills add Leir-bg/philippine-dev-law
 ```
 
-Or copy it by hand: copy the folder `skills/philippine-dev-law/` into your project's `.claude/skills/` (this project only) or into `~/.claude/skills/` (all your projects).
+Choose both skills if it asks which to install: `compliance-suggest` reads its law files from `ph-dev-law` beside it.
+
+Or copy them by hand: copy the folders `skills/ph-dev-law/` and `skills/compliance-suggest/` into your project's `.claude/skills/` (this project only) or into `~/.claude/skills/` (all your projects). Keep the two folders side by side, because `compliance-suggest` reads the law files in `../ph-dev-law/references/`.
+
+If you installed the skill before it was renamed, remove the old `philippine-dev-law` folder from your skills folder.
 
 Then ask your agent, for example: "Which Philippine laws apply to my app? Here is what it does: ..." or point it at your repo.
 
@@ -42,10 +53,10 @@ Terms in the example: Republic Act (RA), software development kit (SDK), Nationa
 The prompt the run sent:
 
 ```text
-Use the philippine-dev-law skill. The product: Free hazard-report map app: accounts, location, photos of incidents, user posts and comments, push alerts, a map SDK and open-source libraries, no ads or other income. Open to the general public, including users under 18. Treat every trait in this description as confirmed by the developer and do not ask questions. Do not write the checklist. End your reply with exactly one line: AREAS: followed by the reference file names you would load, without .md, comma-separated.
+Use the ph-dev-law skill. The product: Free hazard-report map app: accounts, location, photos of incidents, user posts and comments, push alerts, a map SDK and open-source libraries, no ads or other income. Open to the general public, including users under 18. Treat every trait in this description as confirmed by the developer and do not ask questions. Do not write the checklist. End your reply with exactly one line: AREAS: followed by the reference file names you would load, without .md, comma-separated.
 ```
 
-The reply, copied word for word, except that its first line is updated to the current disclaimer:
+The reply, copied word for word, except that the skill's name in the prompt and the reply's first line are updated to current wording:
 
 ```text
 Information, not legal advice. Law text is as first enacted; known amendments are noted.
@@ -77,7 +88,7 @@ AREAS: personal-data, user-content, ip-licences
 
 The three areas it routed to are the three that scenario 1 expects.
 
-One obligation looks like this in its reference file. It is copied as stored from the first item in [`skills/philippine-dev-law/references/personal-data.md`](skills/philippine-dev-law/references/personal-data.md), the file the reply above routes to for `personal-info`. In that file two `> Quote` blocks follow it; they are left out here.
+One obligation looks like this in its reference file. It is copied as stored from the first item in [`skills/ph-dev-law/references/personal-data.md`](skills/ph-dev-law/references/personal-data.md), the file the reply above routes to for `personal-info`. In that file two `> Quote` blocks follow it; they are left out here.
 
 ```markdown
 ### Meet a lawful-processing condition before processing personal information
@@ -96,7 +107,7 @@ In a checklist the skill shows this item as a numbered checkbox: the `###` title
 
 ## How it works
 
-1. **Intake.** From your description, or from manifest-level files only in your repo (`package.json`, `app.json` or `app.config.*`, `AndroidManifest.xml`, `Info.plist`, `Podfile`, `pubspec.yaml`, `requirements.txt`). It never reads source code. It shows the traits it inferred, each with the file that suggested it, and asks you to confirm or correct them. If the description does not settle them, it asks three questions: does it earn money in any way, does it collect any data about users (analytics and crash reports included), and could users be under 18?
+1. **Intake.** From your description, or from manifest-level files only in your repo (`package.json`, `app.json` or `app.config.*`, `AndroidManifest.xml`, `Info.plist`, `Podfile`, `pubspec.yaml`, `requirements.txt`). `/ph-dev-law` never reads source code. It shows the traits it inferred, each with the file that suggested it, and asks you to confirm or correct them. If the description does not settle them, it asks three questions: does it earn money in any way, does it collect any data about users (analytics and crash reports included), and could users be under 18?
 2. **Routing.** Nine traits map to the six files; one trait can load several files. When a trait is uncertain, the skill includes its area and marks the trait "(uncertain)": no lawyer has reviewed the files, so hiding an area that may apply costs more than a few lines you can skip. `ip-licences` loads for almost every app, because almost every app ships third-party code.
 3. **Checklist.** One reply. The first line is the disclaimer, then a warning for any loaded file whose `last-checked` date is more than 12 months old, then the traits used. Then one section per loaded file: the file's introduction, word for word, and its matching items, numbered across the whole answer. Each item copies the obligation's title, its one-sentence Summary, the citation links and the agency as written, and names the traits that made it apply. The skill builds the checklist by searching each file for those lines, not by reading it whole. The answer ends with a `Not checked:` line that names what it left out.
 4. **Expand, on request.** Say "expand 7" for one item or "expand personal data" for one area. The skill shows each item's Obligation, Applies when, citation links, agency, Changes and See a lawyer when fields, word for word, one area per reply. That reply also opens with the disclaimer, and its `Not checked:` line names the areas not yet expanded.
@@ -120,7 +131,7 @@ In a checklist the skill shows this item as a numbered checkbox: the `###` title
 - **National law only, six areas only.** City and provincial ordinances are not covered; local business permits and local taxes come from them. Other national law, such as employment, accessibility and telecom law, is not covered either.
 - **English only.**
 - **Keyless quoting limits.** Quoting uses the law database without a key: 10 calls a minute and 100 a day for each IP (Internet Protocol) address. The skill batches provisions, up to twenty to a call, to stay inside them. When a limit or an outage stops it, it stops calling, gives the Supreme Court E-Library and LawPhil links, and says quoting is unavailable.
-- **Files age.** All six reference files were last checked on 2026-12-07. After 12 months the skill warns that their Changes notes may be out of date.
+- **Files age.** All six reference files were last checked on 2026-12-08. After 12 months the skill warns that their Changes notes may be out of date.
 
 ## Credits
 
@@ -135,7 +146,7 @@ Third-party attribution for the law text the skill quotes is in [NOTICE](NOTICE)
 To add or fix an obligation:
 
 1. Clone the law database once, so the check can read it offline: `git clone --depth 1 https://github.com/lexifina/philippines-law ~/.cache/lexifina/philippines-law` (or set `LEXIFINA_DIR` to another folder).
-2. Edit a file in `skills/philippine-dev-law/references/`. Each obligation is a `###` heading followed by these bullets in this order: `- **Summary:**`, `- **Obligation:**`, `- **Applies when:**`, `- **Cite:**`, `- **Agency:**`, `- **Changes:**`, `- **See a lawyer when:**`, `- **Read:**`. A quote goes after them: `> Quote — [label](law database file URL)`, then `> ` lines copied word for word from that law database file. Copy an existing obligation and change it.
+2. Edit a file in `skills/ph-dev-law/references/`. Each obligation is a `###` heading followed by these bullets in this order: `- **Summary:**`, `- **Obligation:**`, `- **Applies when:**`, `- **Cite:**`, `- **Agency:**`, `- **Changes:**`, `- **See a lawyer when:**`, `- **In code:**`, `- **Steps:**`, `- **Read:**`. `- **Steps:**` is only for the items step 5 names; every other bullet is required. A quote goes after them: `> Quote — [label](law database file URL)`, then `> ` lines copied word for word from that law database file. Copy an existing obligation and change it.
 3. Follow these rules. The citation check enforces the first three, the unit tests enforce the fourth, and the last three rely on review:
    - Name a law only inside a citation link whose label starts with the law's key, such as `[RA 10173 Sec. 16](...)`. A link to a law database provision file names that section in its label, and the section must match the file in the URL. A link to a whole act's folder, such as `[RA 10173](...)` in a Read field, names no section, and a Cite field may not use one. The check finds a bare RA, PD, EO, BP or CA number in its usual spellings, such as `Republic Act No. 10173` or `R.A. 10173`; it does not catch a bare Act No. number or a law named only by its title, so review must.
    - A figure may appear in the Obligation sentence only if a quote under it contains it: an amount, a percentage (`%` or "per cent"), a number of days, hours, months or years, or a count such as "100 or more" or "5 times".
@@ -144,7 +155,7 @@ To add or fix an obligation:
    - Restate what the provision says, no more.
    - Never copy text from lawphil.net. Its licence is non-commercial (Creative Commons Attribution-NonCommercial), so read it and link it.
    - Never write a sentence that says or implies a product is compliant, legal or safe.
-4. Write the Summary once the Obligation line is final; it goes first, above the Obligation line. It is the one sentence the checklist shows in place of that line, so it must never read broader than that line. Keep the Summary, Applies when, Cite and Agency fields each on one line: the checklist search reads only that line, so the check (rule 8) fails a wrapped one. The check (rule 9) fails a Summary that is empty, longer than 50 words, or holds a digit or a link; a bare act number fails rule 6, as it does anywhere else. The check counts words by spaces, so a hyphenated compound counts as one word. That is fine for ordinary English or the statute's own terms (third-party, e-wallet), but a join made only to fit the limit is a review finding. Review checks the rest:
+4. Write the Summary once the Obligation line is final; it goes first, above the Obligation line. It is the one sentence the checklist shows in place of that line, so it must never read broader than that line. Keep the Summary, Applies when, Cite, Agency and See a lawyer when fields each on one line: the skills' searches read only that line, so the check (rule 8) fails a wrapped one. The check (rule 9) fails a Summary that is empty, longer than 50 words, or holds a digit or a link; a bare act number fails rule 6, as it does anywhere else. The check counts words by spaces, so a hyphenated compound counts as one word. That is fine for ordinary English or the statute's own terms (third-party, e-wallet), but a join made only to fit the limit is a review finding. Review checks the rest:
    - It is one sentence.
    - It holds no number written in words either ("seventy-two hours"); the check catches digits only. Multiplier and frequency words such as "doubled" or "annually" are fine.
    - It is never broader than the Obligation line. It may leave detail out, but it never widens a permission or narrows a duty.
@@ -152,7 +163,15 @@ To add or fix an obligation:
    - It names the same actor as the Obligation line: the controller, the platform, the seller.
    - A penalty keeps the Obligation line's cumulative or saving clause in words, such as "on top of other liability".
    - It is plain English a developer can act on, without "compliant", "legal" or "safe".
-5. Run both checks before you open a pull request (Python 3.9 or later, standard library only):
+5. Write the `In code:` line on every obligation, and the `Steps:` line where it applies. Keep each on one line, as with the Summary: a search reads only the bullet's own line, so the check (rule 8) fails a wrapped one, and an obligation with no `In code:` line. `In code:` takes exactly one of three forms:
+   - A description of the evidence a developer would find in code, such as "a consent step before the first write of personal information".
+   - `none (outside code) — <why>` for a duty carried out with an agency or on paper. It needs a `Steps:` line.
+   - `none (rule) — <why>` for an item that states a penalty, a remedy, a rule or a prohibition. It takes no `Steps:` line.
+
+   The separator is a space, an em dash and a space. `Steps:` is numbered steps on one line, `1. … 2. …`, each with an official link, ending `(checked YYYY-MM-DD)`. An evidence item may also have a `Steps:` line when part of the duty sits outside code. The check enforces three rules. Rule 10 fails an `In code:` that is empty, or that starts with `none` but not with one of the two forms above and a reason. Rule 11 fails a `none (outside code)` item with no `Steps:` line, and a `none (rule)` item with one. Rule 12 fails a `Steps:` line with no link, with a link whose host does not end in `.gov.ph`, or that does not end with a real `(checked YYYY-MM-DD)` date.
+
+   Write the `In code:` line so that `/compliance-suggest` reads it correctly. The skill never reads Applies when, so a condition that narrows who the duty applies to must open the line or the clause as `for …:`, `where …:` or `if …:`. A choice between alternatives is written as lead text ending in a colon, followed by `where` branches, one for each alternative. `Steps:` text is copied word for word into every developer's reply, so write it for the developer, with every fact taken from the linked page.
+6. Run both checks before you open a pull request (Python 3.9 or later, standard library only):
 
    ```bash
    python3 -m unittest discover -s tests
@@ -160,7 +179,7 @@ To add or fix an obligation:
    ```
 
    GitHub Actions runs both on every pull request, and weekly while the repository is active: in a public repository, GitHub disables scheduled workflows when no repository activity has occurred in 60 days, and the weekly run stays off until someone selects Enable workflow on the workflow's page in the Actions tab.
-6. If you change the routing in `SKILL.md`, the five scenarios in `tests/scenarios.md` must still route to exactly the areas listed in their Expected lines. `python3 tests/run_scenarios.py` runs them through headless Claude Code and uses your own Claude account. Do not edit an Expected line to make a run pass.
+7. If you change the routing in `SKILL.md`, the five routing scenarios in `tests/scenarios.md` must still route to exactly the areas listed in their Expected lines. `python3 tests/run_scenarios.py` runs seven scenarios through headless Claude Code, on your own Claude account: the five routing ones and two suggestion scenarios (S1, S2) that run both skills on the sample app in `tests/fixtures/sample-app/` and can take up to 20 minutes each. Rerun them after you change `skills/compliance-suggest/SKILL.md`, or the `In code:` or `Steps:` line of an item an Expected line names. `python3 tests/run_scenarios.py --only suggestion` runs just S1 and S2. On Windows without symlink permission the runner copies the skill folders instead. When you run it from inside Claude Code or the Claude desktop app, add `--clean-env`: it drops every `CLAUDE*` and `ANTHROPIC*` variable, `ANTHROPIC_API_KEY` and `CLAUDE_CONFIG_DIR` included, so the run uses your default CLI login; make sure that login is fresh (run `claude`, then `/login`). Do not edit an Expected line to make a run pass.
 
 **Lawyer review.** If you are a Philippine lawyer, you can review one file. Read it against the provisions it cites, then open a pull request that adds yourself to that file's `reviewed-by` list with your name and the date you reviewed it:
 
