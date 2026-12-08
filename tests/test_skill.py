@@ -20,6 +20,8 @@ REFERENCES = SKILL_DIR / "references"
 # references through ../ph-dev-law/, so the two folders must stay side by side.
 SUGGEST_SKILL = (Path(__file__).resolve().parent.parent
                  / "skills" / "compliance-suggest" / "SKILL.md")
+RUNBOOK_INDEX = (Path(__file__).resolve().parent.parent
+                 / "skills" / "compliance-runbook" / "situations.md")
 
 # Global Constraints: the nine trait IDs every file agrees on.
 TRAITS = {
@@ -444,6 +446,58 @@ class RunnerOptionTests(unittest.TestCase):
         args = run_scenarios.parse_args(["out", "--only", "suggestion", "--clean-env"])
         self.assertEqual((args.reply_dir, args.only, args.clean_env),
                          (Path("out"), "suggestion", True))
+
+
+RUNBOOK_IDS = {"breach", "data-request", "csaem", "police-order", "complaint-refund",
+               "disputed-transaction", "illegal-listing", "infringement-notice"}
+
+
+class RunbookIndexTest(unittest.TestCase):
+    """skills/compliance-runbook/situations.md: the situations and the obligations each lists."""
+
+    def situations(self) -> dict:
+        return run_scenarios.parse_situations(RUNBOOK_INDEX.read_text(encoding="utf-8"))
+
+    def test_runbook_index_has_the_eight_situations(self):
+        # parse_situations raises on a repeated id, so a set equal to the eight also
+        # means none is listed twice.
+        self.assertEqual(set(self.situations()), RUNBOOK_IDS)
+
+    def test_runbook_titles_exist(self):
+        # The staleness check: rename an obligation in a reference file and this fails
+        # until situations.md follows.
+        headings = {}
+        for path in REFERENCES.glob("*.md"):
+            lines = path.read_text(encoding="utf-8").splitlines()
+            headings[path.stem] = {l[4:] for l in lines if l.startswith("### ")}
+        for sid, situation in self.situations().items():
+            for stem, title in situation["entries"]:
+                with self.subTest(situation=sid, stem=stem, title=title):
+                    self.assertIn(stem, headings, f"{sid}: no reference file {stem}.md")
+                    self.assertIn(title, headings[stem],
+                                  f"{sid}: no `### ` heading {title!r} in {stem}.md")
+
+    def test_runbook_entries_unique_per_situation(self):
+        for sid, situation in self.situations().items():
+            with self.subTest(situation=sid):
+                entries = situation["entries"]
+                self.assertEqual(len(entries), len(set(entries)), f"{sid}: an entry repeats")
+
+    def test_runbook_triggers_are_unique(self):
+        # One trigger in two situations would match both and make the page ask which.
+        owner = {}
+        for sid, situation in self.situations().items():
+            for trigger in situation["triggers"]:
+                self.assertNotIn(trigger, owner,
+                                 f"trigger {trigger!r} is in {owner.get(trigger)} and {sid}")
+                owner[trigger] = sid
+
+    def test_every_situation_has_triggers_and_entries(self):
+        for sid, situation in self.situations().items():
+            with self.subTest(situation=sid):
+                self.assertTrue(situation["name"], f"{sid}: no name")
+                self.assertTrue(situation["triggers"], f"{sid}: no Triggers: line")
+                self.assertTrue(situation["entries"], f"{sid}: no entries")
 
 
 if __name__ == "__main__":
