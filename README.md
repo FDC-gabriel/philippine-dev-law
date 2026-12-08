@@ -23,6 +23,7 @@ The files are in [`skills/ph-dev-law/references/`](skills/ph-dev-law/references/
 
 - `/ph-dev-law` reads your description of the app, or your manifest files, and gives the checklist of obligations. It never reads your source code.
 - `/compliance-suggest` is the step after it. It reads your code on your machine, one area of the checklist at a time, and for each item suggests a change to your code, gives the official steps for a duty carried out outside code, or says "Can't check" for a rule or a penalty. It never edits, creates or deletes a file.
+- `/compliance-runbook` is for the day something goes wrong. Give it a situation in your own words, such as "data breach" or "we got a subpoena", and it gives one ordered page of the obligations that apply: for each, who it applies to, the duty and its deadlines, the official steps and when to see a lawyer, copied word for word from the law files. It covers eight situations: a data breach, a user's data request, child sexual abuse or exploitation material, a warrant or subpoena, a buyer complaint or refund, a scam or disputed transaction, an illegal listing or takedown order, and a copyright or trademark notice. It works on its own: you do not need to run `/ph-dev-law` first. It reads only the law files, never your code, and never edits, creates or deletes a file.
 
 Your code, file contents and product description never go to the law database or to any other service the skill calls. The model provider behind your agent does see what your agent reads, as with any coding agent.
 
@@ -36,9 +37,9 @@ Solo developers and small teams building an app, game, website or API for users 
 npx skills add Leir-bg/philippine-dev-law
 ```
 
-Choose both skills if it asks which to install: `compliance-suggest` reads its law files from `ph-dev-law` beside it.
+Choose all three skills if it asks which to install: `compliance-suggest` and `compliance-runbook` read their law files from `ph-dev-law` beside them.
 
-Or copy them by hand: copy the folders `skills/ph-dev-law/` and `skills/compliance-suggest/` into your project's `.claude/skills/` (this project only) or into `~/.claude/skills/` (all your projects). Keep the two folders side by side, because `compliance-suggest` reads the law files in `../ph-dev-law/references/`.
+Or copy them by hand: copy the folders `skills/ph-dev-law/`, `skills/compliance-suggest/` and `skills/compliance-runbook/` into your project's `.claude/skills/` (this project only) or into `~/.claude/skills/` (all your projects). Keep the three folders side by side, because `compliance-suggest` and `compliance-runbook` read the law files in `../ph-dev-law/references/`.
 
 If you installed the skill before it was renamed, remove the old `philippine-dev-law` folder from your skills folder.
 
@@ -146,7 +147,7 @@ Third-party attribution for the law text the skill quotes is in [NOTICE](NOTICE)
 To add or fix an obligation:
 
 1. Clone the law database once, so the check can read it offline: `git clone --depth 1 https://github.com/lexifina/philippines-law ~/.cache/lexifina/philippines-law` (or set `LEXIFINA_DIR` to another folder).
-2. Edit a file in `skills/ph-dev-law/references/`. Each obligation is a `###` heading followed by these bullets in this order: `- **Summary:**`, `- **Obligation:**`, `- **Applies when:**`, `- **Cite:**`, `- **Agency:**`, `- **Changes:**`, `- **See a lawyer when:**`, `- **In code:**`, `- **Steps:**`, `- **Read:**`. `- **Steps:**` is only for the items step 5 names; every other bullet is required. A quote goes after them: `> Quote — [label](law database file URL)`, then `> ` lines copied word for word from that law database file. Copy an existing obligation and change it.
+2. Edit a file in `skills/ph-dev-law/references/`. Each obligation is a `###` heading followed by these bullets in this order: `- **Summary:**`, `- **Obligation:**`, `- **Applies when:**`, `- **Cite:**`, `- **Agency:**`, `- **Changes:**`, `- **See a lawyer when:**`, `- **In code:**`, `- **Steps:**`, `- **Read:**`. `- **Steps:**` is only for the items step 5 names; every other bullet is required. A quote goes after them: `> Quote — [label](law database file URL)`, then `> ` lines copied word for word from that law database file. Copy an existing obligation and change it. If you rename an obligation's `###` heading, rename it in `skills/compliance-runbook/situations.md` too: that file lists obligations by exact heading, and the unit tests fail until it matches.
 3. Follow these rules. The citation check enforces the first three, the unit tests enforce the fourth, and the last three rely on review:
    - Name a law only inside a citation link whose label starts with the law's key, such as `[RA 10173 Sec. 16](...)`. A link to a law database provision file names that section in its label, and the section must match the file in the URL. A link to a whole act's folder, such as `[RA 10173](...)` in a Read field, names no section, and a Cite field may not use one. The check finds a bare RA, PD, EO, BP or CA number in its usual spellings, such as `Republic Act No. 10173` or `R.A. 10173`; it does not catch a bare Act No. number or a law named only by its title, so review must.
    - A figure may appear in the Obligation sentence only if a quote under it contains it: an amount, a percentage (`%` or "per cent"), a number of days, hours, months or years, or a count such as "100 or more" or "5 times".
