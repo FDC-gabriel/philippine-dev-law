@@ -21,7 +21,7 @@ The files are in [`skills/philippine-dev-law/references/`](skills/philippine-dev
 
 ## Who it is for
 
-Solo developers and small teams building an app, game, website or API for users in the Philippines, who want to know which laws to read before they go to a lawyer. It is not a substitute for a lawyer, and it does not check your product. It was tested with Claude Code only.
+Solo developers and small teams building an app, game, website or API for users in the Philippines, who want to know which laws to read before they go to a lawyer. It is not a substitute for a lawyer, and it does not check your product.
 
 ## Install
 
