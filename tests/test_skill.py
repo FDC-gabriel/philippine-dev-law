@@ -231,5 +231,73 @@ class SuggestSkillTest(unittest.TestCase):
                 self.assertIn(sentence, text)
 
 
+class SuggestionScenarioTests(unittest.TestCase):
+    """The sample-app scenarios: their format, their anchors and the reply parser."""
+
+    def scenarios(self):
+        return run_scenarios.parse_suggestion_scenarios(
+            run_scenarios.SCENARIOS.read_text(encoding="utf-8"))
+
+    def test_parse_kinds(self):
+        # Titles hold commas and semicolons, so the split must key on `=` and the kind.
+        reply = (
+            "Information, not legal advice.\n"
+            "KINDS: stale line=Steps\n"
+            "More text.\n"
+            "KINDS: Let data subjects suspend, withdraw, block or remove their data=Suggestion; "
+            "Provide a complaint or reporting mechanism; an aggrieved party must use it "
+            "first=Suggestion+Steps; Penalties under the Act=Can't check; "
+            "Meet a lawful-processing condition=Already in your code\n")
+        self.assertEqual(run_scenarios.parse_kinds(reply), {
+            "Let data subjects suspend, withdraw, block or remove their data": "Suggestion",
+            "Provide a complaint or reporting mechanism; an aggrieved party must use it first":
+                "Suggestion+Steps",
+            "Penalties under the Act": "Can't check",
+            "Meet a lawful-processing condition": "Already in your code",
+        })
+        # A style slip is not a FAIL: backticks, bold, a trailing full stop, a curly apostrophe.
+        self.assertEqual(
+            run_scenarios.parse_kinds("**`KINDS: A, b=Steps; C=Can’t check.`**"),
+            {"A, b": "Steps", "C": "Can't check"})
+        self.assertIsNone(run_scenarios.parse_kinds("No kinds here.\nAREAS: personal-data\n"))
+
+    def test_kinds_compared_as_a_set(self):
+        self.assertTrue(run_scenarios.kinds_match("Suggestion+Steps", "Steps + Suggestion"))
+        self.assertFalse(run_scenarios.kinds_match("Suggestion+Steps", "Suggestion"))
+        self.assertFalse(run_scenarios.kinds_match("Steps", "Can't check"))
+
+    def test_suggestion_scenarios_parse(self):
+        scenarios = self.scenarios()
+        self.assertEqual(len(scenarios), 2)
+        # Area name (the file's `#` title) -> the headings of that file.
+        headings = {}
+        for path in REFERENCES.glob("*.md"):
+            lines = path.read_text(encoding="utf-8").splitlines()
+            area = next(l[2:] for l in lines if l.startswith("# "))
+            headings[area] = {l[4:] for l in lines if l.startswith("### ")}
+        self.assertEqual(len(headings), 6)
+        for name, area, anchors in scenarios:
+            with self.subTest(scenario=name):
+                self.assertIn(area, headings, f"{name}: Area is not one of the six areas")
+                self.assertGreaterEqual(len(anchors), 3)
+                for title, kind in anchors.items():
+                    self.assertIn(title, headings[area],
+                                  f"{name}: no `### ` heading {title!r} in {area}")
+                    for part in kind.split("+"):
+                        self.assertIn(part.strip(), run_scenarios.RESULT_KINDS,
+                                      f"{name}: unknown kind {kind!r} for {title!r}")
+
+    def test_routing_parser_ignores_suggestion_scenarios(self):
+        text = run_scenarios.SCENARIOS.read_text(encoding="utf-8")
+        routing = run_scenarios.parse_scenarios(text)
+        self.assertEqual([name for name, _d, _e in routing], [
+            "Free hazard-report map app", "Online store for local sellers",
+            "Free chat app aimed at teenagers", "Offline single-player game on the Play Store",
+            "Invoicing tool for Philippine freelancers"])
+        for _name, description, expected in routing:
+            self.assertNotIn("Area:", description)
+            self.assertLessEqual(expected, {p.stem for p in REFERENCES.glob("*.md")})
+
+
 if __name__ == "__main__":
     unittest.main()
