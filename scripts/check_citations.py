@@ -15,6 +15,7 @@ from dataclasses import dataclass, field
 from datetime import date
 from decimal import Decimal
 from pathlib import Path
+from urllib.parse import urlparse
 
 ACT_KEY = re.compile(r"\b(?:RA|PD|EO|BP|CA) \d+")
 
@@ -37,16 +38,30 @@ MENTION = re.compile(
     re.IGNORECASE,
 )
 
-# The eight fields every obligation has, once each, written `- **<Name>:**`.
-# Summary comes first: it is the line a checklist reply lifts, and the other seven
-# keep the order they always had.
+# The nine fields every obligation has, once each, written `- **<Name>:**`.
+# Summary comes first: it is the line a checklist reply lifts, and the other eight
+# keep the order they always had. In code sits after See a lawyer when, where the
+# README tells an author to put it.
+# Why this way: In code is required now that all six reference files carry it. It
+# stayed optional until then, because requiring it earlier would have failed every
+# file that did not have it yet.
 FIELD_NAMES = ("Summary", "Obligation", "Applies when", "Cite", "Agency", "Changes",
-               "See a lawyer when", "Read")
+               "See a lawyer when", "In code", "Read")
 # Why this way: the design caps a Summary at 50 words (Ruling 50) so the online
 # store's checklist still fits one reply. 35 was the first cap; in the first two
 # reference files 11 of 29 summaries narrowed a duty, actor or exception to fit it,
 # nearly all at exactly 35 words. Rule 9 enforces the cap.
 SUMMARY_MAX_WORDS = 50
+
+# Why this way: Steps stays optional because only an item with a duty outside code
+# has one; rules 11 and 12 decide where it must and must not appear.
+OPTIONAL_FIELDS = ("Steps",)
+# The two `In code:` values that name no evidence. The separator is a space, an em dash
+# (U+2014) and a space; a value that starts with `none` and with neither fails rule 10.
+IN_CODE_OUTSIDE = "none (outside code) — "
+IN_CODE_RULE = "none (rule) — "
+STEPS_CHECKED = re.compile(r"\(checked ([0-9]{4}-[0-9]{2}-[0-9]{2})\)\s*$")
+OFFICIAL_HOST = ".gov.ph"
 
 QUOTE_SHAPE = ("a quote is `> Quote — [label](url)` then `> text` lines, all from "
                "column 0, with nothing else on the header line")
@@ -207,9 +222,9 @@ def parse_reference(text: str) -> Reference:
                 obligations.append(current)
         elif current and bullet:
             open_field, value = bullet.group(1), bullet.group(2)
-            if open_field not in FIELD_NAMES:
+            if open_field not in FIELD_NAMES + OPTIONAL_FIELDS:
                 shape.append((i + 1, f"unknown field {open_field!r}; the fields are "
-                                     + ", ".join(FIELD_NAMES)))
+                                     + ", ".join(FIELD_NAMES + OPTIONAL_FIELDS)))
             elif open_field in current.fields:
                 shape.append((i + 1, f"field {open_field!r} appears more than once"))
             # Why this way: a repeated field is joined, not overwritten, so every
@@ -241,17 +256,23 @@ def parse_reference(text: str) -> Reference:
             joined = current.fields[open_field] + " " + line.strip()
             current.fields[open_field] = joined.strip()
             current.field_lines[open_field].append(i + 1)
-            # Why this way: SKILL.md builds the checklist by searching for these four
-            # field bullets, and a search returns only the bullet's own line. A wrapped
-            # Summary would reach the agent as a permission with its condition cut off,
-            # and a wrapped Cite as a citation with links missing, though every rule
-            # here passes the joined text. Obligation, Changes, See a lawyer when and
-            # Read are read from the whole ### block on expand, so they may wrap. The
-            # report sits on the continuation line, not on a field_lines count, which
-            # would also fire on a repeated bullet that the duplicate report covers.
-            if open_field in ("Summary", "Applies when", "Cite", "Agency"):
-                shape.append((i + 1, f"keep {open_field} on one line: the checklist "
-                                     "search reads only the bullet's own line"))
+            # Why this way: SKILL.md builds the checklist by searching for the first
+            # four of these field bullets, and /compliance-suggest searches In code,
+            # Steps and See a lawyer when the same way; a search returns only the
+            # bullet's own line. A wrapped Summary would reach the agent as a permission
+            # with its condition cut off, a wrapped Cite as a citation with links
+            # missing, a wrapped In code as a hint without its condition, a wrapped
+            # Steps (which is copied to the developer word for word) as steps without
+            # their checked date, and a wrapped See a lawyer when (also copied word for
+            # word) as a trigger cut short, though every rule here passes the joined
+            # text. Obligation, Changes and Read are read from the whole ### block on
+            # expand, so they may wrap. The report sits on the continuation line, not on
+            # a field_lines count, which would also fire on a repeated bullet that the
+            # duplicate report covers.
+            if open_field in ("Summary", "Applies when", "Cite", "Agency", "In code",
+                              "Steps", "See a lawyer when"):
+                shape.append((i + 1, f"keep {open_field} on one line: a search reads "
+                                     "only the bullet's own line"))
         else:
             open_field = None
             if QUOTE_LINE.match(line):
@@ -442,6 +463,35 @@ def _is_date(value: object) -> bool:
     return True
 
 
+def _in_code_form(in_code: str) -> str | None:
+    """The `none (...) — ` prefix the value starts with and has text after, or None."""
+    for prefix in (IN_CODE_OUTSIDE, IN_CODE_RULE):
+        if in_code.startswith(prefix) and in_code[len(prefix):].strip():
+            return prefix
+    return None
+
+
+def _host(url: str) -> str:
+    """The host a browser would contact, lower-cased; "" when the scheme is not https,
+    the URL has no host, or its authority is not a plain host with an optional port."""
+    try:
+        parsed = urlparse(url)
+    except ValueError:  # urlparse raises on an unclosed `[`, which LINK lets through
+        return ""
+    # Why this way: a Steps link may later be rendered as clickable HTML, and
+    # "javascript://x.gov.ph/" has a .gov.ph authority; every official link is https.
+    if parsed.scheme != "https":
+        return ""
+    # Why this way: urlparse ends the authority only at `/?#` and `.hostname` keeps
+    # what follows the last `@`, but a browser also ends it at `\` in http and https
+    # URLs, so "https://evil.org\x@x.gov.ph/x" is host x.gov.ph here and evil.org
+    # there. The whole authority must be a plain host and an optional port: that
+    # rejects `\` anywhere in it, and userinfo, which an official link has no use for.
+    if not re.fullmatch(r"[a-z0-9.-]+(:[0-9]+)?", parsed.netloc, re.IGNORECASE):
+        return ""
+    return parsed.hostname or ""
+
+
 def _lexifina_keys(lexifina: Path) -> set[str]:
     with (lexifina / "data" / "laws.csv").open(newline="", encoding="utf-8") as f:
         return {row["key"] for row in csv.DictReader(f)}
@@ -607,6 +657,56 @@ def check_reference(
             report(at, 9, f"the Summary of obligation {ob.title!r} holds a link; "
                           "links belong in Cite and Read")
 
+    # Rule 10: an In code field is not empty, and a value that starts with `none` is
+    # one of the two prefixed forms with a reason after it. Why this way: `none` is
+    # matched in any case and as a whole word, so "None (rule) — x" is a misspelt
+    # form and not evidence that would slip past rule 11, while "nonetheless" is evidence.
+    for ob in ref.obligations:
+        in_code = ob.fields.get("In code")
+        if in_code is None:
+            continue
+        at = ob.field_lines["In code"][0]
+        if not in_code:
+            report(at, 10, f"the In code of obligation {ob.title!r} is empty")
+        elif re.match(r"none\b", in_code, re.IGNORECASE) and not _in_code_form(in_code):
+            report(at, 10, f"the In code of obligation {ob.title!r} starts with 'none' "
+                           f"but not with `{IN_CODE_OUTSIDE}<why>` or `{IN_CODE_RULE}<why>`")
+
+    # Rule 11: Steps is on every `none (outside code)` item and on no `none (rule)` item.
+    for ob in ref.obligations:
+        form = _in_code_form(ob.fields.get("In code", ""))
+        if form == IN_CODE_OUTSIDE and "Steps" not in ob.fields:
+            report(ob.field_lines["In code"][0], 11,
+                   f"obligation {ob.title!r} is {IN_CODE_OUTSIDE.strip()} and needs a "
+                   "- **Steps:** field")
+        if form == IN_CODE_RULE and "Steps" in ob.fields:
+            report(ob.field_lines["Steps"][0], 11,
+                   f"obligation {ob.title!r} is {IN_CODE_RULE.strip()} and takes no "
+                   "- **Steps:** field")
+
+    # Rule 12: a Steps field has a link, every link is on an official host, and the
+    # field ends with its check date. Why this way: the host is parsed, not searched
+    # for, because "https://bir.gov.ph.example.com/x" and "https://evil.org/x.gov.ph"
+    # both contain ".gov.ph" and only the host decides where a reader lands. The date
+    # must be a real one, so "(checked 2026-13-45)" fails, as `last-checked` does in
+    # rule 4.
+    for ob in ref.obligations:
+        steps = ob.fields.get("Steps")
+        if steps is None:
+            continue
+        at = ob.field_lines["Steps"][0]
+        links = LINK.findall(steps)
+        if not links:
+            report(at, 12, f"the Steps of obligation {ob.title!r} hold no link")
+        for _, url in links:
+            if not _host(url).endswith(OFFICIAL_HOST):
+                report(at, 12, f"the Steps of obligation {ob.title!r} link to {url}, "
+                               f"whose host does not end in {OFFICIAL_HOST}")
+        checked = STEPS_CHECKED.search(steps)
+        if not (checked and _is_date(checked[1])):
+            report(at, 12, f"the Steps of obligation {ob.title!r} must end with "
+                           "(checked YYYY-MM-DD) and a real date")
+
     # Why this way: line order is the order an editor reads a file, so the CLI
     # can print this list as it is.
     return sorted(problems, key=lambda p: (p.line, p.rule))
@@ -641,7 +741,7 @@ def load_allowlist(text: str) -> dict[str, str]:
 DEFAULT_LEXIFINA = "~/.cache/lexifina/philippines-law"
 CLONE_COMMAND = (f"git clone --depth 1 https://github.com/lexifina/philippines-law "
                  f"{DEFAULT_LEXIFINA}")
-REFERENCES = "skills/philippine-dev-law/references"
+REFERENCES = "skills/ph-dev-law/references"
 
 
 def _head(lexifina: Path) -> str | None:

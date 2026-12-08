@@ -33,3 +33,21 @@ Expected: online-selling, business-tax, ip-licences
 Description: Invoicing tool for Philippine freelancers: accounts, monthly subscription charged through a third-party card processor that holds the money (the developer never does), open-source libraries, no user posts. All users are adult freelancers, 18 or older.
 
 Expected: personal-data, online-selling, business-tax, ip-licences
+
+# Suggestion scenarios
+
+Each scenario runs `/ph-dev-law` and then `/compliance-suggest <area>` on the made-up sample app in `tests/fixtures/sample-app/`, with every trait in its README treated as confirmed. `Area:` is the area passed to the command, written as the `#` title of that area's reference file. Each Expected line is a list of anchor obligations, written `<obligation title>=<kind>` and separated by `; `. A title is the reference file's `###` heading word for word. The kinds are Suggestion, Steps, Can't check and Already in your code; an item that gets two results is written `Suggestion+Steps` and compared as a set. Grading: every anchor's kind must match; items the Expected line does not name are not graded. Like the routing scenarios, these run on request with the owner's Claude account and never in CI, and the Expected lines are never edited to fit a run.
+
+Anchors are items that the sample app and the item's `In code:` line settle: the sample app has a consent step but no data-removal, complaint, report or refund flow, an item whose `In code:` line starts `none (rule)` is Can't check, and one that starts `none (outside code)` is Steps.
+
+## S1. Personal data on the sample app
+
+Area: Personal data
+
+Expected: Meet a lawful-processing condition before processing personal information=Already in your code; Let data subjects suspend, withdraw, block, remove or destroy their data, and take a copy=Suggestion; Register personal data processing systems with the NPC where its registration rules require=Steps; Penalties under the Act=Can't check
+
+## S2. Online selling on the sample app
+
+Area: Online selling
+
+Expected: Provide a complaint or reporting mechanism; an aggrieved party must use it first=Suggestion+Steps; Warranty terms, repair, replacement and refund claims; the e-retailer or online merchant is primarily liable=Suggestion; Consumer products sold domestically: minimum labels; wholesale and retail distributors are bound only when they pack or label, prescribe how, or knowingly refuse to disclose the source=Steps; Do not use deceptive sales acts or practices=Can't check
