@@ -6,8 +6,9 @@ export const PRIVACY_NOTICE_VERSION = "2026-01";
 // Why this way: one constant feeds both the checkbox label and the stored record,
 // so the record always holds the exact words the user saw.
 export const CONSENT_TEXT =
-  "I agree that Palengke Online may collect and use my name, email address and " +
-  "location to run my account and to deliver my orders.";
+  "I agree that Palengke Online may collect and use my name, email address, city, " +
+  "location and e-wallet number to run my account, to show sellers' name, city and " +
+  "location on their listings, and to deliver and pay for my orders.";
 
 export const COMMISSION_RATE = 0.05;
 
