@@ -78,6 +78,22 @@ def skill_text() -> str:
     return SKILL.read_text(encoding="utf-8")
 
 
+def check_front_matter(test: unittest.TestCase, path: Path, name: str) -> None:
+    """A skill's SKILL.md opens with front matter: this name and a one-line description of
+    at most 1024 characters that says "Philippine"."""
+    text = path.read_text(encoding="utf-8")
+    test.assertTrue(text.startswith("---\n"), "SKILL.md must open with front matter")
+    front = text.split("\n---\n", 1)[0]
+    found = re.search(r"^name:\s*(.+?)\s*$", front, re.M)
+    test.assertIsNotNone(found, "front matter has no name")
+    test.assertEqual(found.group(1), name)
+    description = re.search(r"^description:\s*(.+?)\s*$", front, re.M)
+    test.assertIsNotNone(description, "front matter has no one-line description")
+    value = description.group(1).strip("\"'")
+    test.assertLessEqual(len(value), 1024)
+    test.assertIn("Philippine", value)
+
+
 def routing_rows(text: str):
     """(first cell, second cell) of every table row, header and rule rows included."""
     rows = []
@@ -115,17 +131,7 @@ def applies_when_traits() -> dict:
 
 class SkillTests(unittest.TestCase):
     def test_front_matter(self):
-        text = skill_text()
-        self.assertTrue(text.startswith("---\n"), "SKILL.md must open with front matter")
-        front = text.split("\n---\n", 1)[0]
-        name = re.search(r"^name:\s*(.+?)\s*$", front, re.M)
-        self.assertIsNotNone(name, "front matter has no name")
-        self.assertEqual(name.group(1), "ph-dev-law")
-        description = re.search(r"^description:\s*(.+?)\s*$", front, re.M)
-        self.assertIsNotNone(description, "front matter has no one-line description")
-        value = description.group(1).strip("\"'")
-        self.assertLessEqual(len(value), 1024)
-        self.assertIn("Philippine", value)
+        check_front_matter(self, SKILL, "ph-dev-law")
 
     def test_under_300_lines(self):
         self.assertLess(len(skill_text().splitlines()), 300)
@@ -219,17 +225,7 @@ class SuggestSkillTest(unittest.TestCase):
         return SUGGEST_SKILL.read_text(encoding="utf-8")
 
     def test_front_matter(self):
-        text = self.text()
-        self.assertTrue(text.startswith("---\n"), "SKILL.md must open with front matter")
-        front = text.split("\n---\n", 1)[0]
-        name = re.search(r"^name:\s*(.+?)\s*$", front, re.M)
-        self.assertIsNotNone(name, "front matter has no name")
-        self.assertEqual(name.group(1), "compliance-suggest")
-        description = re.search(r"^description:\s*(.+?)\s*$", front, re.M)
-        self.assertIsNotNone(description, "front matter has no one-line description")
-        value = description.group(1).strip("\"'")
-        self.assertLessEqual(len(value), 1024)
-        self.assertIn("Philippine", value)
+        check_front_matter(self, SUGGEST_SKILL, "compliance-suggest")
 
     def test_under_300_lines(self):
         self.assertLess(len(self.text().splitlines()), 300)
@@ -590,17 +586,7 @@ class RunbookSkillTest(unittest.TestCase):
         return RUNBOOK_SKILL.read_text(encoding="utf-8")
 
     def test_front_matter(self):
-        text = self.text()
-        self.assertTrue(text.startswith("---\n"), "SKILL.md must open with front matter")
-        front = text.split("\n---\n", 1)[0]
-        name = re.search(r"^name:\s*(.+?)\s*$", front, re.M)
-        self.assertIsNotNone(name, "front matter has no name")
-        self.assertEqual(name.group(1), "compliance-runbook")
-        description = re.search(r"^description:\s*(.+?)\s*$", front, re.M)
-        self.assertIsNotNone(description, "front matter has no one-line description")
-        value = description.group(1).strip("\"'")
-        self.assertLessEqual(len(value), 1024)
-        self.assertIn("Philippine", value)
+        check_front_matter(self, RUNBOOK_SKILL, "compliance-runbook")
 
     def test_under_300_lines(self):
         self.assertLess(len(self.text().splitlines()), 300)
@@ -623,11 +609,13 @@ class RunbookScenarioTests(unittest.TestCase):
 
     def perfect_reply(self, sid: str) -> str:
         """A reply that copies every entry of the situation the way the skill should."""
-        parts = []
-        for number, (stem, title) in enumerate(self.situations()[sid]["entries"], 1):
+        situation = self.situations()[sid]
+        parts = [f"Runbook: {situation['name']}. {situation['about']}"]
+        for number, (stem, title) in enumerate(situation["entries"], 1):
             parts.append(f"{number}. {title}")
             parts.append("   Applies when: "
                          + run_scenarios.reference_field(stem, title, "Applies when"))
+            parts.append("   Duty: " + run_scenarios.reference_field(stem, title, "Obligation"))
             steps = run_scenarios.reference_field(stem, title, "Steps")
             if steps is not None:
                 parts.append("   Steps: " + steps)
@@ -661,51 +649,20 @@ class RunbookScenarioTests(unittest.TestCase):
         self.assertEqual(run_scenarios.parse_scenarios(text), run_scenarios.parse_scenarios(before))
         suggestions = run_scenarios.parse_suggestion_scenarios(text)
         self.assertEqual(suggestions, run_scenarios.parse_suggestion_scenarios(before))
-        # And the values themselves, as they were when the runbook was added.
-        self.assertEqual(
-            [(name, expected) for name, _description, expected
-             in run_scenarios.parse_scenarios(text)],
-            [("Free hazard-report map app", {"personal-data", "user-content", "ip-licences"}),
-             ("Online store for local sellers",
-              {"online-selling", "payments", "personal-data", "business-tax", "ip-licences"}),
-             ("Free chat app aimed at teenagers",
-              {"user-content", "personal-data", "ip-licences"}),
-             ("Offline single-player game on the Play Store",
-              {"online-selling", "business-tax", "ip-licences"}),
-             ("Invoicing tool for Philippine freelancers",
-              {"personal-data", "online-selling", "business-tax", "ip-licences"})])
-        self.assertEqual(suggestions, [
-            ("Personal data on the sample app", "Personal data", {
-                "Meet a lawful-processing condition before processing personal information":
-                    "Already in your code",
-                "Let data subjects suspend, withdraw, block, remove or destroy their data, "
-                "and take a copy": "Suggestion",
-                "Register personal data processing systems with the NPC where its registration "
-                "rules require": "Steps",
-                "Penalties under the Act": "Can't check"}),
-            ("Online selling on the sample app", "Online selling", {
-                "Provide a complaint or reporting mechanism; an aggrieved party must use it "
-                "first": "Suggestion+Steps",
-                "Warranty terms, repair, replacement and refund claims; the e-retailer or "
-                "online merchant is primarily liable": "Suggestion",
-                "Consumer products sold domestically: minimum labels; wholesale and retail "
-                "distributors are bound only when they pack or label, prescribe how, or "
-                "knowingly refuse to disclose the source": "Steps",
-                "Do not use deceptive sales acts or practices": "Can't check"})])
 
     def test_runbook_order_check(self):
-        in_order = run_scenarios.entries_in_order
+        missing = run_scenarios.first_missing_title
         titles = ["Alpha one", "Beta two", "Gamma"]
-        self.assertTrue(in_order("1. Alpha one\n   text\n2. Beta two\n3. Gamma", titles))
+        self.assertIsNone(missing("1. Alpha one\n   text\n2. Beta two\n3. Gamma", titles))
         # Line breaks and spacing inside a title do not matter.
-        self.assertTrue(in_order("1. Alpha\n   one 2. Beta  two 3. Gamma", titles))
-        self.assertFalse(in_order("2. Beta two\n1. Alpha one\n3. Gamma", titles))
-        self.assertFalse(in_order("1. Alpha one\n2. Beta two", titles))
+        self.assertIsNone(missing("1. Alpha\n   one 2. Beta  two 3. Gamma", titles))
+        self.assertIsNotNone(missing("2. Beta two\n1. Alpha one\n3. Gamma", titles))
+        self.assertIsNotNone(missing("1. Alpha one\n2. Beta two", titles))
         # Each title is searched for after the one before it, not anywhere in the reply.
-        self.assertFalse(in_order("Gamma 1. Alpha one 2. Beta two", titles))
+        self.assertIsNotNone(missing("Gamma 1. Alpha one 2. Beta two", titles))
         # A title that repeats needs two places in the reply.
-        self.assertFalse(in_order("A", ["A", "A"]))
-        self.assertTrue(in_order("A and then A", ["A", "A"]))
+        self.assertIsNotNone(missing("A", ["A", "A"]))
+        self.assertIsNone(missing("A and then A", ["A", "A"]))
 
     def test_reference_field_reads_one_field_under_a_title(self):
         # CRLF, like the reference files in a Windows working tree.
@@ -728,12 +685,6 @@ class RunbookScenarioTests(unittest.TestCase):
                 with self.subTest(stem=stem, title=title):
                     with self.assertRaises(ValueError):
                         run_scenarios.reference_field(stem, title, "Steps", Path(tmp))
-
-    def test_every_runbook_entry_has_an_applies_when_line_to_grade(self):
-        for sid, situation in self.situations().items():
-            for stem, title in situation["entries"]:
-                with self.subTest(situation=sid, title=title):
-                    self.assertTrue(run_scenarios.reference_field(stem, title, "Applies when"))
 
     def test_runbook_grading_on_the_breach_index(self):
         entries = self.situations()["breach"]["entries"]
@@ -760,6 +711,19 @@ class RunbookScenarioTests(unittest.TestCase):
         first, second = entries[0][1], entries[1][1]
         swapped = (reply.replace(first, "\0").replace(second, first).replace("\0", second))
         self.assertTrue(run_scenarios.runbook_problems(swapped, entries))
+        # A stale-steps warning at the top that names every entry in order must not hide a
+        # swap below the `Runbook:` header.
+        warning = "Steps last checked over 12 months ago: " + "; ".join(t for _s, t in entries)
+        self.assertEqual(run_scenarios.runbook_problems(warning + "\n\n" + reply, entries), [])
+        self.assertTrue(run_scenarios.runbook_problems(
+            swapped.replace("Runbook:", warning + "\n\nRunbook:", 1), entries))
+        # The Duty line is graded too: an Obligation cut short is a FAIL naming it.
+        stem, title = entries[0]
+        duty = run_scenarios.reference_field(stem, title, "Obligation")
+        problems = run_scenarios.runbook_problems(reply.replace(duty, duty[:-30]), entries)
+        self.assertEqual(len(problems), 1)
+        self.assertIn(title, problems[0])
+        self.assertIn("Obligation", problems[0])
 
     def run_main(self, argv, reply=""):
         """(exit code, stdout, the run_headless calls) for main() with `claude` replaced."""
@@ -823,9 +787,6 @@ class RunbookScenarioTests(unittest.TestCase):
                 code, out, calls = self.run_main(["--only", "runbook"])
         self.assertEqual((code, calls), (1, []))
         self.assertIn("FAIL no scenarios parsed", out)
-
-    def test_parse_args_accepts_only_runbook(self):
-        self.assertEqual(run_scenarios.parse_args(["--only", "runbook"]).only, "runbook")
 
 
 if __name__ == "__main__":

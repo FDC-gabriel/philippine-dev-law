@@ -18,7 +18,8 @@ reply word for word.
 Runbook scenarios (`## R<n>.`) install only ph-dev-law and compliance-runbook, copy no code,
 and run /compliance-runbook <situation id>. Grading: the heading of every entry the index
 lists for that situation appears in the reply in index order, and each entry's Applies when
-line and, where its reference file has one, its Steps line appear word for word.
+line, its Obligation text (the Duty line) and, where its reference file has one, its Steps
+line appear word for word.
 
 With reply_dir, each full reply is saved as scenario-<n>.txt (or scenario-S<n>.txt,
 scenario-R<n>.txt) for reading a FAIL.
@@ -88,10 +89,6 @@ SUGGEST_TOOLS = "Skill,Read,Grep,Glob"
 TIMEOUT_SECONDS = 600
 # Two skills run back to back and the second searches the code.
 SUGGEST_TIMEOUT_SECONDS = 1200
-# Why this way: the runbook needs the same four read-only tools, to find each heading and read
-# its lines, and the same time: one skill, but up to ten entries and a page of about 10 KB.
-RUNBOOK_TOOLS = SUGGEST_TOOLS
-RUNBOOK_TIMEOUT_SECONDS = SUGGEST_TIMEOUT_SECONDS
 
 
 def parse_scenarios(text: str) -> list[tuple[str, str, set[str]]]:
@@ -240,17 +237,11 @@ def reference_steps(area: str, title: str, references: Path = REFERENCES) -> str
     mistake in scenarios.md, not something a model got wrong.
     """
     for path in sorted(references.glob("*.md")):
-        lines = path.read_text(encoding="utf-8").splitlines()
-        if f"# {area}" not in lines:
-            continue
-        if f"### {title}" not in lines:
-            raise ValueError(f"no `### {title}` heading in {path.name}")
-        for line in lines[lines.index(f"### {title}") + 1:]:
-            if line.startswith("#"):
-                break
-            if line.startswith("- **Steps:** "):
-                return line[len("- **Steps:** "):].strip()
-        raise ValueError(f"{title!r} in {path.name} has no Steps line")
+        if f"# {area}" in path.read_text(encoding="utf-8").splitlines():
+            steps = reference_field(path.stem, title, "Steps", references)
+            if steps is None:
+                raise ValueError(f"{title!r} in {path.name} has no Steps line")
+            return steps
     raise ValueError(f"no reference file has the title `# {area}`")
 
 
@@ -294,22 +285,22 @@ def first_missing_title(reply: str, titles: list[str]) -> str | None:
     return None
 
 
-def entries_in_order(reply: str, titles: list[str]) -> bool:
-    """True when each title is in the reply, after the one before it."""
-    return first_missing_title(reply, titles) is None
-
-
 def runbook_problems(reply: str, entries: list[tuple[str, str]],
                      references: Path = REFERENCES) -> list[str]:
     """What is wrong with a runbook reply, for the index's (file stem, title) entries."""
     problems = []
-    missing = first_missing_title(reply, [title for _stem, title in entries])
+    # Why this way: the titles are searched only after the `Runbook:` header line. A stale-steps
+    # warning at the top of the page can name entries in order and would satisfy the search
+    # even when the entries below are in the wrong order.
+    missing = first_missing_title(reply.split("Runbook:", 1)[-1],
+                                  [title for _stem, title in entries])
     if missing is not None:
         problems.append(f"{missing}: heading missing or out of index order")
-    # Why this way: Applies when and Steps are copied to every developer word for word, so each
-    # entry's line must be in the reply. Steps is optional in a reference file; Applies when is not.
+    # Why this way: Applies when, the Obligation (shown as the Duty line, with the deadlines)
+    # and Steps are copied to every developer word for word, so each entry's line must be in
+    # the reply. Steps is optional in a reference file; the other two are not.
     for stem, title in entries:
-        for field in ("Applies when", "Steps"):
+        for field in ("Applies when", "Obligation", "Steps"):
             text = reference_field(stem, title, field, references)
             if text is not None and not steps_copied(reply, text):
                 problems.append(f"{title}: {field} text missing or not word for word")
@@ -362,7 +353,8 @@ def run_headless(prompt: str, tools: str, timeout: int, skills: list[Path],
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     ap = argparse.ArgumentParser(description="Run the scenarios in tests/scenarios.md.")
     ap.add_argument("reply_dir", nargs="?", type=Path,
-                    help="save each full reply here as scenario-<n>.txt / scenario-S<n>.txt")
+                    help="save each full reply here as scenario-<n>.txt / scenario-S<n>.txt / "
+                         "scenario-R<n>.txt")
     ap.add_argument("--only", choices=("routing", "suggestion", "runbook"),
                     help="run only that kind of scenario (default: all three)")
     ap.add_argument("--clean-env", action="store_true",
@@ -432,8 +424,9 @@ def main() -> int:
     situations = parse_situations(RUNBOOK_INDEX.read_text(encoding="utf-8")) if runbooks else {}
     for i, (name, situation) in enumerate(runbooks, 1):
         # No code is copied in: the skill stands alone and must never need the developer's code.
+        # Why this way: same tools and time as the suggestion runs; police-order pages reach ~60,000 characters, breach ~32,000.
         reply, error = run_headless(
-            RUNBOOK_PROMPT.format(situation=situation), RUNBOOK_TOOLS, RUNBOOK_TIMEOUT_SECONDS,
+            RUNBOOK_PROMPT.format(situation=situation), SUGGEST_TOOLS, SUGGEST_TIMEOUT_SECONDS,
             [SKILL_DIR, RUNBOOK_SKILL_DIR], clean_env=args.clean_env)
         if save:
             (save / f"scenario-R{i}.txt").write_text(reply, encoding="utf-8")
