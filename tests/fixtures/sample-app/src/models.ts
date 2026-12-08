@@ -8,7 +8,8 @@ export const PRIVACY_NOTICE_VERSION = "2026-01";
 export const CONSENT_TEXT =
   "I agree that Palengke Online may collect and use my name, email address, city, " +
   "location and e-wallet number to run my account, to show sellers' name, city and " +
-  "location on their listings, and to deliver and pay for my orders.";
+  "location on their listings, to deliver and pay for my orders, and to pay sellers for " +
+  "their sales.";
 
 export const COMMISSION_RATE = 0.05;
 
