@@ -717,6 +717,13 @@ class RunbookScenarioTests(unittest.TestCase):
         self.assertEqual(run_scenarios.runbook_problems(warning + "\n\n" + reply, entries), [])
         self.assertTrue(run_scenarios.runbook_problems(
             swapped.replace("Runbook:", warning + "\n\nRunbook:", 1), entries))
+        # A reply with no `Runbook:` header line is a FAIL naming the header, even though every
+        # entry below it is intact.
+        headerless = reply.split("\n", 1)[1]
+        self.assertNotIn("Runbook:", headerless)
+        problems = run_scenarios.runbook_problems(headerless, entries)
+        self.assertEqual(len(problems), 1)
+        self.assertIn("Runbook:", problems[0])
         # The Duty line is graded too: an Obligation cut short is a FAIL naming it.
         stem, title = entries[0]
         duty = run_scenarios.reference_field(stem, title, "Obligation")

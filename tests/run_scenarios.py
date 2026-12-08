@@ -289,9 +289,13 @@ def runbook_problems(reply: str, entries: list[tuple[str, str]],
                      references: Path = REFERENCES) -> list[str]:
     """What is wrong with a runbook reply, for the index's (file stem, title) entries."""
     problems = []
-    # Why this way: the titles are searched only after the `Runbook:` header line. A stale-steps
-    # warning at the top of the page can name entries in order and would satisfy the search
-    # even when the entries below are in the wrong order.
+    # Why this way: the titles are searched only after the `Runbook:` header line, for two
+    # reasons. A stale-steps warning at the top of the page can name entries in order and would
+    # satisfy the search even when the entries below are in the wrong order. And a reply with no
+    # header at all is a FAIL of its own: without this check the split would leave the whole
+    # reply to be graded, warning included, and the missing header would go unreported.
+    if "Runbook:" not in reply:
+        problems.append("page header missing: no `Runbook:` line")
     missing = first_missing_title(reply.split("Runbook:", 1)[-1],
                                   [title for _stem, title in entries])
     if missing is not None:
@@ -424,7 +428,8 @@ def main() -> int:
     situations = parse_situations(RUNBOOK_INDEX.read_text(encoding="utf-8")) if runbooks else {}
     for i, (name, situation) in enumerate(runbooks, 1):
         # No code is copied in: the skill stands alone and must never need the developer's code.
-        # Why this way: same tools and time as the suggestion runs; police-order pages reach ~60,000 characters, breach ~32,000.
+        # Why this way: same tools and time as the suggestion runs; police-order pages reach
+        # ~65,000 characters, breach ~32,000.
         reply, error = run_headless(
             RUNBOOK_PROMPT.format(situation=situation), SUGGEST_TOOLS, SUGGEST_TIMEOUT_SECONDS,
             [SKILL_DIR, RUNBOOK_SKILL_DIR], clean_env=args.clean_env)
