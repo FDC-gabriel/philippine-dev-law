@@ -15,6 +15,7 @@ from dataclasses import dataclass, field
 from datetime import date
 from decimal import Decimal
 from pathlib import Path
+from urllib.parse import urlparse
 
 ACT_KEY = re.compile(r"\b(?:RA|PD|EO|BP|CA) \d+")
 
@@ -47,6 +48,17 @@ FIELD_NAMES = ("Summary", "Obligation", "Applies when", "Cite", "Agency", "Chang
 # reference files 11 of 29 summaries narrowed a duty, actor or exception to fit it,
 # nearly all at exactly 35 words. Rule 9 enforces the cap.
 SUMMARY_MAX_WORDS = 50
+
+# Why this way: the parser accepts these two names so a file may carry them, and rules
+# 10 to 12 read them, but rule 8 does not ask for them: they stay out of FIELD_NAMES
+# until every reference file has them, or every file without them would fail.
+OPTIONAL_FIELDS = ("In code", "Steps")
+# The two `In code:` values that name no evidence. The separator is a space, an em dash
+# (U+2014) and a space; a value that starts with `none` and with neither fails rule 10.
+IN_CODE_OUTSIDE = "none (outside code) — "
+IN_CODE_RULE = "none (rule) — "
+STEPS_CHECKED = re.compile(r"\(checked ([0-9]{4}-[0-9]{2}-[0-9]{2})\)\s*$")
+OFFICIAL_HOST = ".gov.ph"
 
 QUOTE_SHAPE = ("a quote is `> Quote — [label](url)` then `> text` lines, all from "
                "column 0, with nothing else on the header line")
@@ -207,9 +219,9 @@ def parse_reference(text: str) -> Reference:
                 obligations.append(current)
         elif current and bullet:
             open_field, value = bullet.group(1), bullet.group(2)
-            if open_field not in FIELD_NAMES:
+            if open_field not in FIELD_NAMES + OPTIONAL_FIELDS:
                 shape.append((i + 1, f"unknown field {open_field!r}; the fields are "
-                                     + ", ".join(FIELD_NAMES)))
+                                     + ", ".join(FIELD_NAMES + OPTIONAL_FIELDS)))
             elif open_field in current.fields:
                 shape.append((i + 1, f"field {open_field!r} appears more than once"))
             # Why this way: a repeated field is joined, not overwritten, so every
@@ -442,6 +454,22 @@ def _is_date(value: object) -> bool:
     return True
 
 
+def _in_code_form(in_code: str) -> str | None:
+    """The `none (...) — ` prefix the value starts with and has text after, or None."""
+    for prefix in (IN_CODE_OUTSIDE, IN_CODE_RULE):
+        if in_code.startswith(prefix) and in_code[len(prefix):].strip():
+            return prefix
+    return None
+
+
+def _host(url: str) -> str:
+    """The host a browser would contact, lower-cased; "" when the URL has none."""
+    try:
+        return urlparse(url).hostname or ""
+    except ValueError:  # urlparse raises on an unclosed `[`, which LINK lets through
+        return ""
+
+
 def _lexifina_keys(lexifina: Path) -> set[str]:
     with (lexifina / "data" / "laws.csv").open(newline="", encoding="utf-8") as f:
         return {row["key"] for row in csv.DictReader(f)}
@@ -606,6 +634,57 @@ def check_reference(
         if LINK.search(summary):
             report(at, 9, f"the Summary of obligation {ob.title!r} holds a link; "
                           "links belong in Cite and Read")
+
+    # Rule 10: an In code field is not empty, and a value that starts with `none` is
+    # one of the two prefixed forms with a reason after it. Why this way: `none` is
+    # matched in any case and as a whole word, so "None (rule) — x" is a misspelt
+    # form and not evidence that would slip past rule 11, while "nonetheless" is evidence.
+    for ob in ref.obligations:
+        in_code = ob.fields.get("In code")
+        if in_code is None:
+            continue
+        at = ob.field_lines["In code"][0]
+        if not in_code:
+            report(at, 10, f"the In code of obligation {ob.title!r} is empty")
+        elif re.match(r"none\b", in_code, re.IGNORECASE) and not _in_code_form(in_code):
+            report(at, 10, f"the In code of obligation {ob.title!r} starts with 'none' "
+                           f"but not with `{IN_CODE_OUTSIDE}<why>` or `{IN_CODE_RULE}<why>`")
+
+    # Rule 11: Steps is on every `none (outside code)` item and on no `none (rule)` item.
+    for ob in ref.obligations:
+        form = _in_code_form(ob.fields.get("In code", ""))
+        if form == IN_CODE_OUTSIDE and "Steps" not in ob.fields:
+            report(ob.field_lines["In code"][0], 11,
+                   f"obligation {ob.title!r} is {IN_CODE_OUTSIDE.strip()} and needs a "
+                   "- **Steps:** field")
+        if form == IN_CODE_RULE and "Steps" in ob.fields:
+            report(ob.field_lines["Steps"][0], 11,
+                   f"obligation {ob.title!r} is {IN_CODE_RULE.strip()} and takes no "
+                   "- **Steps:** field")
+
+    # Rule 12: a Steps field has a link, every link is on an official host, and the
+    # field ends with its check date. Why this way: the host is parsed, not searched
+    # for, because "https://bir.gov.ph.example.com/x" and "https://evil.org/x.gov.ph"
+    # both contain ".gov.ph" and only the host decides where a reader lands. The date
+    # must be a real one, so "(checked 2026-13-45)" fails, as `last-checked` does in
+    # rule 4. shortcut: the scheme is not checked, so "javascript://x.gov.ph/" passes,
+    # upgrade if a Steps link is ever rendered as clickable HTML.
+    for ob in ref.obligations:
+        steps = ob.fields.get("Steps")
+        if steps is None:
+            continue
+        at = ob.field_lines["Steps"][0]
+        links = LINK.findall(steps)
+        if not links:
+            report(at, 12, f"the Steps of obligation {ob.title!r} hold no link")
+        for _, url in links:
+            if not _host(url).endswith(OFFICIAL_HOST):
+                report(at, 12, f"the Steps of obligation {ob.title!r} link to {url}, "
+                               f"whose host does not end in {OFFICIAL_HOST}")
+        checked = STEPS_CHECKED.search(steps)
+        if not (checked and _is_date(checked[1])):
+            report(at, 12, f"the Steps of obligation {ob.title!r} must end with "
+                           "(checked YYYY-MM-DD) and a real date")
 
     # Why this way: line order is the order an editor reads a file, so the CLI
     # can print this list as it is.

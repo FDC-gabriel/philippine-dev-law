@@ -135,7 +135,7 @@ Third-party attribution for the law text the skill quotes is in [NOTICE](NOTICE)
 To add or fix an obligation:
 
 1. Clone the law database once, so the check can read it offline: `git clone --depth 1 https://github.com/lexifina/philippines-law ~/.cache/lexifina/philippines-law` (or set `LEXIFINA_DIR` to another folder).
-2. Edit a file in `skills/ph-dev-law/references/`. Each obligation is a `###` heading followed by these bullets in this order: `- **Summary:**`, `- **Obligation:**`, `- **Applies when:**`, `- **Cite:**`, `- **Agency:**`, `- **Changes:**`, `- **See a lawyer when:**`, `- **Read:**`. A quote goes after them: `> Quote — [label](law database file URL)`, then `> ` lines copied word for word from that law database file. Copy an existing obligation and change it.
+2. Edit a file in `skills/ph-dev-law/references/`. Each obligation is a `###` heading followed by these bullets in this order: `- **Summary:**`, `- **Obligation:**`, `- **Applies when:**`, `- **Cite:**`, `- **Agency:**`, `- **Changes:**`, `- **See a lawyer when:**`, `- **In code:**`, `- **Steps:**`, `- **Read:**`. `- **Steps:**` is only for the items step 5 names. A quote goes after them: `> Quote — [label](law database file URL)`, then `> ` lines copied word for word from that law database file. Copy an existing obligation and change it.
 3. Follow these rules. The citation check enforces the first three, the unit tests enforce the fourth, and the last three rely on review:
    - Name a law only inside a citation link whose label starts with the law's key, such as `[RA 10173 Sec. 16](...)`. A link to a law database provision file names that section in its label, and the section must match the file in the URL. A link to a whole act's folder, such as `[RA 10173](...)` in a Read field, names no section, and a Cite field may not use one. The check finds a bare RA, PD, EO, BP or CA number in its usual spellings, such as `Republic Act No. 10173` or `R.A. 10173`; it does not catch a bare Act No. number or a law named only by its title, so review must.
    - A figure may appear in the Obligation sentence only if a quote under it contains it: an amount, a percentage (`%` or "per cent"), a number of days, hours, months or years, or a count such as "100 or more" or "5 times".
@@ -152,7 +152,13 @@ To add or fix an obligation:
    - It names the same actor as the Obligation line: the controller, the platform, the seller.
    - A penalty keeps the Obligation line's cumulative or saving clause in words, such as "on top of other liability".
    - It is plain English a developer can act on, without "compliant", "legal" or "safe".
-5. Run both checks before you open a pull request (Python 3.9 or later, standard library only):
+5. Write the `In code:` line, and the `Steps:` line where it applies. Keep each on one line, as with the Summary: a search reads only the bullet's own line, and the check does not catch a wrap, so review does. `In code:` takes exactly one of three forms:
+   - A description of the evidence a developer would find in code, such as "a consent step before the first write of personal information".
+   - `none (outside code) — <why>` for a duty carried out with an agency or on paper. It needs a `Steps:` line.
+   - `none (rule) — <why>` for an item that states a penalty, a remedy, a rule or a prohibition. It takes no `Steps:` line.
+
+   The separator is a space, an em dash and a space. `Steps:` is numbered steps on one line, `1. … 2. …`, each with an official link, ending `(checked YYYY-MM-DD)`. An evidence item may also have a `Steps:` line when part of the duty sits outside code. The check enforces three rules. Rule 10 fails an `In code:` that is empty, or that starts with `none` but not with one of the two forms above and a reason. Rule 11 fails a `none (outside code)` item with no `Steps:` line, and a `none (rule)` item with one. Rule 12 fails a `Steps:` line with no link, with a link whose host does not end in `.gov.ph`, or that does not end with a real `(checked YYYY-MM-DD)` date.
+6. Run both checks before you open a pull request (Python 3.9 or later, standard library only):
 
    ```bash
    python3 -m unittest discover -s tests
@@ -160,7 +166,7 @@ To add or fix an obligation:
    ```
 
    GitHub Actions runs both on every pull request, and weekly while the repository is active: in a public repository, GitHub disables scheduled workflows when no repository activity has occurred in 60 days, and the weekly run stays off until someone selects Enable workflow on the workflow's page in the Actions tab.
-6. If you change the routing in `SKILL.md`, the five scenarios in `tests/scenarios.md` must still route to exactly the areas listed in their Expected lines. `python3 tests/run_scenarios.py` runs them through headless Claude Code and uses your own Claude account. Do not edit an Expected line to make a run pass.
+7. If you change the routing in `SKILL.md`, the five scenarios in `tests/scenarios.md` must still route to exactly the areas listed in their Expected lines. `python3 tests/run_scenarios.py` runs them through headless Claude Code and uses your own Claude account. Do not edit an Expected line to make a run pass.
 
 **Lawyer review.** If you are a Philippine lawyer, you can review one file. Read it against the provisions it cites, then open a pull request that adds yourself to that file's `reviewed-by` list with your name and the date you reviewed it:
 
