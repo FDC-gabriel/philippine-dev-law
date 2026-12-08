@@ -12,6 +12,10 @@ import run_scenarios  # noqa: E402
 SKILL_DIR = Path(__file__).resolve().parent.parent / "skills" / "ph-dev-law"
 SKILL = SKILL_DIR / "SKILL.md"
 REFERENCES = SKILL_DIR / "references"
+# Why this way: built like SKILL_DIR, as a sibling folder; the skill reads the
+# references through ../ph-dev-law/, so the two folders must stay side by side.
+SUGGEST_SKILL = (Path(__file__).resolve().parent.parent
+                 / "skills" / "compliance-suggest" / "SKILL.md")
 
 # Global Constraints: the nine trait IDs every file agrees on.
 TRAITS = {
@@ -176,6 +180,53 @@ class SkillTests(unittest.TestCase):
     def test_required_sentences(self):
         text = skill_text()
         for sentence in REQUIRED_SENTENCES:
+            with self.subTest(sentence=sentence):
+                self.assertIn(sentence, text)
+
+
+# Why this way: like REQUIRED_SENTENCES above, each string is a promise of the skill
+# that a "simplifying" edit could drop without any other test noticing. The last one
+# came from review: three reviews caught a conditional duty turned into unconditional
+# advice, so the skill must carry the condition into the suggestion.
+SUGGEST_REQUIRED_SENTENCES = [
+    DISCLAIMER,
+    "Can't check",
+    "Already in your code",
+    "Never edit, create or delete a file.",
+    "Never send code, file contents or the product description to the law database "
+    "or any other service.",
+    "If no /ph-dev-law checklist is in this conversation, ask the developer to run "
+    "/ph-dev-law first and stop.",
+    "If ../ph-dev-law/references/ is missing, say to install ph-dev-law too and stop.",
+    "One area per reply.",
+    "When an item's In code line names a condition, the suggestion starts with that "
+    "condition.",
+]
+
+
+class SuggestSkillTest(unittest.TestCase):
+    def text(self) -> str:
+        return SUGGEST_SKILL.read_text(encoding="utf-8")
+
+    def test_front_matter(self):
+        text = self.text()
+        self.assertTrue(text.startswith("---\n"), "SKILL.md must open with front matter")
+        front = text.split("\n---\n", 1)[0]
+        name = re.search(r"^name:\s*(.+?)\s*$", front, re.M)
+        self.assertIsNotNone(name, "front matter has no name")
+        self.assertEqual(name.group(1), "compliance-suggest")
+        description = re.search(r"^description:\s*(.+?)\s*$", front, re.M)
+        self.assertIsNotNone(description, "front matter has no one-line description")
+        value = description.group(1).strip("\"'")
+        self.assertLessEqual(len(value), 1024)
+        self.assertIn("Philippine", value)
+
+    def test_under_300_lines(self):
+        self.assertLess(len(self.text().splitlines()), 300)
+
+    def test_required_sentences(self):
+        text = self.text()
+        for sentence in SUGGEST_REQUIRED_SENTENCES:
             with self.subTest(sentence=sentence):
                 self.assertIn(sentence, text)
 

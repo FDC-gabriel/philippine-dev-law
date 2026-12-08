@@ -19,6 +19,13 @@ It covers six areas of Philippine national law, and within each area selected pr
 
 The files are in [`skills/ph-dev-law/references/`](skills/ph-dev-law/references/).
 
+## Commands
+
+- `/ph-dev-law` reads your description of the app, or your manifest files, and gives the checklist of obligations. It never reads your source code.
+- `/compliance-suggest` is the step after it. It reads your code on your machine, one area of the checklist at a time, and for each item suggests a change to your code, gives the official steps for a duty carried out outside code, or says "Can't check" for a rule or a penalty. It never edits, creates or deletes a file.
+
+Your code, file contents and product description never go to the law database or to any other service the skill calls. The model provider behind your agent does see what your agent reads, as with any coding agent.
+
 ## Who it is for
 
 Solo developers and small teams building an app, game, website or API for users in the Philippines, who want to know which laws to read before they go to a lawyer. It is not a substitute for a lawyer, and it does not check your product.
@@ -29,7 +36,11 @@ Solo developers and small teams building an app, game, website or API for users 
 npx skills add Leir-bg/philippine-dev-law
 ```
 
-Or copy it by hand: copy the folder `skills/ph-dev-law/` into your project's `.claude/skills/` (this project only) or into `~/.claude/skills/` (all your projects).
+This installs both skills. If it asks which skills to install, choose both.
+
+Or copy them by hand: copy the folders `skills/ph-dev-law/` and `skills/compliance-suggest/` into your project's `.claude/skills/` (this project only) or into `~/.claude/skills/` (all your projects). Keep the two folders side by side, because `compliance-suggest` reads the law files in `../ph-dev-law/references/`.
+
+If you installed the skill before it was renamed, remove the old `philippine-dev-law` folder from your skills folder.
 
 Then ask your agent, for example: "Which Philippine laws apply to my app? Here is what it does: ..." or point it at your repo.
 
