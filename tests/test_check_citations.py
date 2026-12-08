@@ -499,9 +499,10 @@ class ObligationShapeTest(unittest.TestCase):
         self.assertEqual(rules(run(self.swap_cite(cite))), [8, 1, 8])
 
     def test_wrapped_search_fields_are_rule_8(self):
-        # SKILL.md finds these four by their bullet line alone, so a wrap would
-        # hide the rest of the field from the agent.
-        for name in ("Summary", "Applies when", "Cite", "Agency"):
+        # SKILL.md finds the first four by their bullet line alone, and
+        # /compliance-suggest copies See a lawyer when from that line word for word, so
+        # a wrap would hide the rest of the field from the agent.
+        for name in ("Summary", "Applies when", "Cite", "Agency", "See a lawyer when"):
             with self.subTest(field=name):
                 bullet = next(r for r in self.GOOD.splitlines(keepends=True)
                               if r.startswith(f"- **{name}:**"))
@@ -511,8 +512,8 @@ class ObligationShapeTest(unittest.TestCase):
                               next(p.message for p in problems if p.rule == 8))
 
     def test_other_fields_may_wrap(self):
-        # Expand reads the whole ### block, so these four are not searched by line.
-        for name in ("Obligation", "Changes", "See a lawyer when", "Read"):
+        # Expand reads the whole ### block, so these three are not searched by line.
+        for name in ("Obligation", "Changes", "Read"):
             with self.subTest(field=name):
                 bullet = next(r for r in self.GOOD.splitlines(keepends=True)
                               if r.startswith(f"- **{name}:**"))
@@ -919,6 +920,9 @@ class CodeFieldRulesTest(unittest.TestCase):
             ("https://user@www.bir.gov.ph/x", [12]),  # userinfo has no place in a link
             ("https://notgov.ph/x", [12]),
             ("mailto:help@bir.gov.ph", [12]),
+            # Only https: a Steps link may later be rendered as clickable HTML.
+            ("javascript://x.gov.ph/", [12]),
+            ("http://www.bir.gov.ph/x", [12]),
             ("https://[www.bir.gov.ph/x", [12]),  # urlparse raises ValueError on this
         ):
             with self.subTest(url=url):

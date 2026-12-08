@@ -257,19 +257,20 @@ def parse_reference(text: str) -> Reference:
             current.fields[open_field] = joined.strip()
             current.field_lines[open_field].append(i + 1)
             # Why this way: SKILL.md builds the checklist by searching for the first
-            # four of these field bullets, and /compliance-suggest searches In code and
-            # Steps the same way; a search returns only the bullet's own line. A wrapped
-            # Summary would reach the agent as a permission with its condition cut off,
-            # a wrapped Cite as a citation with links missing, a wrapped In code as a
-            # hint without its condition, and a wrapped Steps (which is copied to the
-            # developer word for word) as steps without their checked date, though
-            # every rule here passes the joined text. Obligation, Changes, See a lawyer
-            # when and Read are read from the whole ### block on expand, so they may
-            # wrap. The report sits on the continuation line, not on a field_lines
-            # count, which would also fire on a repeated bullet that the duplicate
-            # report covers.
+            # four of these field bullets, and /compliance-suggest searches In code,
+            # Steps and See a lawyer when the same way; a search returns only the
+            # bullet's own line. A wrapped Summary would reach the agent as a permission
+            # with its condition cut off, a wrapped Cite as a citation with links
+            # missing, a wrapped In code as a hint without its condition, a wrapped
+            # Steps (which is copied to the developer word for word) as steps without
+            # their checked date, and a wrapped See a lawyer when (also copied word for
+            # word) as a trigger cut short, though every rule here passes the joined
+            # text. Obligation, Changes and Read are read from the whole ### block on
+            # expand, so they may wrap. The report sits on the continuation line, not on
+            # a field_lines count, which would also fire on a repeated bullet that the
+            # duplicate report covers.
             if open_field in ("Summary", "Applies when", "Cite", "Agency", "In code",
-                              "Steps"):
+                              "Steps", "See a lawyer when"):
                 shape.append((i + 1, f"keep {open_field} on one line: a search reads "
                                      "only the bullet's own line"))
         else:
@@ -471,11 +472,15 @@ def _in_code_form(in_code: str) -> str | None:
 
 
 def _host(url: str) -> str:
-    """The host a browser would contact, lower-cased; "" when the URL has none or its
-    authority is not a plain host with an optional port."""
+    """The host a browser would contact, lower-cased; "" when the scheme is not https,
+    the URL has no host, or its authority is not a plain host with an optional port."""
     try:
         parsed = urlparse(url)
     except ValueError:  # urlparse raises on an unclosed `[`, which LINK lets through
+        return ""
+    # Why this way: a Steps link may later be rendered as clickable HTML, and
+    # "javascript://x.gov.ph/" has a .gov.ph authority; every official link is https.
+    if parsed.scheme != "https":
         return ""
     # Why this way: urlparse ends the authority only at `/?#` and `.hostname` keeps
     # what follows the last `@`, but a browser also ends it at `\` in http and https
@@ -684,8 +689,7 @@ def check_reference(
     # for, because "https://bir.gov.ph.example.com/x" and "https://evil.org/x.gov.ph"
     # both contain ".gov.ph" and only the host decides where a reader lands. The date
     # must be a real one, so "(checked 2026-13-45)" fails, as `last-checked` does in
-    # rule 4. shortcut: the scheme is not checked, so "javascript://x.gov.ph/" passes,
-    # upgrade if a Steps link is ever rendered as clickable HTML.
+    # rule 4.
     for ob in ref.obligations:
         steps = ob.fields.get("Steps")
         if steps is None:
