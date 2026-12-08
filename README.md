@@ -36,7 +36,7 @@ Solo developers and small teams building an app, game, website or API for users 
 npx skills add Leir-bg/philippine-dev-law
 ```
 
-This installs both skills. If it asks which skills to install, choose both.
+Choose both skills if it asks which to install: `compliance-suggest` reads its law files from `ph-dev-law` beside it.
 
 Or copy them by hand: copy the folders `skills/ph-dev-law/` and `skills/compliance-suggest/` into your project's `.claude/skills/` (this project only) or into `~/.claude/skills/` (all your projects). Keep the two folders side by side, because `compliance-suggest` reads the law files in `../ph-dev-law/references/`.
 
