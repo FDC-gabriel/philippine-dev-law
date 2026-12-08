@@ -22,6 +22,8 @@ SUGGEST_SKILL = (Path(__file__).resolve().parent.parent
                  / "skills" / "compliance-suggest" / "SKILL.md")
 RUNBOOK_INDEX = (Path(__file__).resolve().parent.parent
                  / "skills" / "compliance-runbook" / "situations.md")
+RUNBOOK_SKILL = (Path(__file__).resolve().parent.parent
+                 / "skills" / "compliance-runbook" / "SKILL.md")
 
 # Global Constraints: the nine trait IDs every file agrees on.
 TRAITS = {
@@ -498,6 +500,50 @@ class RunbookIndexTest(unittest.TestCase):
                 self.assertTrue(situation["name"], f"{sid}: no name")
                 self.assertTrue(situation["triggers"], f"{sid}: no Triggers: line")
                 self.assertTrue(situation["entries"], f"{sid}: no entries")
+
+
+# Why this way: like the lists above, each string is a promise that a "simplifying" edit
+# could drop without any other test noticing. The last two are the rule-entry sentence and
+# the whole-word rule: "warrant" (police-order) must never match "warranty" (complaint-refund).
+RUNBOOK_REQUIRED_SENTENCES = [
+    DISCLAIMER,
+    "Never edit, create or delete a file.",
+    "Never read the developer's code.",
+    "If ../ph-dev-law/references/ is missing, say to install ph-dev-law too and stop.",
+    "One situation per reply.",
+    "Copy every line word for word from the reference file.",
+    "Show every entry's Applies when line.",
+    "When the words match more than one situation, list them and ask which.",
+    "This states a rule or penalty; there is nothing to file.",
+    "`warrant` does not match `warranty`",
+]
+
+
+class RunbookSkillTest(unittest.TestCase):
+    def text(self) -> str:
+        return RUNBOOK_SKILL.read_text(encoding="utf-8")
+
+    def test_front_matter(self):
+        text = self.text()
+        self.assertTrue(text.startswith("---\n"), "SKILL.md must open with front matter")
+        front = text.split("\n---\n", 1)[0]
+        name = re.search(r"^name:\s*(.+?)\s*$", front, re.M)
+        self.assertIsNotNone(name, "front matter has no name")
+        self.assertEqual(name.group(1), "compliance-runbook")
+        description = re.search(r"^description:\s*(.+?)\s*$", front, re.M)
+        self.assertIsNotNone(description, "front matter has no one-line description")
+        value = description.group(1).strip("\"'")
+        self.assertLessEqual(len(value), 1024)
+        self.assertIn("Philippine", value)
+
+    def test_under_300_lines(self):
+        self.assertLess(len(self.text().splitlines()), 300)
+
+    def test_required_sentences(self):
+        text = self.text()
+        for sentence in RUNBOOK_REQUIRED_SENTENCES:
+            with self.subTest(sentence=sentence):
+                self.assertIn(sentence, text)
 
 
 if __name__ == "__main__":
