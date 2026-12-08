@@ -641,7 +641,7 @@ def load_allowlist(text: str) -> dict[str, str]:
 DEFAULT_LEXIFINA = "~/.cache/lexifina/philippines-law"
 CLONE_COMMAND = (f"git clone --depth 1 https://github.com/lexifina/philippines-law "
                  f"{DEFAULT_LEXIFINA}")
-REFERENCES = "skills/philippine-dev-law/references"
+REFERENCES = "skills/ph-dev-law/references"
 
 
 def _head(lexifina: Path) -> str | None:

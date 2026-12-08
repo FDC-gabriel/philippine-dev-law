@@ -17,7 +17,7 @@ It covers six areas of Philippine national law, and within each area selected pr
 | `business-tax` | Registration, invoicing and record-keeping duties only, under the Barangay Micro Business Enterprises Act (RA 9178), Revised Corporation Code (RA 11232), Ease of Paying Taxes Act (RA 11976), RA 12023 on value-added tax on digital services, and the Tax Code as first enacted (RA 8424). No tax rates, thresholds or computation. |
 | `ip-licences` | Intellectual Property Code (RA 8293): copyright, trademarks, and keeping the licence and attribution notices of the code, fonts and assets you ship |
 
-The files are in [`skills/philippine-dev-law/references/`](skills/philippine-dev-law/references/).
+The files are in [`skills/ph-dev-law/references/`](skills/ph-dev-law/references/).
 
 ## Who it is for
 
@@ -29,7 +29,7 @@ Solo developers and small teams building an app, game, website or API for users 
 npx skills add Leir-bg/philippine-dev-law
 ```
 
-Or copy it by hand: copy the folder `skills/philippine-dev-law/` into your project's `.claude/skills/` (this project only) or into `~/.claude/skills/` (all your projects).
+Or copy it by hand: copy the folder `skills/ph-dev-law/` into your project's `.claude/skills/` (this project only) or into `~/.claude/skills/` (all your projects).
 
 Then ask your agent, for example: "Which Philippine laws apply to my app? Here is what it does: ..." or point it at your repo.
 
@@ -42,10 +42,10 @@ Terms in the example: Republic Act (RA), software development kit (SDK), Nationa
 The prompt the run sent:
 
 ```text
-Use the philippine-dev-law skill. The product: Free hazard-report map app: accounts, location, photos of incidents, user posts and comments, push alerts, a map SDK and open-source libraries, no ads or other income. Open to the general public, including users under 18. Treat every trait in this description as confirmed by the developer and do not ask questions. Do not write the checklist. End your reply with exactly one line: AREAS: followed by the reference file names you would load, without .md, comma-separated.
+Use the ph-dev-law skill. The product: Free hazard-report map app: accounts, location, photos of incidents, user posts and comments, push alerts, a map SDK and open-source libraries, no ads or other income. Open to the general public, including users under 18. Treat every trait in this description as confirmed by the developer and do not ask questions. Do not write the checklist. End your reply with exactly one line: AREAS: followed by the reference file names you would load, without .md, comma-separated.
 ```
 
-The reply, copied word for word, except that its first line is updated to the current disclaimer:
+The reply, copied word for word, except that the skill's name in the prompt and the reply's first line are updated to current wording:
 
 ```text
 Information, not legal advice. Law text is as first enacted; known amendments are noted.
@@ -77,7 +77,7 @@ AREAS: personal-data, user-content, ip-licences
 
 The three areas it routed to are the three that scenario 1 expects.
 
-One obligation looks like this in its reference file. It is copied as stored from the first item in [`skills/philippine-dev-law/references/personal-data.md`](skills/philippine-dev-law/references/personal-data.md), the file the reply above routes to for `personal-info`. In that file two `> Quote` blocks follow it; they are left out here.
+One obligation looks like this in its reference file. It is copied as stored from the first item in [`skills/ph-dev-law/references/personal-data.md`](skills/ph-dev-law/references/personal-data.md), the file the reply above routes to for `personal-info`. In that file two `> Quote` blocks follow it; they are left out here.
 
 ```markdown
 ### Meet a lawful-processing condition before processing personal information
@@ -135,7 +135,7 @@ Third-party attribution for the law text the skill quotes is in [NOTICE](NOTICE)
 To add or fix an obligation:
 
 1. Clone the law database once, so the check can read it offline: `git clone --depth 1 https://github.com/lexifina/philippines-law ~/.cache/lexifina/philippines-law` (or set `LEXIFINA_DIR` to another folder).
-2. Edit a file in `skills/philippine-dev-law/references/`. Each obligation is a `###` heading followed by these bullets in this order: `- **Summary:**`, `- **Obligation:**`, `- **Applies when:**`, `- **Cite:**`, `- **Agency:**`, `- **Changes:**`, `- **See a lawyer when:**`, `- **Read:**`. A quote goes after them: `> Quote — [label](law database file URL)`, then `> ` lines copied word for word from that law database file. Copy an existing obligation and change it.
+2. Edit a file in `skills/ph-dev-law/references/`. Each obligation is a `###` heading followed by these bullets in this order: `- **Summary:**`, `- **Obligation:**`, `- **Applies when:**`, `- **Cite:**`, `- **Agency:**`, `- **Changes:**`, `- **See a lawyer when:**`, `- **Read:**`. A quote goes after them: `> Quote — [label](law database file URL)`, then `> ` lines copied word for word from that law database file. Copy an existing obligation and change it.
 3. Follow these rules. The citation check enforces the first three, the unit tests enforce the fourth, and the last three rely on review:
    - Name a law only inside a citation link whose label starts with the law's key, such as `[RA 10173 Sec. 16](...)`. A link to a law database provision file names that section in its label, and the section must match the file in the URL. A link to a whole act's folder, such as `[RA 10173](...)` in a Read field, names no section, and a Cite field may not use one. The check finds a bare RA, PD, EO, BP or CA number in its usual spellings, such as `Republic Act No. 10173` or `R.A. 10173`; it does not catch a bare Act No. number or a law named only by its title, so review must.
    - A figure may appear in the Obligation sentence only if a quote under it contains it: an amount, a percentage (`%` or "per cent"), a number of days, hours, months or years, or a count such as "100 or more" or "5 times".

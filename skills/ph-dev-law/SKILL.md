@@ -1,5 +1,5 @@
 ---
-name: philippine-dev-law
+name: ph-dev-law
 description: Maps what a software product does to the Philippine national laws that touch it within six areas (personal data, user content, online selling, payments, business registration and invoicing, licences), then gives a cited checklist of obligations, each with a one-sentence summary and the agency; known amendments and when to see a lawyer come when the developer expands an item. Use when a developer building an app, game, website or API for users in the Philippines asks which laws apply or what they must do, or points the skill at a repo. Cite-only information for indie developers. It is not legal advice and never says a product is compliant. Quotes the exact provision on request from a public-domain law database.
 ---
 

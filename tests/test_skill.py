@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import run_scenarios  # noqa: E402
 
-SKILL_DIR = Path(__file__).resolve().parent.parent / "skills" / "philippine-dev-law"
+SKILL_DIR = Path(__file__).resolve().parent.parent / "skills" / "ph-dev-law"
 SKILL = SKILL_DIR / "SKILL.md"
 REFERENCES = SKILL_DIR / "references"
 
@@ -106,7 +106,7 @@ class SkillTests(unittest.TestCase):
         front = text.split("\n---\n", 1)[0]
         name = re.search(r"^name:\s*(.+?)\s*$", front, re.M)
         self.assertIsNotNone(name, "front matter has no name")
-        self.assertEqual(name.group(1), "philippine-dev-law")
+        self.assertEqual(name.group(1), "ph-dev-law")
         description = re.search(r"^description:\s*(.+?)\s*$", front, re.M)
         self.assertIsNotNone(description, "front matter has no one-line description")
         value = description.group(1).strip("\"'")

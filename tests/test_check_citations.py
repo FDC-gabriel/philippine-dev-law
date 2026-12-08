@@ -888,7 +888,7 @@ class MainTest(unittest.TestCase):
 
     def clean_reference(self):
         # Why this way: a run with no file arguments falls back to the repo's real
-        # skills/philippine-dev-law/references/*.md, so a test that asserts the
+        # skills/ph-dev-law/references/*.md, so a test that asserts the
         # file count or an exact output would break once those files exist.
         return self.write("demo.md", front() + obligation("RA 10173 Sec. 16", URL))
 
