@@ -1,6 +1,6 @@
 """Run the scenarios in tests/scenarios.md through headless Claude Code.
 
-Usage: python3 tests/run_scenarios.py [reply_dir] [--only {routing,suggestion}] [--clean-env]
+Usage: python3 tests/run_scenarios.py [reply_dir] [--only {routing,suggestion,runbook}] [--clean-env]
 
 Each scenario gets a fresh temp project whose .claude/skills/ holds a symlink to each skill
 folder (a copy where the OS refuses symlinks), so `claude -p` finds the skills the way
@@ -15,8 +15,13 @@ obligation named in Expected must carry the expected result kind on the KINDS li
 each anchor whose kind includes Steps must have its reference file's Steps line in the
 reply word for word.
 
-With reply_dir, each full reply is saved as scenario-<n>.txt (or scenario-S<n>.txt) for
-reading a FAIL.
+Runbook scenarios (`## R<n>.`) install only ph-dev-law and compliance-runbook, copy no code,
+and run /compliance-runbook <situation id>. Grading: the heading of every entry the index
+lists for that situation appears in the reply in index order, and each entry's Applies when
+line and, where its reference file has one, its Steps line appear word for word.
+
+With reply_dir, each full reply is saved as scenario-<n>.txt (or scenario-S<n>.txt,
+scenario-R<n>.txt) for reading a FAIL.
 """
 from __future__ import annotations
 
@@ -33,6 +38,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SKILL_DIR = ROOT / "skills" / "ph-dev-law"
 SUGGEST_SKILL_DIR = ROOT / "skills" / "compliance-suggest"
+RUNBOOK_SKILL_DIR = ROOT / "skills" / "compliance-runbook"
+RUNBOOK_INDEX = RUNBOOK_SKILL_DIR / "situations.md"
 REFERENCES = SKILL_DIR / "references"
 SAMPLE_APP = Path(__file__).resolve().parent / "fixtures" / "sample-app"
 SCENARIOS = Path(__file__).resolve().parent / "scenarios.md"
@@ -58,6 +65,8 @@ SUGGEST_PROMPT = (
     "code; when an item gets two results, join them with +, as in Suggestion+Steps."
 )
 
+RUNBOOK_PROMPT = "Run /compliance-runbook {situation}."
+
 RESULT_KINDS = ("Suggestion", "Steps", "Can't check", "Already in your code")
 
 
@@ -79,6 +88,10 @@ SUGGEST_TOOLS = "Skill,Read,Grep,Glob"
 TIMEOUT_SECONDS = 600
 # Two skills run back to back and the second searches the code.
 SUGGEST_TIMEOUT_SECONDS = 1200
+# Why this way: the runbook needs the same four read-only tools, to find each heading and read
+# its lines, and the same time: one skill, but up to ten entries and a page of about 10 KB.
+RUNBOOK_TOOLS = SUGGEST_TOOLS
+RUNBOOK_TIMEOUT_SECONDS = SUGGEST_TIMEOUT_SECONDS
 
 
 def parse_scenarios(text: str) -> list[tuple[str, str, set[str]]]:
@@ -178,6 +191,20 @@ def parse_situations(text: str) -> dict[str, dict]:
     return out
 
 
+def parse_runbook_scenarios(text: str) -> list[tuple[str, str]]:
+    """(name, situation id) for each `## R<n>. <name>` section."""
+    out = []
+    # The lookahead stops at the next `#` or `##` heading, so a section never reads on
+    # into whatever follows it.
+    for m in re.finditer(r"^## R\d+\. ([^\n]+)\n(.*?)(?=^#{1,2} |\Z)", text, re.M | re.S):
+        name, body = m.group(1).strip(), m.group(2)
+        situation = re.search(r"^Situation:\s*(\S+)\s*$", body, re.M)
+        if not situation:
+            raise ValueError(f"scenario {name!r} lacks a `Situation: <id>` line")
+        out.append((name, situation.group(1)))
+    return out
+
+
 def parse_kinds(reply: str) -> dict[str, str] | None:
     """{obligation title: kind} from the last line starting `KINDS:`, or None if none."""
     lines = re.findall(r"^[*`\s]*KINDS:[*`\s]*(.*)$", reply, re.M)
@@ -221,9 +248,66 @@ def reference_steps(area: str, title: str, references: Path = REFERENCES) -> str
     raise ValueError(f"no reference file has the title `# {area}`")
 
 
+def reference_field(stem: str, title: str, field: str,
+                    references: Path = REFERENCES) -> str | None:
+    """The text after `- **<field>:** ` under `### <title>` in references/<stem>.md, or None.
+
+    None means the obligation has no such field (Steps is optional). Raises ValueError when
+    the file or the title is missing: that is a mistake in the index, not something a model
+    got wrong.
+    """
+    path = references / f"{stem}.md"
+    if not path.is_file():
+        raise ValueError(f"no reference file {path.name}")
+    lines = path.read_text(encoding="utf-8").splitlines()
+    if f"### {title}" not in lines:
+        raise ValueError(f"no `### {title}` heading in {path.name}")
+    label = f"- **{field}:** "
+    for line in lines[lines.index(f"### {title}") + 1:]:
+        if line.startswith("#"):
+            break
+        if line.startswith(label):
+            return line[len(label):].strip()
+    return None
+
+
 def steps_copied(reply: str, steps: str) -> bool:
     """True when the reply holds `steps` word for word, line breaks and spacing aside."""
     return " ".join(steps.split()) in " ".join(reply.split())
+
+
+def first_missing_title(reply: str, titles: list[str]) -> str | None:
+    """The first title not found in the reply after the one before it (spacing aside), or None."""
+    text, at = " ".join(reply.split()), 0
+    for title in titles:
+        title = " ".join(title.split())
+        found = text.find(title, at)
+        if found < 0:
+            return title
+        at = found + len(title)
+    return None
+
+
+def entries_in_order(reply: str, titles: list[str]) -> bool:
+    """True when each title is in the reply, after the one before it."""
+    return first_missing_title(reply, titles) is None
+
+
+def runbook_problems(reply: str, entries: list[tuple[str, str]],
+                     references: Path = REFERENCES) -> list[str]:
+    """What is wrong with a runbook reply, for the index's (file stem, title) entries."""
+    problems = []
+    missing = first_missing_title(reply, [title for _stem, title in entries])
+    if missing is not None:
+        problems.append(f"{missing}: heading missing or out of index order")
+    # Why this way: Applies when and Steps are copied to every developer word for word, so each
+    # entry's line must be in the reply. Steps is optional in a reference file; Applies when is not.
+    for stem, title in entries:
+        for field in ("Applies when", "Steps"):
+            text = reference_field(stem, title, field, references)
+            if text is not None and not steps_copied(reply, text):
+                problems.append(f"{title}: {field} text missing or not word for word")
+    return problems
 
 
 # Why this way: run from inside Claude Code or the Claude desktop app, the child inherits the
@@ -273,8 +357,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     ap = argparse.ArgumentParser(description="Run the scenarios in tests/scenarios.md.")
     ap.add_argument("reply_dir", nargs="?", type=Path,
                     help="save each full reply here as scenario-<n>.txt / scenario-S<n>.txt")
-    ap.add_argument("--only", choices=("routing", "suggestion"),
-                    help="run only that kind of scenario (default: both)")
+    ap.add_argument("--only", choices=("routing", "suggestion", "runbook"),
+                    help="run only that kind of scenario (default: all three)")
     ap.add_argument("--clean-env", action="store_true",
                     help="run claude without the CLAUDE*/ANTHROPIC* environment variables")
     return ap.parse_args(argv)
@@ -286,12 +370,15 @@ def main() -> int:
     # curly apostrophe in a FAIL line would raise UnicodeEncodeError after a paid run.
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     text = SCENARIOS.read_text(encoding="utf-8")
-    want_routing, want_suggestion = args.only != "suggestion", args.only != "routing"
+    want_routing, want_suggestion, want_runbook = (
+        args.only in (None, kind) for kind in ("routing", "suggestion", "runbook"))
     scenarios = parse_scenarios(text) if want_routing else []
     suggestions = parse_suggestion_scenarios(text) if want_suggestion else []
+    runbooks = parse_runbook_scenarios(text) if want_runbook else []
     # Why this way: a heading format that stops matching would parse to nothing, run no
     # scenario and exit 0, a green result that checked nothing. Only the selected kinds count.
-    if (want_routing and not scenarios) or (want_suggestion and not suggestions):
+    if ((want_routing and not scenarios) or (want_suggestion and not suggestions)
+            or (want_runbook and not runbooks)):
         print(f"FAIL no scenarios parsed from tests/{SCENARIOS.name}", flush=True)
         return 1
     save = args.reply_dir
@@ -330,6 +417,21 @@ def main() -> int:
                   for title, kind in anchors.items()
                   if "Steps" in kind_parts(kind)
                   and not steps_copied(reply, reference_steps(area, title))]
+        if not wrong and not error:
+            print(f"PASS {name}", flush=True)
+        else:
+            failed += 1
+            print(f"FAIL {name}: " + "; ".join(wrong) + (f" ({error})" if error else ""),
+                  flush=True)
+    situations = parse_situations(RUNBOOK_INDEX.read_text(encoding="utf-8")) if runbooks else {}
+    for i, (name, situation) in enumerate(runbooks, 1):
+        # No code is copied in: the skill stands alone and must never need the developer's code.
+        reply, error = run_headless(
+            RUNBOOK_PROMPT.format(situation=situation), RUNBOOK_TOOLS, RUNBOOK_TIMEOUT_SECONDS,
+            [SKILL_DIR, RUNBOOK_SKILL_DIR], clean_env=args.clean_env)
+        if save:
+            (save / f"scenario-R{i}.txt").write_text(reply, encoding="utf-8")
+        wrong = runbook_problems(reply, situations[situation]["entries"])
         if not wrong and not error:
             print(f"PASS {name}", flush=True)
         else:
