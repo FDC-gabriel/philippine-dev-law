@@ -382,6 +382,8 @@ class SuggestionScenarioTests(unittest.TestCase):
         with mock.patch.object(run_scenarios.subprocess, "run", fake_run):
             run_scenarios.run_headless("prompt", "Skill,Read", 5, [])
         self.assertEqual(seen.get("encoding"), "utf-8")
+        # The default inherits the environment: --clean-env is opt-in at the call too.
+        self.assertIsNone(seen.get("env"))
 
     def test_routing_parser_ignores_suggestion_scenarios(self):
         text = run_scenarios.SCENARIOS.read_text(encoding="utf-8")
@@ -416,8 +418,9 @@ class RunnerOptionTests(unittest.TestCase):
             seen["installed"] = (skill / "SKILL.md").is_file()
             return types.SimpleNamespace(stdout="", stderr="", returncode=0)
 
-        with mock.patch("pathlib.Path.symlink_to", side_effect=OSError(1314, "no privilege")),                 mock.patch.object(run_scenarios.subprocess, "run", fake_run):
-            run_scenarios.run_headless("prompt", "Skill,Read", 5, [SKILL_DIR])
+        with mock.patch("pathlib.Path.symlink_to", side_effect=OSError(1314, "no privilege")):
+            with mock.patch.object(run_scenarios.subprocess, "run", fake_run):
+                run_scenarios.run_headless("prompt", "Skill,Read", 5, [SKILL_DIR])
         self.assertTrue(seen["installed"])
 
     def test_run_headless_clean_env_strips_claude_and_anthropic(self):
@@ -428,8 +431,9 @@ class RunnerOptionTests(unittest.TestCase):
             return types.SimpleNamespace(stdout="", stderr="", returncode=0)
 
         host = {"CLAUDECODE": "1", "ANTHROPIC_BASE_URL": "u", "PATH": "/bin"}
-        with mock.patch.dict(os.environ, host),                 mock.patch.object(run_scenarios.subprocess, "run", fake_run):
-            run_scenarios.run_headless("prompt", "Skill,Read", 5, [], clean_env=True)
+        with mock.patch.dict(os.environ, host):
+            with mock.patch.object(run_scenarios.subprocess, "run", fake_run):
+                run_scenarios.run_headless("prompt", "Skill,Read", 5, [], clean_env=True)
         self.assertIn("PATH", seen["env"])
         self.assertEqual([k for k in seen["env"]
                           if k.upper().startswith(("CLAUDE", "ANTHROPIC"))], [])
