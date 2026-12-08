@@ -454,6 +454,18 @@ class RunnerOptionTests(unittest.TestCase):
 
 RUNBOOK_IDS = {"breach", "data-request", "csaem", "police-order", "complaint-refund",
                "disputed-transaction", "illegal-listing", "infringement-notice"}
+# Why this way: the owner chose that a bare "takedown" should make the skill ask which of
+# illegal-listing and infringement-notice is meant, so exactly this one phrase may sit in two
+# situations. Any other shared phrase still fails: it would send a developer to the wrong page.
+SHARED_TRIGGERS = {"takedown"}
+
+
+def trigger_matches(trigger: str, words: str) -> bool:
+    """SKILL.md's matching rule: case-insensitive, whole words, hyphens read as spaces, and a
+    word still matches when it only adds -s, -es, -d, -ed or -ing."""
+    ending = r"(?:s|es|d|ed|ing)?"
+    pattern = r"\s+".join(re.escape(w) + ending for w in trigger.lower().replace("-", " ").split())
+    return re.search(rf"\b{pattern}\b", words.lower().replace("-", " ")) is not None
 
 
 class RunbookIndexTest(unittest.TestCase):
@@ -488,10 +500,13 @@ class RunbookIndexTest(unittest.TestCase):
                 self.assertEqual(len(entries), len(set(entries)), f"{sid}: an entry repeats")
 
     def test_runbook_triggers_are_unique(self):
-        # One trigger in two situations would match both and make the page ask which.
+        # One trigger in two situations would match both and make the page ask which; only
+        # the phrases in SHARED_TRIGGERS may do that.
         owner = {}
         for sid, situation in self.situations().items():
             for trigger in situation["triggers"]:
+                if trigger in SHARED_TRIGGERS:
+                    continue
                 self.assertNotIn(trigger, owner,
                                  f"trigger {trigger!r} is in {owner.get(trigger)} and {sid}")
                 owner[trigger] = sid
@@ -499,9 +514,58 @@ class RunbookIndexTest(unittest.TestCase):
     def test_every_situation_has_triggers_and_entries(self):
         for sid, situation in self.situations().items():
             with self.subTest(situation=sid):
-                self.assertTrue(situation["name"], f"{sid}: no name")
                 self.assertTrue(situation["triggers"], f"{sid}: no Triggers: line")
                 self.assertTrue(situation["entries"], f"{sid}: no entries")
+                # SKILL.md prints the About line for every situation, in the page header and
+                # in the list of situations, so an empty one prints nothing.
+                self.assertTrue(situation["about"], f"{sid}: no About: line")
+
+    def test_each_situation_name_matches_one_of_its_own_triggers(self):
+        # Pins the matching helper to SKILL.md's rule before it judges the index.
+        self.assertTrue(trigger_matches("subpoena", "We got SUBPOENAED today"))
+        self.assertTrue(trigger_matches("delete their data", "Users delete-their data"))
+        self.assertFalse(trigger_matches("warrant", "a warranty claim"))
+        # The name is what the list of situations shows, so a developer who types it back
+        # must reach that situation: data-request's listed name routes to itself.
+        for sid, situation in self.situations().items():
+            with self.subTest(situation=sid):
+                self.assertTrue(
+                    any(trigger_matches(t, situation["name"]) for t in situation["triggers"]),
+                    f"{sid}: no trigger of its own matches its name {situation['name']!r}")
+
+    def test_runbook_entries_fit_the_skill_twelve_line_read(self):
+        # Why this way: SKILL.md reads 12 lines from each `### ` heading, the heading and the
+        # 11 after it. A wrapped line or a blank line inside a block pushes the `Read:` bullet,
+        # the last field, past line 12, so Steps or See a lawyer when could be cut off. The
+        # checker lets Obligation, Changes and Read wrap and ignores blank lines, so only this
+        # test catches that.
+        for sid, situation in self.situations().items():
+            for stem, title in situation["entries"]:
+                with self.subTest(situation=sid, title=title):
+                    lines = (REFERENCES / f"{stem}.md").read_text(encoding="utf-8").splitlines()
+                    at = lines.index(f"### {title}")
+                    window = lines[at + 1:at + 12]
+                    reads = [i for i, line in enumerate(window) if line.startswith("- **Read:** ")]
+                    self.assertTrue(reads, f"{stem}.md: no Read: line within 12 lines of "
+                                           f"`### {title}`")
+                    # Every line up to Read is a field bullet; only the first may be the one
+                    # blank line the files leave under the heading.
+                    block = window[:reads[0] + 1]
+                    stray = [line for i, line in enumerate(block)
+                             if (line.strip() or i) and not line.startswith("- **")]
+                    self.assertEqual(stray, [], f"{stem}.md: a wrapped or blank line inside "
+                                                f"`### {title}`")
+
+    def test_parse_situations_rejects_a_repeat_a_typo_and_a_wrong_number(self):
+        good = "## a — A\nTriggers: x\nAbout: y\n\n1. payments | T\n"
+        self.assertEqual(run_scenarios.parse_situations(good)["a"]["entries"],
+                         [("payments", "T")])
+        for bad in (good + good,
+                    good.replace("1. payments | T", "1. payments - Title"),
+                    good.replace("1. payments", "2. payments")):
+            with self.subTest(bad=bad):
+                with self.assertRaises(ValueError):
+                    run_scenarios.parse_situations(bad)
 
 
 # Why this way: like the lists above, each string is a promise that a "simplifying" edit

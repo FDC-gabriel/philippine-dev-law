@@ -150,7 +150,7 @@ def parse_suggestion_scenarios(text: str) -> list[tuple[str, str, dict[str, str]
 # A title may hold commas and semicolons but the stem never holds a space, so the first ` | `
 # splits an entry.
 SITUATION_HEADING = re.compile(r"^## ([a-z][a-z0-9-]*) — (\S.*)$")
-SITUATION_ENTRY = re.compile(r"^\d+\. ([a-z][a-z-]*) \| (\S.*)$")
+SITUATION_ENTRY = re.compile(r"^(\d+)\. ([a-z][a-z-]*) \| (\S.*)$")
 
 
 def parse_situations(text: str) -> dict[str, dict]:
@@ -158,8 +158,9 @@ def parse_situations(text: str) -> dict[str, dict]:
 
     `triggers` are lower-cased; `entries` are (reference file stem, `### ` title) in the
     order written. Text before the first `## ` heading is ignored. Raises ValueError for a
-    repeated id and for any line in a section that is not Triggers:, About: or an entry, so a
-    typo cannot drop an entry silently.
+    repeated id, for any line in a section that is not Triggers:, About: or an entry, and for an
+    entry whose number is not one more than the one before it (the first is 1), so a typo
+    cannot drop an entry silently.
     """
     out: dict[str, dict] = {}
     current = None
@@ -187,7 +188,12 @@ def parse_situations(text: str) -> dict[str, dict]:
             if not entry:
                 raise ValueError(f"line {number}: not Triggers:, About: or an entry "
                                  f"(`<n>. <stem> | <title>`), or repeated: {raw!r}")
-            current["entries"].append(entry.groups())
+            # Why this way: the model follows the numbers and the page copies them, so a
+            # skipped or repeated number would put an entry in the wrong place unseen.
+            if int(entry[1]) != len(current["entries"]) + 1:
+                raise ValueError(f"line {number}: entry numbered {entry[1]}, expected "
+                                 f"{len(current['entries']) + 1}: {raw!r}")
+            current["entries"].append((entry[2], entry[3]))
     return out
 
 
