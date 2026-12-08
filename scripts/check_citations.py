@@ -38,21 +38,24 @@ MENTION = re.compile(
     re.IGNORECASE,
 )
 
-# The eight fields every obligation has, once each, written `- **<Name>:**`.
-# Summary comes first: it is the line a checklist reply lifts, and the other seven
-# keep the order they always had.
+# The nine fields every obligation has, once each, written `- **<Name>:**`.
+# Summary comes first: it is the line a checklist reply lifts, and the other eight
+# keep the order they always had. In code sits after See a lawyer when, where the
+# README tells an author to put it.
+# Why this way: In code is required now that all six reference files carry it. It
+# stayed optional until then, because requiring it earlier would have failed every
+# file that did not have it yet.
 FIELD_NAMES = ("Summary", "Obligation", "Applies when", "Cite", "Agency", "Changes",
-               "See a lawyer when", "Read")
+               "See a lawyer when", "In code", "Read")
 # Why this way: the design caps a Summary at 50 words (Ruling 50) so the online
 # store's checklist still fits one reply. 35 was the first cap; in the first two
 # reference files 11 of 29 summaries narrowed a duty, actor or exception to fit it,
 # nearly all at exactly 35 words. Rule 9 enforces the cap.
 SUMMARY_MAX_WORDS = 50
 
-# Why this way: the parser accepts these two names so a file may carry them, and rules
-# 10 to 12 read them, but rule 8 does not ask for them: they stay out of FIELD_NAMES
-# until every reference file has them, or every file without them would fail.
-OPTIONAL_FIELDS = ("In code", "Steps")
+# Why this way: Steps stays optional because only an item with a duty outside code
+# has one; rules 11 and 12 decide where it must and must not appear.
+OPTIONAL_FIELDS = ("Steps",)
 # The two `In code:` values that name no evidence. The separator is a space, an em dash
 # (U+2014) and a space; a value that starts with `none` and with neither fails rule 10.
 IN_CODE_OUTSIDE = "none (outside code) — "
@@ -253,17 +256,22 @@ def parse_reference(text: str) -> Reference:
             joined = current.fields[open_field] + " " + line.strip()
             current.fields[open_field] = joined.strip()
             current.field_lines[open_field].append(i + 1)
-            # Why this way: SKILL.md builds the checklist by searching for these four
-            # field bullets, and a search returns only the bullet's own line. A wrapped
+            # Why this way: SKILL.md builds the checklist by searching for the first
+            # four of these field bullets, and /compliance-suggest searches In code and
+            # Steps the same way; a search returns only the bullet's own line. A wrapped
             # Summary would reach the agent as a permission with its condition cut off,
-            # and a wrapped Cite as a citation with links missing, though every rule
-            # here passes the joined text. Obligation, Changes, See a lawyer when and
-            # Read are read from the whole ### block on expand, so they may wrap. The
-            # report sits on the continuation line, not on a field_lines count, which
-            # would also fire on a repeated bullet that the duplicate report covers.
-            if open_field in ("Summary", "Applies when", "Cite", "Agency"):
-                shape.append((i + 1, f"keep {open_field} on one line: the checklist "
-                                     "search reads only the bullet's own line"))
+            # a wrapped Cite as a citation with links missing, a wrapped In code as a
+            # hint without its condition, and a wrapped Steps (which is copied to the
+            # developer word for word) as steps without their checked date, though
+            # every rule here passes the joined text. Obligation, Changes, See a lawyer
+            # when and Read are read from the whole ### block on expand, so they may
+            # wrap. The report sits on the continuation line, not on a field_lines
+            # count, which would also fire on a repeated bullet that the duplicate
+            # report covers.
+            if open_field in ("Summary", "Applies when", "Cite", "Agency", "In code",
+                              "Steps"):
+                shape.append((i + 1, f"keep {open_field} on one line: a search reads "
+                                     "only the bullet's own line"))
         else:
             open_field = None
             if QUOTE_LINE.match(line):

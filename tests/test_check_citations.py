@@ -192,7 +192,8 @@ def front(area="demo", checked="2026-12-01", reviewed="[]", sources=("RA 10173",
 
 def obligation(label, url, text="Keep personal information secure.", quotes=(),
                read="the quote below.", cite_tail="",
-               summary="Keep personal information secure.", in_code=None, steps=None):
+               summary="Keep personal information secure.",
+               in_code="a stored record of the user's consent", steps=None):
     """A conforming obligation; Summary sits right after the heading and Cite right
     after Obligation, so Cite is the heading's line plus 2. `in_code` and `steps`
     add those bullets between See a lawyer when and Read; None leaves them out."""
@@ -452,7 +453,7 @@ class ObligationShapeTest(unittest.TestCase):
     CITE = f"- **Cite:** [RA 10173 Sec. 16]({URL})\n"
     LAWPHIL = "[LawPhil page](https://lawphil.net/statutes/repacts/)"
     FIELDS = ("Summary", "Obligation", "Applies when", "Cite", "Agency", "Changes",
-              "See a lawyer when", "Read")
+              "See a lawyer when", "In code", "Read")
 
     def swap_cite(self, new):
         self.assertIn(self.CITE, self.GOOD)
@@ -467,6 +468,11 @@ class ObligationShapeTest(unittest.TestCase):
                 rows = self.GOOD.splitlines(keepends=True)
                 body = "".join(r for r in rows if not r.startswith(f"- **{name}:**"))
                 self.assertEqual(rules(run(body)), [8])
+
+    def test_missing_in_code_fails_rule_8(self):
+        # The one field a reference file may not skip: /compliance-suggest reads it
+        # for every obligation.
+        self.assertEqual(rules(run(obligation("RA 10173 Sec. 16", URL, in_code=None))), [8])
 
     def test_duplicate_cite_bullet_is_rule_8_and_both_are_checked(self):
         # The second Cite bullet used to overwrite the first and escape rule 1.
@@ -818,8 +824,9 @@ class SummaryRulesTest(unittest.TestCase):
 
 
 class CodeFieldRulesTest(unittest.TestCase):
-    """Rules 10 to 12: the In code and Steps fields. Rule 8 does not require either
-    yet, so an obligation without them still passes."""
+    """Rules 10 to 12: the In code and Steps fields. Rule 8 requires In code (see
+    ObligationShapeTest) and not Steps, which only an item with an outside-code duty
+    has."""
 
     EVIDENCE = "a consent step before the first write of personal information"
     OUTSIDE = "none (outside code) — the registration is filed with the agency"
@@ -834,7 +841,7 @@ class CodeFieldRulesTest(unittest.TestCase):
         return rules(run(self.body(in_code, steps)))
 
     def test_in_code_and_steps_are_known_fields(self):
-        for in_code, steps in ((None, None), (self.EVIDENCE, None), (self.RULE, None),
+        for in_code, steps in ((self.EVIDENCE, None), (self.RULE, None),
                                (self.EVIDENCE, self.STEPS), (self.OUTSIDE, self.STEPS)):
             with self.subTest(in_code=in_code, steps=steps):
                 self.assertEqual(self.check(in_code, steps), [])
@@ -843,11 +850,27 @@ class CodeFieldRulesTest(unittest.TestCase):
 
     def test_unknown_field_message_lists_the_new_fields(self):
         ref = parse_reference("### T\n- **Note:** x\n")
-        self.assertIn("In code, Steps", ref.shape[0][1])
+        for name in ("In code", "Steps"):
+            self.assertIn(name, ref.shape[0][1])
 
     def test_duplicate_in_code_is_rule_8(self):
         body = self.body(self.EVIDENCE).replace(
             "- **Read:**", f"- **In code:** {self.EVIDENCE}\n- **Read:**")
+        self.assertEqual(rules(run(body)), [8])
+
+    def test_wrapped_in_code_fails_rule_8(self):
+        # /compliance-suggest finds In code by its bullet line alone, so a wrap would
+        # hide the rest of the hint from it.
+        bullet = f"- **In code:** {self.EVIDENCE}\n"
+        body = self.body(self.EVIDENCE).replace(bullet, bullet + "  and a stored record.\n")
+        self.assertEqual(rules(run(body)), [8])
+
+    def test_wrapped_steps_fails_rule_8(self):
+        # Steps is copied to the developer word for word, so a wrap would cut it. The
+        # date sits on the wrapped line: the joined text is valid, only the wrap fails.
+        steps = f"1. Open {self.LINK}. 2. File the form."
+        body = self.body(self.EVIDENCE, steps + " (checked 2026-12-01)").replace(
+            " (checked 2026-12-01)", "\n  (checked 2026-12-01)")
         self.assertEqual(rules(run(body)), [8])
 
     def test_in_code_empty_fails_rule_10(self):
