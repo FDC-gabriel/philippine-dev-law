@@ -1,9 +1,10 @@
 """Run the scenarios in tests/scenarios.md through headless Claude Code.
 
-Usage: python3 tests/run_scenarios.py [reply_dir]
+Usage: python3 tests/run_scenarios.py [reply_dir] [--only {routing,suggestion}] [--clean-env]
 
-Each scenario gets a fresh temp project whose .claude/skills/ holds symlinks to the skill
-folders, so `claude -p` finds the skills the way installed ones are found.
+Each scenario gets a fresh temp project whose .claude/skills/ holds a symlink to each skill
+folder (a copy where the OS refuses symlinks), so `claude -p` finds the skills the way
+installed ones are found.
 
 Routing scenarios (`## <n>.`) run /ph-dev-law on a description. Grading is exact: the AREAS
 set must equal the Expected set.
@@ -19,11 +20,14 @@ reading a FAIL.
 """
 from __future__ import annotations
 
+import argparse
+import os
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
+from collections.abc import Mapping
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -176,12 +180,25 @@ def steps_copied(reply: str, steps: str) -> bool:
     return " ".join(steps.split()) in " ".join(reply.split())
 
 
+# Why this way: run from inside Claude Code or the Claude desktop app, the child inherits the
+# host session's settings (its API base URL, host auth refresh, child-session flags), cannot
+# use or renew the developer's own CLI login, and fails with "OAuth session expired and could
+# not be refreshed". Opt-in, not automatic, so it never strips a deliberate ANTHROPIC_API_KEY.
+def child_env(environ: Mapping[str, str], clean: bool) -> dict[str, str] | None:
+    """The environment for `claude -p`: None inherits; clean drops CLAUDE*/ANTHROPIC* variables."""
+    if not clean:
+        return None
+    return {k: v for k, v in environ.items()
+            if not k.upper().startswith(("CLAUDE", "ANTHROPIC"))}
+
+
 def run_headless(prompt: str, tools: str, timeout: int, skills: list[Path],
-                 code: Path | None = None) -> tuple[str, str]:
+                 code: Path | None = None, clean_env: bool = False) -> tuple[str, str]:
     """(reply, error) from one `claude -p` run in a fresh temp project.
 
-    The project's .claude/skills/ holds a symlink to each skill folder; with `code`, a
-    copy of that folder is the project's own files.
+    The project's .claude/skills/ holds a symlink to each skill folder, or a copy where the
+    OS refuses symlinks; with `code`, a copy of that folder is the project's own files.
+    With `clean_env`, the child runs without the CLAUDE*/ANTHROPIC* variables (see child_env).
     """
     with tempfile.TemporaryDirectory() as tmp:
         if code:
@@ -189,37 +206,56 @@ def run_headless(prompt: str, tools: str, timeout: int, skills: list[Path],
         skills_dir = Path(tmp) / ".claude" / "skills"
         skills_dir.mkdir(parents=True)
         for skill in skills:
-            (skills_dir / skill.name).symlink_to(skill)
+            try:
+                (skills_dir / skill.name).symlink_to(skill)
+            except OSError:
+                # Why this way: the copy installs identical files; only the link fails (WinError 1314)
+                shutil.copytree(skill, skills_dir / skill.name)
         try:
             # Why this way: Claude writes UTF-8, but text=True alone decodes with the locale
             # (cp1252 on Windows): "’" turns into mojibake and a byte such as 0x9D raises
             # UnicodeDecodeError, which would lose the paid reply.
             run = subprocess.run(claude_cmd(prompt, tools), cwd=tmp, capture_output=True,
-                                 text=True, encoding="utf-8", timeout=timeout)
+                                 text=True, encoding="utf-8", timeout=timeout,
+                                 env=child_env(os.environ, clean_env))
             return run.stdout, (run.stderr.strip() if run.returncode else "")
         except subprocess.TimeoutExpired:
             return "", f"timed out after {timeout}s"
 
 
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    ap = argparse.ArgumentParser(description="Run the scenarios in tests/scenarios.md.")
+    ap.add_argument("reply_dir", nargs="?", type=Path,
+                    help="save each full reply here as scenario-<n>.txt / scenario-S<n>.txt")
+    ap.add_argument("--only", choices=("routing", "suggestion"),
+                    help="run only that kind of scenario (default: both)")
+    ap.add_argument("--clean-env", action="store_true",
+                    help="run claude without the CLAUDE*/ANTHROPIC* environment variables")
+    return ap.parse_args(argv)
+
+
 def main() -> int:
+    args = parse_args()
     # Why this way: redirected output on Windows is cp1252, and a reply title or a
     # curly apostrophe in a FAIL line would raise UnicodeEncodeError after a paid run.
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     text = SCENARIOS.read_text(encoding="utf-8")
-    scenarios = parse_scenarios(text)
-    suggestions = parse_suggestion_scenarios(text)
+    want_routing, want_suggestion = args.only != "suggestion", args.only != "routing"
+    scenarios = parse_scenarios(text) if want_routing else []
+    suggestions = parse_suggestion_scenarios(text) if want_suggestion else []
     # Why this way: a heading format that stops matching would parse to nothing, run no
-    # scenario and exit 0, a green result that checked nothing.
-    if not scenarios or not suggestions:
+    # scenario and exit 0, a green result that checked nothing. Only the selected kinds count.
+    if (want_routing and not scenarios) or (want_suggestion and not suggestions):
         print(f"FAIL no scenarios parsed from tests/{SCENARIOS.name}", flush=True)
         return 1
-    save = Path(sys.argv[1]) if len(sys.argv) > 1 else None
+    save = args.reply_dir
     if save:
         save.mkdir(parents=True, exist_ok=True)
     failed = 0
     for i, (name, description, expected) in enumerate(scenarios, 1):
         prompt = PROMPT.format(description=description)
-        reply, error = run_headless(prompt, ROUTING_TOOLS, TIMEOUT_SECONDS, [SKILL_DIR])
+        reply, error = run_headless(prompt, ROUTING_TOOLS, TIMEOUT_SECONDS, [SKILL_DIR],
+                                    clean_env=args.clean_env)
         if save:
             (save / f"scenario-{i}.txt").write_text(reply, encoding="utf-8")
         got = parse_areas(reply)
@@ -233,7 +269,8 @@ def main() -> int:
     for i, (name, area, anchors) in enumerate(suggestions, 1):
         reply, error = run_headless(
             SUGGEST_PROMPT.format(area=area), SUGGEST_TOOLS, SUGGEST_TIMEOUT_SECONDS,
-            [SKILL_DIR, SUGGEST_SKILL_DIR], code=SAMPLE_APP)
+            [SKILL_DIR, SUGGEST_SKILL_DIR], code=SAMPLE_APP,
+            clean_env=args.clean_env)
         if save:
             (save / f"scenario-S{i}.txt").write_text(reply, encoding="utf-8")
         got = parse_kinds(reply)
