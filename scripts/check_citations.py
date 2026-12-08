@@ -463,16 +463,20 @@ def _in_code_form(in_code: str) -> str | None:
 
 
 def _host(url: str) -> str:
-    """The host a browser would contact, lower-cased; "" when the URL has none or the
-    host is not plain letters, digits, dots and hyphens."""
+    """The host a browser would contact, lower-cased; "" when the URL has none or its
+    authority is not a plain host with an optional port."""
     try:
-        host = urlparse(url).hostname or ""
+        parsed = urlparse(url)
     except ValueError:  # urlparse raises on an unclosed `[`, which LINK lets through
         return ""
-    # Why this way: urlparse keeps characters a browser reads as a separator (`\` is a
-    # `/` in http and https URLs, `%2F` decodes to one), so "evil.org\.gov.ph" would
-    # end in .gov.ph while the reader lands on evil.org; only plain [a-z0-9.-] counts.
-    return host if re.fullmatch(r"[a-z0-9.-]+", host) else ""
+    # Why this way: urlparse ends the authority only at `/?#` and `.hostname` keeps
+    # what follows the last `@`, but a browser also ends it at `\` in http and https
+    # URLs, so "https://evil.org\x@x.gov.ph/x" is host x.gov.ph here and evil.org
+    # there. The whole authority must be a plain host and an optional port: that
+    # rejects `\` anywhere in it, and userinfo, which an official link has no use for.
+    if not re.fullmatch(r"[a-z0-9.-]+(:[0-9]+)?", parsed.netloc, re.IGNORECASE):
+        return ""
+    return parsed.hostname or ""
 
 
 def _lexifina_keys(lexifina: Path) -> set[str]:

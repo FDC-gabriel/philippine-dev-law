@@ -889,6 +889,11 @@ class CodeFieldRulesTest(unittest.TestCase):
             ("https://www.bir.gov.ph@evil.org/x", [12]),
             ("https://evil.org\\x.gov.ph/x", [12]),  # a browser reads `\` as `/`
             ("https://evil.org%2F.gov.ph/x", [12]),
+            # `\` ends the authority in a browser, so the `@` after it is path text;
+            # urlparse still reads x.gov.ph as the host.
+            ("https://evil.org\\x@x.gov.ph/x", [12]),
+            ("https://evil.org\\@x.gov.ph/x", [12]),
+            ("https://user@www.bir.gov.ph/x", [12]),  # userinfo has no place in a link
             ("https://notgov.ph/x", [12]),
             ("mailto:help@bir.gov.ph", [12]),
             ("https://[www.bir.gov.ph/x", [12]),  # urlparse raises ValueError on this
