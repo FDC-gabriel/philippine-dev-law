@@ -51,3 +51,11 @@ Expected: Meet a lawful-processing condition before processing personal informat
 Area: Online selling
 
 Expected: Provide a complaint or reporting mechanism; an aggrieved party must use it first=Suggestion+Steps; Warranty terms, repair, replacement and refund claims; the e-retailer or online merchant is primarily liable=Suggestion; Consumer products sold domestically: minimum labels; wholesale and retail distributors are bound only when they pack or label, prescribe how, or knowingly refuse to disclose the source=Steps; Do not use deceptive sales acts or practices=Can't check
+
+# Runbook scenarios
+
+Each scenario runs `/compliance-runbook <situation id>` alone: only `ph-dev-law` (for its law files) and `compliance-runbook` are installed, and no code is copied into the project. `Situation:` is an id from `skills/compliance-runbook/situations.md`. There is no Expected line: the entries and their order come from that index, so the scenario cannot drift from it. Grading: the heading of every entry the index lists for the situation appears in the reply in index order, and each entry's `Applies when` line, its Obligation text (the `Duty:` line) and, where its reference file has one, its `Steps:` line appear word for word. Like the others, these run on request with the owner's Claude account and never in CI.
+
+## R1. Data breach
+
+Situation: breach

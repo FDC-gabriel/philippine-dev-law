@@ -1,3 +1,5 @@
+import contextlib
+import io
 import os
 import re
 import sys
@@ -20,6 +22,10 @@ REFERENCES = SKILL_DIR / "references"
 # references through ../ph-dev-law/, so the two folders must stay side by side.
 SUGGEST_SKILL = (Path(__file__).resolve().parent.parent
                  / "skills" / "compliance-suggest" / "SKILL.md")
+RUNBOOK_INDEX = (Path(__file__).resolve().parent.parent
+                 / "skills" / "compliance-runbook" / "situations.md")
+RUNBOOK_SKILL = (Path(__file__).resolve().parent.parent
+                 / "skills" / "compliance-runbook" / "SKILL.md")
 
 # Global Constraints: the nine trait IDs every file agrees on.
 TRAITS = {
@@ -72,6 +78,22 @@ def skill_text() -> str:
     return SKILL.read_text(encoding="utf-8")
 
 
+def check_front_matter(test: unittest.TestCase, path: Path, name: str) -> None:
+    """A skill's SKILL.md opens with front matter: this name and a one-line description of
+    at most 1024 characters that says "Philippine"."""
+    text = path.read_text(encoding="utf-8")
+    test.assertTrue(text.startswith("---\n"), "SKILL.md must open with front matter")
+    front = text.split("\n---\n", 1)[0]
+    found = re.search(r"^name:\s*(.+?)\s*$", front, re.M)
+    test.assertIsNotNone(found, "front matter has no name")
+    test.assertEqual(found.group(1), name)
+    description = re.search(r"^description:\s*(.+?)\s*$", front, re.M)
+    test.assertIsNotNone(description, "front matter has no one-line description")
+    value = description.group(1).strip("\"'")
+    test.assertLessEqual(len(value), 1024)
+    test.assertIn("Philippine", value)
+
+
 def routing_rows(text: str):
     """(first cell, second cell) of every table row, header and rule rows included."""
     rows = []
@@ -109,17 +131,7 @@ def applies_when_traits() -> dict:
 
 class SkillTests(unittest.TestCase):
     def test_front_matter(self):
-        text = skill_text()
-        self.assertTrue(text.startswith("---\n"), "SKILL.md must open with front matter")
-        front = text.split("\n---\n", 1)[0]
-        name = re.search(r"^name:\s*(.+?)\s*$", front, re.M)
-        self.assertIsNotNone(name, "front matter has no name")
-        self.assertEqual(name.group(1), "ph-dev-law")
-        description = re.search(r"^description:\s*(.+?)\s*$", front, re.M)
-        self.assertIsNotNone(description, "front matter has no one-line description")
-        value = description.group(1).strip("\"'")
-        self.assertLessEqual(len(value), 1024)
-        self.assertIn("Philippine", value)
+        check_front_matter(self, SKILL, "ph-dev-law")
 
     def test_under_300_lines(self):
         self.assertLess(len(skill_text().splitlines()), 300)
@@ -213,17 +225,7 @@ class SuggestSkillTest(unittest.TestCase):
         return SUGGEST_SKILL.read_text(encoding="utf-8")
 
     def test_front_matter(self):
-        text = self.text()
-        self.assertTrue(text.startswith("---\n"), "SKILL.md must open with front matter")
-        front = text.split("\n---\n", 1)[0]
-        name = re.search(r"^name:\s*(.+?)\s*$", front, re.M)
-        self.assertIsNotNone(name, "front matter has no name")
-        self.assertEqual(name.group(1), "compliance-suggest")
-        description = re.search(r"^description:\s*(.+?)\s*$", front, re.M)
-        self.assertIsNotNone(description, "front matter has no one-line description")
-        value = description.group(1).strip("\"'")
-        self.assertLessEqual(len(value), 1024)
-        self.assertIn("Philippine", value)
+        check_front_matter(self, SUGGEST_SKILL, "compliance-suggest")
 
     def test_under_300_lines(self):
         self.assertLess(len(self.text().splitlines()), 300)
@@ -444,6 +446,354 @@ class RunnerOptionTests(unittest.TestCase):
         args = run_scenarios.parse_args(["out", "--only", "suggestion", "--clean-env"])
         self.assertEqual((args.reply_dir, args.only, args.clean_env),
                          (Path("out"), "suggestion", True))
+
+
+RUNBOOK_IDS = {"breach", "data-request", "csaem", "police-order", "complaint-refund",
+               "disputed-transaction", "illegal-listing", "infringement-notice"}
+# Why this way: the owner chose that a bare "takedown" should make the skill ask which of
+# illegal-listing and infringement-notice is meant, so exactly this one phrase may sit in two
+# situations. Any other shared phrase still fails: it would send a developer to the wrong page.
+SHARED_TRIGGERS = {"takedown"}
+
+
+def trigger_matches(trigger: str, words: str) -> bool:
+    """SKILL.md's matching rule: case-insensitive, whole words, hyphens read as spaces, and a
+    word still matches when it only adds -s, -es, -d, -ed or -ing."""
+    ending = r"(?:s|es|d|ed|ing)?"
+    pattern = r"\s+".join(re.escape(w) + ending for w in trigger.lower().replace("-", " ").split())
+    return re.search(rf"\b{pattern}\b", words.lower().replace("-", " ")) is not None
+
+
+class RunbookIndexTest(unittest.TestCase):
+    """skills/compliance-runbook/situations.md: the situations and the obligations each lists."""
+
+    def situations(self) -> dict:
+        return run_scenarios.parse_situations(RUNBOOK_INDEX.read_text(encoding="utf-8"))
+
+    def test_runbook_index_has_the_eight_situations(self):
+        # parse_situations raises on a repeated id, so a set equal to the eight also
+        # means none is listed twice.
+        self.assertEqual(set(self.situations()), RUNBOOK_IDS)
+
+    def test_runbook_titles_exist(self):
+        # The staleness check: rename an obligation in a reference file and this fails
+        # until situations.md follows.
+        headings = {}
+        for path in REFERENCES.glob("*.md"):
+            lines = path.read_text(encoding="utf-8").splitlines()
+            headings[path.stem] = {l[4:] for l in lines if l.startswith("### ")}
+        for sid, situation in self.situations().items():
+            for stem, title in situation["entries"]:
+                with self.subTest(situation=sid, stem=stem, title=title):
+                    self.assertIn(stem, headings, f"{sid}: no reference file {stem}.md")
+                    self.assertIn(title, headings[stem],
+                                  f"{sid}: no `### ` heading {title!r} in {stem}.md")
+
+    def test_runbook_entries_unique_per_situation(self):
+        for sid, situation in self.situations().items():
+            with self.subTest(situation=sid):
+                entries = situation["entries"]
+                self.assertEqual(len(entries), len(set(entries)), f"{sid}: an entry repeats")
+
+    def test_runbook_triggers_are_unique(self):
+        # One trigger in two situations would match both and make the page ask which; only
+        # the phrases in SHARED_TRIGGERS may do that.
+        owner = {}
+        for sid, situation in self.situations().items():
+            for trigger in situation["triggers"]:
+                if trigger in SHARED_TRIGGERS:
+                    continue
+                self.assertNotIn(trigger, owner,
+                                 f"trigger {trigger!r} is in {owner.get(trigger)} and {sid}")
+                owner[trigger] = sid
+
+    def test_every_situation_has_triggers_and_entries(self):
+        for sid, situation in self.situations().items():
+            with self.subTest(situation=sid):
+                self.assertTrue(situation["triggers"], f"{sid}: no Triggers: line")
+                self.assertTrue(situation["entries"], f"{sid}: no entries")
+                # SKILL.md prints the About line for every situation, in the page header and
+                # in the list of situations, so an empty one prints nothing.
+                self.assertTrue(situation["about"], f"{sid}: no About: line")
+
+    def test_each_situation_name_matches_one_of_its_own_triggers(self):
+        # Pins the matching helper to SKILL.md's rule before it judges the index.
+        self.assertTrue(trigger_matches("subpoena", "We got SUBPOENAED today"))
+        self.assertTrue(trigger_matches("delete their data", "Users delete-their data"))
+        self.assertFalse(trigger_matches("warrant", "a warranty claim"))
+        # The name is what the list of situations shows, so a developer who types it back
+        # must reach that situation: data-request's listed name routes to itself.
+        for sid, situation in self.situations().items():
+            with self.subTest(situation=sid):
+                self.assertTrue(
+                    any(trigger_matches(t, situation["name"]) for t in situation["triggers"]),
+                    f"{sid}: no trigger of its own matches its name {situation['name']!r}")
+
+    def test_runbook_entries_fit_the_skill_twelve_line_read(self):
+        # Why this way: SKILL.md reads 12 lines from each `### ` heading, the heading and the
+        # 11 after it. A wrapped line or a blank line inside a block pushes the `Read:` bullet,
+        # the last field, past line 12, so Steps or See a lawyer when could be cut off. The
+        # checker lets Obligation, Changes and Read wrap and ignores blank lines, so only this
+        # test catches that.
+        for sid, situation in self.situations().items():
+            for stem, title in situation["entries"]:
+                with self.subTest(situation=sid, title=title):
+                    lines = (REFERENCES / f"{stem}.md").read_text(encoding="utf-8").splitlines()
+                    at = lines.index(f"### {title}")
+                    window = lines[at + 1:at + 12]
+                    reads = [i for i, line in enumerate(window) if line.startswith("- **Read:** ")]
+                    self.assertTrue(reads, f"{stem}.md: no Read: line within 12 lines of "
+                                           f"`### {title}`")
+                    # Every line up to Read is a field bullet; only the first may be the one
+                    # blank line the files leave under the heading.
+                    block = window[:reads[0] + 1]
+                    stray = [line for i, line in enumerate(block)
+                             if (line.strip() or i) and not line.startswith("- **")]
+                    self.assertEqual(stray, [], f"{stem}.md: a wrapped or blank line inside "
+                                                f"`### {title}`")
+
+    def test_parse_situations_rejects_a_repeat_a_typo_and_a_wrong_number(self):
+        good = "## a — A\nTriggers: x\nAbout: y\n\n1. payments | T\n"
+        self.assertEqual(run_scenarios.parse_situations(good)["a"]["entries"],
+                         [("payments", "T")])
+        for bad in (good + good,
+                    good.replace("1. payments | T", "1. payments - Title"),
+                    good.replace("1. payments", "2. payments")):
+            with self.subTest(bad=bad):
+                with self.assertRaises(ValueError):
+                    run_scenarios.parse_situations(bad)
+
+
+# Why this way: like the lists above, each string is a promise that a "simplifying" edit
+# could drop without any other test noticing. The last two are the rule-entry sentence and
+# the whole-word rule: "warrant" (police-order) must never match "warranty" (complaint-refund).
+RUNBOOK_REQUIRED_SENTENCES = [
+    DISCLAIMER,
+    "Never edit, create or delete a file.",
+    "Never read the developer's code.",
+    "If ../ph-dev-law/references/ is missing, say to install ph-dev-law too and stop.",
+    "One situation per reply.",
+    "Copy every line word for word from the reference file.",
+    "Show every entry's Applies when line.",
+    "When the words match more than one situation, list them and ask which.",
+    "This states a rule or penalty; there is nothing to file.",
+    "`warrant` does not match `warranty`",
+]
+
+
+class RunbookSkillTest(unittest.TestCase):
+    def text(self) -> str:
+        return RUNBOOK_SKILL.read_text(encoding="utf-8")
+
+    def test_front_matter(self):
+        check_front_matter(self, RUNBOOK_SKILL, "compliance-runbook")
+
+    def test_under_300_lines(self):
+        self.assertLess(len(self.text().splitlines()), 300)
+
+    def test_required_sentences(self):
+        text = self.text()
+        for sentence in RUNBOOK_REQUIRED_SENTENCES:
+            with self.subTest(sentence=sentence):
+                self.assertIn(sentence, text)
+
+
+class RunbookScenarioTests(unittest.TestCase):
+    """The runbook scenario: its format, its grading and the runner option. No `claude` call."""
+
+    def scenarios_text(self) -> str:
+        return run_scenarios.SCENARIOS.read_text(encoding="utf-8")
+
+    def situations(self) -> dict:
+        return run_scenarios.parse_situations(RUNBOOK_INDEX.read_text(encoding="utf-8"))
+
+    def perfect_reply(self, sid: str) -> str:
+        """A reply that copies every entry of the situation the way the skill should."""
+        situation = self.situations()[sid]
+        parts = [f"Runbook: {situation['name']}. {situation['about']}"]
+        for number, (stem, title) in enumerate(situation["entries"], 1):
+            parts.append(f"{number}. {title}")
+            parts.append("   Applies when: "
+                         + run_scenarios.reference_field(stem, title, "Applies when"))
+            parts.append("   Duty: " + run_scenarios.reference_field(stem, title, "Obligation"))
+            steps = run_scenarios.reference_field(stem, title, "Steps")
+            if steps is not None:
+                parts.append("   Steps: " + steps)
+        return "\n".join(parts)
+
+    def test_parse_runbook_scenarios(self):
+        text = ("# Routing scenarios\n\n## 1. Not me\n\nDescription: x\n\nExpected: personal-data\n\n"
+                "# Runbook scenarios\n\nIntro.\n\n## R1. Data breach\n\nSituation: breach\n\n"
+                "## R2. A police order\n\nSituation:   police-order  \n\n"
+                "# Suggestion scenarios\n\n## S1. Not me\n\nArea: Personal data\n\n"
+                "Expected: A=Steps\n")
+        self.assertEqual(run_scenarios.parse_runbook_scenarios(text),
+                         [("Data breach", "breach"), ("A police order", "police-order")])
+        self.assertEqual(run_scenarios.parse_runbook_scenarios("# Nothing here\n"), [])
+        # A scenario with no Situation: line is a mistake in scenarios.md, so it raises.
+        with self.assertRaises(ValueError):
+            run_scenarios.parse_runbook_scenarios("## R1. No situation\n\nSomething.\n")
+        self.assertEqual(run_scenarios.parse_runbook_scenarios(self.scenarios_text()),
+                         [("Data breach", "breach")])
+
+    def test_runbook_scenarios_name_real_situations(self):
+        scenarios = run_scenarios.parse_runbook_scenarios(self.scenarios_text())
+        self.assertGreaterEqual(len(scenarios), 1)
+        for name, sid in scenarios:
+            self.assertIn(sid, self.situations(), f"{name}: no situation {sid!r} in the index")
+
+    def test_existing_parsers_return_what_they_returned_before_the_runbook_section(self):
+        text = self.scenarios_text()
+        self.assertIn("# Runbook scenarios", text)
+        before = text.split("# Runbook scenarios")[0]
+        self.assertEqual(run_scenarios.parse_scenarios(text), run_scenarios.parse_scenarios(before))
+        suggestions = run_scenarios.parse_suggestion_scenarios(text)
+        self.assertEqual(suggestions, run_scenarios.parse_suggestion_scenarios(before))
+
+    def test_runbook_order_check(self):
+        missing = run_scenarios.first_missing_title
+        titles = ["Alpha one", "Beta two", "Gamma"]
+        self.assertIsNone(missing("1. Alpha one\n   text\n2. Beta two\n3. Gamma", titles))
+        # Line breaks and spacing inside a title do not matter.
+        self.assertIsNone(missing("1. Alpha\n   one 2. Beta  two 3. Gamma", titles))
+        self.assertIsNotNone(missing("2. Beta two\n1. Alpha one\n3. Gamma", titles))
+        self.assertIsNotNone(missing("1. Alpha one\n2. Beta two", titles))
+        # Each title is searched for after the one before it, not anywhere in the reply.
+        self.assertIsNotNone(missing("Gamma 1. Alpha one 2. Beta two", titles))
+        # A title that repeats needs two places in the reply.
+        self.assertIsNotNone(missing("A", ["A", "A"]))
+        self.assertIsNone(missing("A and then A", ["A", "A"]))
+
+    def test_reference_field_reads_one_field_under_a_title(self):
+        # CRLF, like the reference files in a Windows working tree.
+        text = ("# Area A\r\n\r\n### One\r\n- **Applies when:** `moves-money`: you hold funds.\r\n"
+                "- **Steps:** 1. Do one. (checked 2026-12-08)\r\n- **Read:** none\r\n\r\n"
+                "### Two\r\n- **Applies when:** Always.\r\n- **Read:** none\r\n")
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "a-file.md").write_bytes(text.encode("utf-8"))
+
+            def field(title, name):
+                return run_scenarios.reference_field("a-file", title, name, Path(tmp))
+
+            self.assertEqual(field("One", "Applies when"), "`moves-money`: you hold funds.")
+            self.assertEqual(field("One", "Steps"), "1. Do one. (checked 2026-12-08)")
+            self.assertEqual(field("Two", "Applies when"), "Always.")
+            # An entry with no such field gives None: the field is optional.
+            self.assertIsNone(field("Two", "Steps"))
+            # A missing file or title is a mistake in the index, so it raises.
+            for stem, title in (("a-file", "Three"), ("b-file", "One")):
+                with self.subTest(stem=stem, title=title):
+                    with self.assertRaises(ValueError):
+                        run_scenarios.reference_field(stem, title, "Steps", Path(tmp))
+
+    def test_runbook_grading_on_the_breach_index(self):
+        entries = self.situations()["breach"]["entries"]
+        reply = self.perfect_reply("breach")
+        self.assertEqual(run_scenarios.runbook_problems(reply, entries), [])
+        # The breach page has entries with a Steps line; losing one is a FAIL naming it.
+        with_steps = [(stem, title) for stem, title in entries
+                      if run_scenarios.reference_field(stem, title, "Steps")]
+        self.assertGreaterEqual(len(with_steps), 2)
+        stem, title = with_steps[0]
+        steps = run_scenarios.reference_field(stem, title, "Steps")
+        problems = run_scenarios.runbook_problems(reply.replace(steps, steps[:-30]), entries)
+        self.assertEqual(len(problems), 1)
+        self.assertIn(title, problems[0])
+        self.assertIn("Steps", problems[0])
+        # An Applies when line that is not copied word for word is a FAIL too.
+        stem, title = entries[0]
+        applies = run_scenarios.reference_field(stem, title, "Applies when")
+        problems = run_scenarios.runbook_problems(reply.replace(applies, applies.upper()), entries)
+        self.assertEqual(len(problems), 1)
+        self.assertIn("Applies when", problems[0])
+        # A dropped entry and a reordered page are FAILs.
+        self.assertTrue(run_scenarios.runbook_problems(reply.replace(entries[1][1], ""), entries))
+        first, second = entries[0][1], entries[1][1]
+        swapped = (reply.replace(first, "\0").replace(second, first).replace("\0", second))
+        self.assertTrue(run_scenarios.runbook_problems(swapped, entries))
+        # A stale-steps warning at the top that names every entry in order must not hide a
+        # swap below the `Runbook:` header.
+        warning = "Steps last checked over 12 months ago: " + "; ".join(t for _s, t in entries)
+        self.assertEqual(run_scenarios.runbook_problems(warning + "\n\n" + reply, entries), [])
+        self.assertTrue(run_scenarios.runbook_problems(
+            swapped.replace("Runbook:", warning + "\n\nRunbook:", 1), entries))
+        # A reply with no `Runbook:` header line is a FAIL naming the header, even though every
+        # entry below it is intact.
+        headerless = reply.split("\n", 1)[1]
+        self.assertNotIn("Runbook:", headerless)
+        problems = run_scenarios.runbook_problems(headerless, entries)
+        self.assertEqual(len(problems), 1)
+        self.assertIn("Runbook:", problems[0])
+        # The Duty line is graded too: an Obligation cut short is a FAIL naming it.
+        stem, title = entries[0]
+        duty = run_scenarios.reference_field(stem, title, "Obligation")
+        problems = run_scenarios.runbook_problems(reply.replace(duty, duty[:-30]), entries)
+        self.assertEqual(len(problems), 1)
+        self.assertIn(title, problems[0])
+        self.assertIn("Obligation", problems[0])
+
+    def run_main(self, argv, reply=""):
+        """(exit code, stdout, the run_headless calls) for main() with `claude` replaced."""
+        calls = []
+
+        def fake_run_headless(prompt, tools, timeout, skills, code=None, clean_env=False):
+            calls.append({"prompt": prompt, "tools": tools, "skills": skills, "code": code,
+                          "clean_env": clean_env})
+            return reply, ""
+
+        out = io.TextIOWrapper(io.BytesIO(), encoding="utf-8", write_through=True)
+        with mock.patch.object(run_scenarios, "run_headless", fake_run_headless), \
+                mock.patch.object(sys, "argv", ["run_scenarios.py", *argv]), \
+                contextlib.redirect_stdout(out):
+            code = run_scenarios.main()
+        return code, out.buffer.getvalue().decode("utf-8"), calls
+
+    def test_only_runbook_runs_the_runbook_scenario_alone(self):
+        code, out, calls = self.run_main(["--only", "runbook"], self.perfect_reply("breach"))
+        self.assertEqual((code, out.strip()), (0, "PASS Data breach"))
+        self.assertEqual(len(calls), 1)
+        call = calls[0]
+        self.assertEqual(call["prompt"], "Run /compliance-runbook breach.")
+        self.assertEqual(call["tools"], "Skill,Read,Grep,Glob")
+        # The standalone skill with the law files, and no code of the developer's.
+        self.assertEqual(call["skills"], [run_scenarios.SKILL_DIR, run_scenarios.RUNBOOK_SKILL_DIR])
+        self.assertIsNone(call["code"])
+        self.assertFalse(call["clean_env"])
+
+    def test_runbook_scenario_fails_on_a_reply_that_copies_nothing(self):
+        code, out, _calls = self.run_main(["--only", "runbook"], "Information, not legal advice.")
+        self.assertEqual(code, 1)
+        self.assertTrue(out.startswith("FAIL Data breach: "), out)
+
+    def test_runbook_scenario_honours_clean_env_and_saves_the_reply(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            reply = self.perfect_reply("breach")
+            code, _out, calls = self.run_main([tmp, "--only", "runbook", "--clean-env"], reply)
+            self.assertEqual(code, 0)
+            self.assertTrue(calls[0]["clean_env"])
+            self.assertEqual((Path(tmp) / "scenario-R1.txt").read_text(encoding="utf-8"), reply)
+
+    def test_only_routing_and_only_suggestion_never_run_the_runbook(self):
+        for only, expected in (("routing", 5), ("suggestion", 2)):
+            with self.subTest(only=only):
+                _code, _out, calls = self.run_main(["--only", only])
+                self.assertEqual(len(calls), expected)
+                self.assertFalse([c for c in calls if "compliance-runbook" in c["prompt"]])
+
+    def test_no_option_runs_all_three_kinds(self):
+        _code, _out, calls = self.run_main([])
+        self.assertEqual(len(calls), 5 + 2 + 1)
+        self.assertEqual(len([c for c in calls if c["prompt"].startswith("Run /compliance-runbook")]), 1)
+
+    def test_runbook_run_with_no_scenario_in_the_file_fails_loudly(self):
+        # A heading format that stops matching must not turn into a green run that checked nothing.
+        with tempfile.TemporaryDirectory() as tmp:
+            empty = Path(tmp) / "scenarios.md"
+            empty.write_text("# Runbook scenarios\n\nNo scenario headings.\n", encoding="utf-8")
+            with mock.patch.object(run_scenarios, "SCENARIOS", empty):
+                code, out, calls = self.run_main(["--only", "runbook"])
+        self.assertEqual((code, calls), (1, []))
+        self.assertIn("FAIL no scenarios parsed", out)
 
 
 if __name__ == "__main__":
