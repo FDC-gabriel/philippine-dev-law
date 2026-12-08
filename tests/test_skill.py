@@ -1,3 +1,4 @@
+import os
 import re
 import sys
 import tempfile
@@ -392,6 +393,53 @@ class SuggestionScenarioTests(unittest.TestCase):
         for _name, description, expected in routing:
             self.assertNotIn("Area:", description)
             self.assertLessEqual(expected, {p.stem for p in REFERENCES.glob("*.md")})
+
+
+class RunnerOptionTests(unittest.TestCase):
+    """Runner options that touch the environment, not Claude: no `claude` call, no real symlink."""
+
+    def test_child_env_drops_claude_and_anthropic_variables(self):
+        environ = {"CLAUDECODE": "1", "CLAUDE_CODE_SESSION_ID": "s", "ANTHROPIC_BASE_URL": "u",
+                   "anthropic_x": "k", "PATH": "/bin", "HOME": "/home/me"}
+        self.assertEqual(run_scenarios.child_env(environ, True),
+                         {"PATH": "/bin", "HOME": "/home/me"})
+
+    def test_child_env_inherits_when_not_clean(self):
+        self.assertIsNone(run_scenarios.child_env({"CLAUDECODE": "1"}, False))
+
+    def test_run_headless_copies_skill_when_symlink_fails(self):
+        # WinError 1314: no symlink permission on Windows. The skill must still be found.
+        seen = {}
+
+        def fake_run(cmd, **kwargs):
+            skill = Path(kwargs["cwd"]) / ".claude" / "skills" / SKILL_DIR.name
+            seen["installed"] = (skill / "SKILL.md").is_file()
+            return types.SimpleNamespace(stdout="", stderr="", returncode=0)
+
+        with mock.patch("pathlib.Path.symlink_to", side_effect=OSError(1314, "no privilege")),                 mock.patch.object(run_scenarios.subprocess, "run", fake_run):
+            run_scenarios.run_headless("prompt", "Skill,Read", 5, [SKILL_DIR])
+        self.assertTrue(seen["installed"])
+
+    def test_run_headless_clean_env_strips_claude_and_anthropic(self):
+        seen = {}
+
+        def fake_run(cmd, **kwargs):
+            seen.update(kwargs)
+            return types.SimpleNamespace(stdout="", stderr="", returncode=0)
+
+        host = {"CLAUDECODE": "1", "ANTHROPIC_BASE_URL": "u", "PATH": "/bin"}
+        with mock.patch.dict(os.environ, host),                 mock.patch.object(run_scenarios.subprocess, "run", fake_run):
+            run_scenarios.run_headless("prompt", "Skill,Read", 5, [], clean_env=True)
+        self.assertIn("PATH", seen["env"])
+        self.assertEqual([k for k in seen["env"]
+                          if k.upper().startswith(("CLAUDE", "ANTHROPIC"))], [])
+
+    def test_parse_args(self):
+        args = run_scenarios.parse_args([])
+        self.assertEqual((args.reply_dir, args.only, args.clean_env), (None, None, False))
+        args = run_scenarios.parse_args(["out", "--only", "suggestion", "--clean-env"])
+        self.assertEqual((args.reply_dir, args.only, args.clean_env),
+                         (Path("out"), "suggestion", True))
 
 
 if __name__ == "__main__":
