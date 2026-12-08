@@ -28,6 +28,9 @@ export function SignUp() {
   return (
     <Form onSubmit={submit}>
       <h1>Join Palengke Online</h1>
+      <p>
+        Read the <a href={PRIVACY_NOTICE_URL}>privacy notice</a> before you sign up.
+      </p>
       <Form.Control placeholder="Name" value={fields.name} onChange={set("name")} required />
       <Form.Control placeholder="Email" type="email" value={fields.email} onChange={set("email")} required />
       <Form.Control placeholder="City" value={fields.city} onChange={set("city")} required />
@@ -48,9 +51,6 @@ export function SignUp() {
         onChange={(event) => setConsent(event.target.checked)}
         required
       />
-      <p>
-        Read the <a href={PRIVACY_NOTICE_URL}>privacy notice</a> before you sign up.
-      </p>
 
       <Button type="submit" disabled={!consent}>
         Create account

@@ -2,7 +2,7 @@
 import { randomUUID } from "node:crypto";
 import express from "express";
 import multer from "multer";
-import { Ewallet } from "@palengke/ewallet-sdk";
+import { Ewallet } from "ewallet-pay-sdk";
 import {
   COMMISSION_RATE,
   CONSENT_TEXT,
