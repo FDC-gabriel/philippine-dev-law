@@ -11,7 +11,7 @@ sources:
 
 # Personal data
 
-What [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10173), the Data Privacy Act of 2012, its Implementing Rules and Regulations (IRR) and the National Privacy Commission (NPC) circulars require of a product that processes information identifying people. It loads for the traits `personal-info`, `location`, `people-media` and `minors`; the Act's text is quoted as first enacted, and no amending act was found in lexifina's record (checked 2026-12-07) or on LawPhil's page for the Act (checked 2026-12-01).
+What [RA 10173](https://github.com/lexifina/philippines-law/tree/main/ra/2012/10173), the Data Privacy Act of 2012, its Implementing Rules and Regulations (IRR) and the National Privacy Commission (NPC) circulars require of a product that processes information identifying people. It loads for the traits `personal-info`, `location`, `people-media` and `minors`; the Act's text is quoted as first enacted, and no amending act was found in the law database's record (checked 2026-12-07) or on LawPhil's page for the Act (checked 2026-12-01).
 
 ### Meet a lawful-processing condition before processing personal information
 
