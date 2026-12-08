@@ -9,13 +9,15 @@ out. When a title is renamed in a reference file, rename it here too: the tests 
 
 ## breach — Data breach or leak
 Triggers: data breach, breach, breached, hacked, hack, data leak, leak, leaked, stolen data, exposed database, ransomware, compromised accounts, credentials leaked
-About: Contain the incident and check any processor that holds the data for you, then see whether the National Privacy Commission and the people affected must be told; the reporting paperwork and the penalties come last.
+About: Stop the incident first, then see whether the National Privacy Commission and the people affected must be told and whether the 3-day report to the Department of Justice applies; the processor, the registration paperwork and the penalties come after.
 
 1. personal-data | Implement reasonable security measures
-2. personal-data | Stay responsible for personal information you subcontract or transfer to a third party for processing
-3. personal-data | Notify the NPC and affected people of a qualifying breach
-4. personal-data | Register personal data processing systems with the NPC where its registration rules require
-5. personal-data | Penalties under the Act
+2. personal-data | Notify the NPC and affected people of a qualifying breach
+3. user-content | Internet intermediaries: report to the Department of Justice within 3 days; the Good Samaritan protection and its three conditions
+4. personal-data | Stay responsible for personal information you subcontract or transfer to a third party for processing
+5. personal-data | Register personal data processing systems with the NPC where its registration rules require
+6. user-content | Internet intermediaries and the other persons in Sec. 9: penalty for violating the duties, and who is punished when the offender is a juridical person
+7. personal-data | Penalties under the Act
 
 ## data-request — A user asks to see, correct, stop using or delete their data
 Triggers: data request, data subject request, data subject, delete my data, delete my account, erase my data, right to erasure, right to be forgotten, access my data, copy of my data, correct my data, export my data, stop using my data, privacy request
@@ -53,6 +55,7 @@ About: An order, warrant, subpoena or request for information has arrived: read 
 7. user-content | Duties of payment system providers: any person with direct knowledge reports OSAEC and CSAEM financial activity within 24 hours and 5 days; financial documents on a court order; identification at money transfer and remittance centers
 8. payments | Duties of payment system providers under the Anti-OSAEC and Anti-CSAEM Act: any person with direct knowledge reports OSAEC and CSAEM financial activity within 24 hours and 5 days; financial documents on a court order; identification at money transfer and remittance centers
 9. user-content | Internet intermediaries: report to the Department of Justice within 3 days; the Good Samaritan protection and its three conditions
+10. personal-data | Penalties under the Act
 
 ## complaint-refund — Buyer complaint or refund request
 Triggers: refund, refund request, buyer complaint, customer complaint, complaint from a buyer, warranty, warranty claim, replacement, not as described, wrong item, item not received, damaged item, money back, return request
