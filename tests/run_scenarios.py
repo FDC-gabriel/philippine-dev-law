@@ -132,6 +132,52 @@ def parse_suggestion_scenarios(text: str) -> list[tuple[str, str, dict[str, str]
     return out
 
 
+# Why this way: the index is read by this parser and, in the skill, by the model, so it stays
+# plain: `## <id> — <name>` (U+2014), `Triggers:`, an optional `About:`, then `<n>. <stem> | <title>`.
+# A title may hold commas and semicolons but the stem never holds a space, so the first ` | `
+# splits an entry.
+SITUATION_HEADING = re.compile(r"^## ([a-z][a-z0-9-]*) — (\S.*)$")
+SITUATION_ENTRY = re.compile(r"^\d+\. ([a-z][a-z-]*) \| (\S.*)$")
+
+
+def parse_situations(text: str) -> dict[str, dict]:
+    """{id: {name, triggers, about, entries}} for each `## <id> — <name>` section, in file order.
+
+    `triggers` are lower-cased; `entries` are (reference file stem, `### ` title) in the
+    order written. Text before the first `## ` heading is ignored. Raises ValueError for a
+    repeated id and for any line in a section that is not Triggers:, About: or an entry, so a
+    typo cannot drop an entry silently.
+    """
+    out: dict[str, dict] = {}
+    current = None
+    for number, raw in enumerate(text.splitlines(), 1):
+        line = raw.strip()
+        if raw.startswith("## "):
+            m = SITUATION_HEADING.match(line)
+            if not m:
+                raise ValueError(f"line {number}: not `## <id> — <name>`: {raw!r}")
+            if m[1] in out:
+                raise ValueError(f"line {number}: situation {m[1]!r} appears twice")
+            current = out[m[1]] = {"name": m[2].strip(), "triggers": [], "about": None,
+                                   "entries": []}
+        elif current is None or not line:
+            continue
+        elif line.startswith("Triggers:") and not current["triggers"]:
+            current["triggers"] = [t.strip().lower() for t in line[len("Triggers:"):].split(",")
+                                   if t.strip()]
+        elif line.startswith("About:") and current["about"] is None:
+            current["about"] = line[len("About:"):].strip()
+        else:
+            entry = SITUATION_ENTRY.match(line)
+            # Why this way: raise, never skip, a line that fits no pattern. A typo such as
+            # `1. payments - Title` would otherwise drop the entry and every test would pass.
+            if not entry:
+                raise ValueError(f"line {number}: not Triggers:, About: or an entry "
+                                 f"(`<n>. <stem> | <title>`), or repeated: {raw!r}")
+            current["entries"].append(entry.groups())
+    return out
+
+
 def parse_kinds(reply: str) -> dict[str, str] | None:
     """{obligation title: kind} from the last line starting `KINDS:`, or None if none."""
     lines = re.findall(r"^[*`\s]*KINDS:[*`\s]*(.*)$", reply, re.M)
