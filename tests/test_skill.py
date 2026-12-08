@@ -1,5 +1,6 @@
 import re
 import sys
+import tempfile
 import types
 import unittest
 from pathlib import Path
@@ -267,6 +268,84 @@ class SuggestionScenarioTests(unittest.TestCase):
         self.assertTrue(run_scenarios.kinds_match("Suggestion+Steps", "Steps + Suggestion"))
         self.assertFalse(run_scenarios.kinds_match("Suggestion+Steps", "Suggestion"))
         self.assertFalse(run_scenarios.kinds_match("Steps", "Can't check"))
+
+    def test_parse_kinds_drops_a_leading_item_number(self):
+        # The checklist numbers its items, and the model sometimes keeps the number.
+        self.assertEqual(
+            run_scenarios.parse_kinds(
+                "KINDS: 3. Penalties under the Act=Can't check; "
+                "12. Let data subjects suspend, withdraw or remove their data=Suggestion; "
+                "Plain title=Steps"),
+            {"Penalties under the Act": "Can't check",
+             "Let data subjects suspend, withdraw or remove their data": "Suggestion",
+             "Plain title": "Steps"})
+
+    def test_kinds_may_be_joined_by_and(self):
+        self.assertTrue(run_scenarios.kinds_match("Suggestion+Steps", "Suggestion and Steps"))
+        self.assertTrue(run_scenarios.kinds_match("Suggestion+Steps", "Steps and Suggestion"))
+        self.assertTrue(run_scenarios.kinds_match("Already in your code+Steps",
+                                                   "Already in your code and Steps"))
+        self.assertFalse(run_scenarios.kinds_match("Suggestion+Steps",
+                                                    "Suggestion and Can't check"))
+        self.assertFalse(run_scenarios.kinds_match("Steps", "Steps and Suggestion"))
+        self.assertEqual(
+            run_scenarios.parse_kinds("KINDS: A=Suggestion and Steps; B=Steps"),
+            {"A": "Suggestion and Steps", "B": "Steps"})
+
+    def test_reference_steps_reads_the_line_under_the_title(self):
+        # CRLF, like the reference files in a Windows working tree.
+        files = {
+            "a.md": ("---\r\nlast-checked: 2026-12-08\r\n---\r\n# Area A\r\n\r\nIntro.\r\n\r\n"
+                     "### One\r\n- **In code:** none (outside code) — x\r\n"
+                     "- **Steps:** 1. Do one. (checked 2026-12-08)\r\n\r\n"
+                     "### Two\r\n- **Summary:** Two.\r\n"
+                     "- **Steps:** 1. Do two. (checked 2026-12-08)\r\n"
+                     "- **Read:** none\r\n\r\n"
+                     "### Three\r\n- **Summary:** No steps here.\r\n"),
+            "b.md": "# Area B\n\n### One\n- **Steps:** 1. Other. (checked 2026-12-08)\n",
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            for name, text in files.items():
+                (Path(tmp) / name).write_bytes(text.encode("utf-8"))
+
+            def steps(area, title):
+                return run_scenarios.reference_steps(area, title, Path(tmp))
+
+            self.assertEqual(steps("Area A", "One"), "1. Do one. (checked 2026-12-08)")
+            self.assertEqual(steps("Area A", "Two"), "1. Do two. (checked 2026-12-08)")
+            self.assertEqual(steps("Area B", "One"), "1. Other. (checked 2026-12-08)")
+            # Each of these is a mistake in scenarios.md, not a model failure, so it raises.
+            for area, title in (("Area A", "Three"), ("Area A", "Four"), ("Area C", "One")):
+                with self.subTest(area=area, title=title):
+                    with self.assertRaises(ValueError):
+                        steps(area, title)
+
+    def test_steps_copy_is_compared_after_squeezing_whitespace(self):
+        steps = "1. Open [the page](https://www.bir.gov.ph/a). 2. File it. (checked 2026-12-08)"
+        copied = run_scenarios.steps_copied
+        self.assertTrue(copied(steps, steps))
+        self.assertTrue(copied(
+            "- 5. Title — Steps\n  1. Open [the page](https://www.bir.gov.ph/a).\n"
+            "  2. File it.   (checked 2026-12-08)\n", steps))
+        # A cut, a dropped date and a changed link are not copies.
+        self.assertFalse(copied("1. Open [the page](https://www.bir.gov.ph/a).", steps))
+        self.assertFalse(copied(
+            "1. Open [the page](https://www.bir.gov.ph/a). 2. File it.", steps))
+        self.assertFalse(copied(
+            "1. Open [the page](https://www.bir.gov.ph/b). 2. File it. (checked 2026-12-08)",
+            steps))
+
+    def test_every_steps_anchor_has_a_steps_line_to_copy(self):
+        seen = 0
+        for name, area, anchors in self.scenarios():
+            for title, kind in anchors.items():
+                if "Steps" in re.split(r"\+|\s+and\s+", kind):
+                    seen += 1
+                    with self.subTest(scenario=name, title=title):
+                        steps = run_scenarios.reference_steps(area, title)
+                        self.assertTrue(steps.startswith("1. "), steps[:40])
+                        self.assertTrue(run_scenarios.steps_copied(steps, steps))
+        self.assertGreaterEqual(seen, 3)
 
     def test_suggestion_scenarios_parse(self):
         scenarios = self.scenarios()
