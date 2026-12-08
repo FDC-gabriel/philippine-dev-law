@@ -60,7 +60,8 @@ About: An order, warrant, subpoena or request for information has arrived: read 
 10. user-content | Internet intermediaries: report to the Department of Justice within 3 days; the Good Samaritan protection and its three conditions
 11. user-content | Internet intermediaries and the other persons in Sec. 9: penalty for violating the duties, and who is punished when the offender is a juridical person
 12. payments | Sanctions under the Act: Monetary Board fines, cease and desist, revocation or cancellation, and the penalty of fine or imprisonment
-13. personal-data | Penalties under the Act
+13. payments | Penalties, administrative sanctions and independent civil actions under the Financial Products and Services Consumer Protection Act, and responsibility for representatives and third-party service providers
+14. personal-data | Penalties under the Act
 
 ## complaint-refund — Buyer complaint or refund request
 Triggers: refund, refund request, buyer complaint, customer complaint, complaint from a buyer, warranty, warranty claim, replacement, not as described, wrong item, item not received, damaged item, money back, return request
@@ -98,7 +99,7 @@ About: Regulated, unsafe or illegal goods are listed, or a takedown order has ar
 3. online-selling | Provide a complaint or reporting mechanism; an aggrieved party must use it first
 
 ## infringement-notice — Copyright or trademark infringement notice
-Triggers: infringement, copyright, copyright complaint, copyright claim, trademark, trademark complaint, dmca, cease and desist, counterfeit, pirated, piracy, stolen artwork, plagiarism, ip complaint, takedown notice, takedown
+Triggers: infringement, copyright, copyright complaint, copyright claim, trademark, trademark complaint, dmca, cease and desist, counterfeit, pirated, piracy, stolen artwork, plagiarism, ip complaint, takedown notice, copyright takedown, dmca takedown, trademark takedown, takedown
 About: A copyright or trademark complaint has arrived: the law files give what counts as infringement, the remedies and the penalties but no agency process, so the page is mostly what the law requires and when to see a lawyer.
 
 1. online-selling | Platform diligence and liability; fines for breaching listed Sec. 21, 22 and 23 duties
