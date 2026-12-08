@@ -2,7 +2,7 @@
 
 Usage: python3 tests/run_scenarios.py [reply_dir]
 
-Each scenario gets a fresh temp project whose .claude/skills/philippine-dev-law is a
+Each scenario gets a fresh temp project whose .claude/skills/ph-dev-law is a
 symlink to the skill folder, so `claude -p` finds the skill the way an installed one is
 found. Grading is exact: the AREAS set must equal the Expected set. With reply_dir,
 each full reply is saved as scenario-<n>.txt for reading a FAIL.
@@ -16,11 +16,11 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKILL_DIR = ROOT / "skills" / "philippine-dev-law"
+SKILL_DIR = ROOT / "skills" / "ph-dev-law"
 SCENARIOS = Path(__file__).resolve().parent / "scenarios.md"
 
 PROMPT = (
-    "Use the philippine-dev-law skill. The product: {description} "
+    "Use the ph-dev-law skill. The product: {description} "
     "Treat every trait in this description as confirmed by the developer and do not ask questions. "
     "Do not write the checklist. "
     "End your reply with exactly one line: AREAS: followed by the reference file names "
@@ -78,7 +78,7 @@ def main() -> int:
         with tempfile.TemporaryDirectory() as tmp:
             skills = Path(tmp) / ".claude" / "skills"
             skills.mkdir(parents=True)
-            (skills / "philippine-dev-law").symlink_to(SKILL_DIR)
+            (skills / "ph-dev-law").symlink_to(SKILL_DIR)
             prompt = PROMPT.format(description=description)
             cmd = [prompt if a is None else a for a in CLAUDE]
             try:
