@@ -1,7 +1,6 @@
 # Palengke Online
 
-A made-up online marketplace in the Philippines. It is sample data for the tests of the
-`ph-dev-law` and `compliance-suggest` skills. It is not a real product and it cannot run.
+A made-up online marketplace in the Philippines. It is not a real product and it cannot run.
 
 What the app does:
 
